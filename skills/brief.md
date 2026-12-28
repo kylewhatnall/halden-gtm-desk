@@ -20,7 +20,8 @@ message for them in their words, and the proof that message needs (a number, a d
 quote the team must go get).
 
 ## Channel plan
-Four to six channels, each with the play and the timing relative to launch (for example "two weeks before",
+A quiet release gets exactly two channels, release notes and the help center. Standard and major releases get
+four to six. Give each one the play and the timing relative to launch (for example "two weeks before",
 "launch day", "30 days after"). Only channels Halden actually has: in-app announcement, release notes, customer
 email, CSM talk track, sales battlecard, help center, webinar, partner newsletter, trade association, direct
 mail to dispatch offices.

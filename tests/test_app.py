@@ -1,4 +1,4 @@
-"""Offline tests. They replay the recorded examples and never touch the network.
+"""Offline tests. They replay the prepared examples and never touch the network.
 Run `pytest --live` with ANTHROPIC_API_KEY set to add one real call per step."""
 
 import json
@@ -149,14 +149,14 @@ def test_live_round_trip(live):
     async def run(system, user, n):
         return "".join([c async for c in halden.call_model(system, user, n)])
 
-    text = asyncio.run(run(halden.system_prompt("brief"), halden.brief_user_message(intake), 2000))
+    text = asyncio.run(run(halden.system_prompt("brief"), halden.brief_user_message(intake), 4000))
     brief = json.loads(text[text.index("{") : text.rindex("}") + 1])
     check_brief(brief)
-    text = asyncio.run(run(halden.system_prompt("bets"), halden.bets_user_message(intake, brief), 2500))
+    text = asyncio.run(run(halden.system_prompt("bets"), halden.bets_user_message(intake, brief), 4000))
     check_bets(json.loads(text[text.index("{") : text.rindex("}") + 1]))
 
 
-def test_rubric_passes_recorded_examples():
+def test_rubric_passes_the_examples():
     import sys
 
     sys.path.insert(0, str(ROOT / "evals"))
@@ -166,3 +166,56 @@ def test_rubric_passes_recorded_examples():
         bp, bm, _ = score_brief(e["brief"], {"tier": [e["brief"]["launch_tier"]]})
         pp, pm, _ = score_bets(e["bets"], e["brief"])
         assert (bp + pp) / (bm + pm) >= 0.85
+
+
+def test_offline_refuses_an_intake_it_has_no_example_for():
+    mine = {
+        "feature": "Dark mode",
+        "what": "A dark color scheme for the dispatch board.",
+        "asked_by": "Night dispatchers",
+        "launch_window": "June",
+        "pricing_impact": "none",
+    }
+    r = client.post("/api/brief", json=mine)
+    assert r.status_code == 409 and "prepared examples" in r.json()["detail"]
+    # A leftover example id doesn't get someone else's brief either.
+    assert client.post("/api/brief", json={**mine, "example_id": "callback-tracker"}).status_code == 409
+    assert client.post("/api/bets", json={"intake": mine, "brief": {}}).status_code == 409
+
+
+def test_oversized_brief_is_refused():
+    ex = examples()[0]
+    r = client.post("/api/bets", json={"intake": ex["intake"], "brief": {"x": "a" * 30_000}})
+    assert r.status_code == 422
+
+
+def test_model_failure_reaches_the_page(monkeypatch):
+    async def broken(*_):
+        yield "{"
+        raise RuntimeError("The model ran out of room before it finished. Try a shorter intake.")
+
+    monkeypatch.setattr(halden, "OFFLINE", False)
+    monkeypatch.setattr(halden, "call_model", broken)
+    halden._day_runs.clear()
+    halden._ip_runs.clear()
+    r = client.post("/api/brief", json=examples()[0]["intake"])
+    assert "event: error" in r.text and "ran out of room" in r.text and "event: done" not in r.text
+
+
+def test_junk_and_wrong_answers_fail_the_eval():
+    import copy
+    import sys
+
+    sys.path.insert(0, str(ROOT / "evals"))
+    from rubric import must_pass
+
+    cases = {c["id"]: c for c in json.loads((ROOT / "evals" / "cases.json").read_text())}
+    ex = examples()[0]
+    assert must_pass(ex["brief"], ex["bets"], cases[ex["id"]]["expect"]) == []
+    # A good brief for a different feature is still the wrong answer.
+    wrong = must_pass(ex["brief"], ex["bets"], cases["invoice-pdf-fix"]["expect"])
+    assert any("wrong tier" in w for w in wrong)
+    assert any("something else" in w for w in must_pass(ex["brief"], ex["bets"], {"mentions": ["photo"]}))
+    junk = copy.deepcopy(ex["brief"])
+    junk["positioning"] = "word " * 12
+    assert any("filler" in w for w in must_pass(junk, ex["bets"], cases[ex["id"]]["expect"]))

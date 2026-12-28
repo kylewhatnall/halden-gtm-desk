@@ -107,7 +107,7 @@ def score_brief(brief: dict, expect: dict | None = None) -> tuple[int, int, list
         "brief: a segment is missing name, who, message or proof_needed",
     )
     ch = brief.get("channels") or []
-    lo, hi = (2, expect.get("max_channels", 6)) if tier == "quiet" else (4, expect.get("max_channels", 6))
+    lo, hi = (2, 2) if tier == "quiet" else (4, expect.get("max_channels", 6))
     check(lo <= len(ch) <= hi, 6, f"brief: {len(ch)} channels, expected {lo} to {hi} for a {tier or 'unknown'} release")
     check(
         all(any(a in str(c.get("channel", "")).lower() for a in ALLOWED_CHANNELS) for c in ch),
@@ -136,6 +136,46 @@ def score_brief(brief: dict, expect: dict | None = None) -> tuple[int, int, list
     pf = _prose_findings(brief, "brief")
     check(not pf, 10, "; ".join(pf) if pf else "")
     return pts, maxp, [x for x in f if x]
+
+
+def must_pass(brief: dict, bets: dict, expect: dict | None = None) -> list[str]:
+    """Things no score can make up for. One of these fails the case, whatever the average says."""
+    expect = expect or {}
+    out = []
+    missing = [k for k in ("launch_tier", "positioning", "segments", "channels", "risks") if not brief.get(k)]
+    if missing:
+        out.append("brief is missing " + ", ".join(missing))
+    tier = str(brief.get("launch_tier", "")).lower()
+    if expect.get("tier") and tier not in expect["tier"]:
+        out.append(f"wrong tier: '{tier}', expected {' or '.join(expect['tier'])}")
+    for m in expect.get("mentions", []):
+        if m.lower() not in _text(brief):
+            out.append(f"brief is about something else: never mentions '{m}'")
+    if expect.get("pricing_risk") and not any(
+        w in _text(brief.get("risks") or []) for w in ("pric", "tier", "upgrade", "paywall", "add-on", "cost")
+    ):
+        out.append("pricing changes and no risk says so")
+    items = bets.get("bets") or []
+    if not items or not all(re.search(r"\d", str(b.get("win_target", ""))) for b in items):
+        out.append("a bet has no numeric target")
+    for text in _strings(brief) + _strings(bets):
+        words = re.findall(r"[a-z']+", text.lower())
+        if (len(words) >= 3 and len(set(words)) <= len(words) / 3) or (
+            len(words) >= 8 and len(set(words)) < len(words) / 2
+        ):
+            out.append(f"filler text: '{text[:40]}'")
+            break
+    return out
+
+
+def _strings(obj) -> list[str]:
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, dict):
+        return [s for v in obj.values() for s in _strings(v)]
+    if isinstance(obj, list):
+        return [s for v in obj for s in _strings(v)]
+    return []
 
 
 def score_bets(bets: dict, brief: dict | None = None) -> tuple[int, int, list[str]]:

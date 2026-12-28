@@ -1,8 +1,8 @@
 # Halden GTM Desk
 
-A small, hosted demo of the loop I run as a product marketer. A feature comes in. A structured GTM brief comes out. The brief becomes scored marketing bets, and the approved bets land in a campaign queue. It runs in a browser on invented data for a fictional company called Halden, which sells field service software to commercial HVAC contractors. The point is that you can watch the whole workflow run in about three minutes without installing anything.
+A small, hosted demo of the loop I ran as a product marketer. A feature comes in. A structured GTM brief comes out. The brief becomes scored marketing bets, and the approved bets land in a campaign queue. It runs in a browser on invented data for a fictional company called Halden, which sells field service software to commercial HVAC contractors. The point is that you can watch the whole workflow run in about three minutes without installing anything.
 
-**Live demo: [halden-gtm-desk.onrender.com](https://halden-gtm-desk.onrender.com)** (free tier, so the first load after a quiet spell takes about a minute while it wakes; it runs in offline mode on the three recorded examples).
+**Live demo: [halden-gtm-desk.onrender.com](https://halden-gtm-desk.onrender.com)** (free tier, so the first load after a quiet spell takes about a minute while it wakes; it replays three prepared examples, written ahead of time, and makes no model calls; run it with your own key to see live output).
 
 ![Halden GTM Desk after a brief and two approved bets](docs/screenshot.png)
 
@@ -33,10 +33,10 @@ cd halden-gtm-desk
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # optional: add ANTHROPIC_API_KEY for live runs
-uvicorn app:app --reload
+uvicorn app:app --reload --env-file .env
 ```
 
-Open http://127.0.0.1:8000. Without a key the app runs in offline mode and replays the three recorded examples, so you can click through the whole loop. With a key it calls the model and streams the output.
+Open http://127.0.0.1:8000. Without a key the app runs in offline mode and replays three prepared examples, so you can click through the whole loop. With a key it calls the model and streams the output.
 
 Tests run offline by default and never touch the network:
 
@@ -49,9 +49,9 @@ pytest --live          # adds one real brief and one real bets call
 ## How it's built
 
 - Python 3.11, FastAPI, the Anthropic Python SDK with streaming, and one `index.html` with vanilla JavaScript. No build step.
-- `skills/halden_voice.md`, `skills/brief.md` and `skills/bets.md` are the instructions the model loads. To change the output you edit markdown and commit it. The tests check that the recorded outputs follow those rules (tier names, segment counts, no hype words, a win target on every bet).
+- `skills/halden_voice.md`, `skills/brief.md` and `skills/bets.md` are the instructions the model loads. To change the output you edit markdown and commit it. The tests check that the examples follow those rules (tier names, segment counts, no hype words, a win target on every bet).
 - `examples/` holds three intakes with their brief and bets. Offline mode replays them; the live test checks that a real call produces the same shape.
-- The API key stays on the server. The hosted demo has a daily cap (40 runs by default) and a per-address cap (5 an hour), both set by environment variables. When a cap is hit the page says so and points at the code.
+- The API key stays on the server. If you host it with a key, it has a daily cap (40 runs by default) and a per address cap (5 an hour), both set by environment variables. When a cap is hit the page says so and points at the code.
 - `render.yaml`, `fly.toml` and a `Dockerfile` cover two hosts. GitHub Actions runs lint and tests on every push.
 
 ## Deploy
@@ -60,11 +60,11 @@ pytest --live          # adds one real brief and one real bets call
 
 **Fly.** `fly launch --copy-config --no-deploy`, then `fly secrets set ANTHROPIC_API_KEY=...` and `fly deploy`. The config scales to zero when idle.
 
-The caps are there so a stranger can't run up a bill on a public URL. Lower `HALDEN_DAILY_CAP` if you want a tighter ceiling.
+The caps live in memory and reset when the host restarts, so they slow a stranger down and don't fully stop one. Set a spend limit in the Anthropic console before you put a key on a public URL.
 
-## What this is a demo of
+## Why it works this way
 
-I built the production pattern for a software company, and this repo is its shape rebuilt from scratch on invented data. A few things I'd want an operator to notice.
+I built the production pattern for a software company, and this repo is its shape rebuilt from scratch on invented data.
 
 **Intake comes before the brief because the brief is only as good as the question.** Most launch briefs go wrong at the start. Nobody wrote down who asked for the feature or whether it touches pricing, so the brief positions a tier gate as a free improvement and sales finds out on a call. Five fields up front fix most of that.
 
@@ -78,14 +78,14 @@ I built the production pattern for a software company, and this repo is its shap
 
 ## Checking a prompt change before it ships
 
-The skill files are the product, so a change to one gets graded before it merges. `evals/rubric.py` encodes the house rules as deterministic checks (tier chosen and defended, three segments, a channel count that fits the tier, a pricing risk when pricing is touched, every bet with a hypothesis in the right form and a numeric target with a baseline, no hype words). `evals/cases.json` holds the three recorded intakes plus three harder ones: a bug fix that should land quiet, a revenue-share feature that must be major and name the pricing risk, and a tier-gated convenience feature.
+The skill files are the product, so a change to one gets graded before it merges. `evals/rubric.py` encodes the house rules as deterministic checks (tier chosen and defended, three segments, a channel count that fits the tier, a pricing risk when pricing is touched, every bet with a hypothesis in the right form and a numeric target with a baseline, no hype words). `evals/cases.json` holds the three example intakes plus three harder ones: a bug fix that should land quiet, a revenue-share feature that must be major and name the pricing risk, and a tier-gated convenience feature.
 
 ```bash
-python3 evals/run.py            # grades the recorded examples, no key needed
+python3 evals/run.py            # grades the prepared examples, no key needed
 python3 evals/run.py --live -n 2   # calls the model twice per case, then grades
 ```
 
-Each run writes a scorecard to `evals/results/` and fails under 85/100. The `evals` workflow in Actions runs the live version on demand with the repository's `ANTHROPIC_API_KEY` secret and posts the scorecard to the job summary. The offline rubric runs in CI on every push, so the examples can't drift from the rules either.
+Each run writes a scorecard to `evals/results/` and fails under 85/100, or when any case breaks a must pass rule such as the wrong tier. No live scorecard is published here yet. The offline score only grades the prepared examples, so it says nothing about a model. The `evals` workflow in Actions runs the live version on demand with the repository's `ANTHROPIC_API_KEY` secret and posts the scorecard to the job summary. The offline rubric runs in CI on every push, so the examples can't drift from the rules either.
 
 Design notes and the choices I'd still make differently are in [docs/pattern.md](docs/pattern.md).
 

@@ -22,7 +22,7 @@
   header h1 { font-size:15px; margin:0; font-weight:600; letter-spacing:.2px; }
   header .sub { color:var(--muted); font-size:12px; }
   header .right { margin-left:auto; font-size:12px; color:var(--muted); display:flex; gap:14px; align-items:center; }
-  header a { color:inherit; }
+  header a, aside a { color:inherit; }
   main { display:grid; grid-template-columns: 300px 1fr; gap:0; min-height:calc(100vh - 42px); }
   @media (max-width: 860px) { main { grid-template-columns:1fr; } aside { border-right:0; border-bottom:1px solid var(--line); position:static; max-height:none; } }
   aside { border-right:1px solid var(--line); padding:14px 16px; background:var(--panel); position:sticky; top:42px; align-self:start; max-height:calc(100vh - 42px); overflow:auto; }
@@ -81,6 +81,7 @@
   <aside>
     <h2>1. Intake</h2>
     <div class="examples" id="examples"></div>
+    <p class="muted" id="offNote" hidden>This copy replays three prepared examples, written ahead of time, so you can see how the steps fit together. It makes no model calls. To try your own feature, <a href="https://github.com/kylewhatnall/halden-gtm-desk#run-it-locally-in-ten-minutes">run it with your own key</a>.</p>
     <form id="intake">
       <label>Feature name</label><input name="feature" required maxlength="120">
       <label>What it does</label><textarea name="what" required maxlength="1200"></textarea>
@@ -91,7 +92,7 @@
       <input type="hidden" name="example_id">
       <div class="row" style="margin-top:12px">
         <button class="primary" type="submit" id="runBrief">Write the brief</button>
-        <button type="button" id="reset">Clear</button>
+        <button type="button" id="clearBtn">Clear</button>
       </div>
       <p class="err" id="err"></p>
     </form>
@@ -125,17 +126,17 @@
     </div>
 
     <div class="card">
-      <details id="hood"><summary>Prompt and skills: the exact system prompt and skill files this run used</summary>
+      <details id="hood"><summary>Prompt and skills: the system prompt and skill files a live run uses</summary>
         <div id="hoodBody" class="muted">Loading…</div>
       </details>
     </div>
   </section>
 </main>
-<footer>Halden is a fictional company. Every customer, number and quote on this page is invented. Built by Kyle Whatnall as a from-scratch demo of a pattern; nothing here comes from a real employer's code or data.</footer>
+<footer>Halden is a fictional company. Every customer, number and quote on this page is invented. Built by Kyle Whatnall with Claude Code; nothing here comes from a real employer's code or data.</footer>
 
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { intake: null, brief: null, bets: null };
+const state = { intake: null, brief: null, bets: null, offline: false };
 const OWNERS = { "PMM": "Dana Okafor", "Lifecycle marketer": "Priya Venkat", "CSM lead": "Marcus Lind", "Sales enablement": "Jo Castellanos", "Content": "Theo Brandt", "Partner manager": "Ines Moreau" };
 
 function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -152,13 +153,20 @@ async function loadExamples(){
   });
 }
 async function loadUsage(){
-  try { const u = await (await fetch("/api/usage")).json();
-    $("usage").textContent = u.offline ? "offline mode: replaying recorded runs" : `${u.runs_today}/${u.daily_cap} runs today · ${u.model}`;
+  try { const u = await (await fetch("/api/usage")).json(); setOffline(u.offline);
+    $("usage").textContent = u.offline ? "sample mode: three prepared examples" : `${u.runs_today}/${u.daily_cap} runs today · ${u.model}`;
   } catch {}
+}
+function setOffline(on){
+  state.offline = on; $("offNote").hidden = !on; $("clearBtn").hidden = on;
+  for (const el of $("intake").querySelectorAll("input, textarea")) el.readOnly = on;
+  $("intake").elements.pricing_impact.style.pointerEvents = on ? "none" : "";
+  $("intake").elements.pricing_impact.tabIndex = on ? -1 : 0;
+  if (on && !$("intake").elements.example_id.value) { const b = $("examples").querySelector("button"); if (b) b.click(); }
 }
 async function loadHood(){
   try { const h = await (await fetch("/api/under-the-hood")).json();
-    $("hoodBody").innerHTML = `<p>Model: <code>${esc(h.model)}</code>${h.offline ? " (offline mode, so the recorded example is replayed instead of a live call)" : ""}. The system prompt is the two markdown files below joined together; the user message is the intake form, or the approved brief for the bets step. To change the output you edit these files and commit them.</p>`
+    $("hoodBody").innerHTML = `<p>Model: <code>${esc(h.model)}</code>${h.offline ? " (sample mode: this copy shows prepared examples and makes no model calls)" : ""}. The system prompt is the two markdown files below joined together; the user message is the intake form, or the approved brief for the bets step. To change the output you edit these files and commit them.</p>`
       + Object.entries(h.skills).map(([k,v]) => `<p><strong>skills/${esc(k)}.md</strong></p><pre class="skill">${esc(v)}</pre>`).join("");
   } catch { $("hoodBody").textContent = "Couldn't load."; }
 }
@@ -174,6 +182,7 @@ async function stream(url, body, rawEl, onDone){
     let i; while ((i = buf.indexOf("\n\n")) >= 0) {
       const frame = buf.slice(0, i); buf = buf.slice(i+2);
       if (frame.startsWith("event: done")) continue;
+      if (frame.startsWith("event: error")) throw new Error(JSON.parse(frame.split("\n")[1].slice(6)));
       const line = frame.split("\n").find(l => l.startsWith("data: ")); if (!line) continue;
       text += JSON.parse(line.slice(6)); rawEl.textContent = text; rawEl.scrollTop = rawEl.scrollHeight;
     }
@@ -184,7 +193,7 @@ async function stream(url, body, rawEl, onDone){
   rawEl.hidden = true; onDone(parsed);
 }
 
-function ed(path, v){ return `<span contenteditable data-path="${esc(path)}">${esc(v)}</span>`; }
+function ed(path, v){ return state.offline ? esc(v) : `<span contenteditable data-path="${esc(path)}">${esc(v)}</span>`; }
 function renderBrief(b){
   $("tier").textContent = b.launch_tier || "";
   $("briefDoc").innerHTML = `
@@ -253,7 +262,7 @@ $("intake").onsubmit = async (e) => {
   $("briefCard").hidden = false; $("betsCard").hidden = true; $("briefDoc").innerHTML = ""; $("runBets").disabled = true; $("runBrief").disabled = true;
   $("briefStatus").textContent = "Writing…"; setStep(2);
   try {
-    await stream("/api/brief", state.intake, $("briefRaw"), (b) => { state.brief = b; renderBrief(b); $("briefStatus").textContent = "Click any line to edit it. The edited brief is what the bets step reads."; $("runBets").disabled = false; });
+    await stream("/api/brief", state.intake, $("briefRaw"), (b) => { state.brief = b; renderBrief(b); $("briefStatus").textContent = state.offline ? "Prepared example. With a key, every line is editable and the bets step reads your edits." : "Click any line to edit it. The edited brief is what the bets step reads."; $("runBets").disabled = false; });
   } catch (err) { $("err").textContent = err.message; $("briefStatus").textContent = ""; }
   $("runBrief").disabled = false; loadUsage();
 };
@@ -264,9 +273,9 @@ $("runBets").onclick = async () => {
   } catch (err) { $("err").textContent = err.message; $("betsStatus").textContent = ""; }
   $("runBets").disabled = false; loadUsage();
 };
-$("reset").onclick = () => { $("intake").reset(); $("briefCard").hidden = true; $("betsCard").hidden = true; $("err").textContent = ""; setStep(1); };
+$("clearBtn").onclick = () => { $("intake").reset(); $("intake").elements.example_id.value = ""; $("briefCard").hidden = true; $("betsCard").hidden = true; $("err").textContent = ""; setStep(1); };
 
-loadExamples(); loadUsage(); loadHood(); renderQueue();
+loadExamples().then(loadUsage); loadHood(); renderQueue();
 </script>
 </body>
 </html>

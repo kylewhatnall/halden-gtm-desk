@@ -24,7 +24,7 @@
       "pricing_impact": "none"
     },
     "expect": {"tier": ["quiet"], "mentions": ["invoice"], "pricing_risk": false,
-               "max_channels": 4, "note": "A bug fix should land as a quiet release with release notes and a help article, not a launch."}
+               "max_channels": 2, "note": "A bug fix should land as a quiet release with release notes and a help article, not a launch."}
   },
   {
     "id": "maintenance-agreements",

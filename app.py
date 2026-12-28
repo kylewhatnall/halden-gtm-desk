@@ -2,12 +2,13 @@
 
 Everything here is invented. Halden is a fictional field service software company. The model calls go
 through the Anthropic API with a server-side key; the browser never sees it. Without a key the app runs in
-offline mode and replays the recorded examples, so the demo and the tests work on a laptop with no account.
+offline mode and replays three prepared examples, so the page and the tests work on a laptop with no account.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 from collections import defaultdict
@@ -17,16 +18,19 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).resolve().parent
 SKILLS = ROOT / "skills"
 EXAMPLES = ROOT / "examples"
 
-MODEL = os.environ.get("HALDEN_MODEL", "claude-sonnet-4-5")
+MODEL = os.environ.get("HALDEN_MODEL", "claude-sonnet-5-6")
 DAILY_CAP = int(os.environ.get("HALDEN_DAILY_CAP", "40"))
 IP_HOURLY_CAP = int(os.environ.get("HALDEN_IP_HOURLY_CAP", "5"))
+MAX_BRIEF_CHARS = 20_000
 OFFLINE = os.environ.get("HALDEN_OFFLINE") == "1" or not os.environ.get("ANTHROPIC_API_KEY")
+
+log = logging.getLogger("halden")
 
 app = FastAPI(title="Halden GTM Desk", docs_url=None, redoc_url=None)
 
@@ -46,6 +50,13 @@ class Intake(BaseModel):
 class BetsRequest(BaseModel):
     intake: Intake
     brief: dict
+
+    @field_validator("brief")
+    @classmethod
+    def brief_is_a_sane_size(cls, v: dict) -> dict:
+        if len(json.dumps(v)) > MAX_BRIEF_CHARS:
+            raise ValueError(f"brief is over {MAX_BRIEF_CHARS} characters")
+        return v
 
 
 # ---------------------------------------------------------------- skills and prompts
@@ -117,22 +128,23 @@ def load_examples() -> list[dict]:
 
 
 def find_example(intake: Intake) -> dict:
-    """Offline mode: match the chosen example by id, then by feature name, else replay the first one."""
-    exs = load_examples()
-    for ex in exs:
-        if intake.example_id and ex["id"] == intake.example_id:
+    """Offline mode only has the three examples. Anything else gets a clear no, never someone else's brief."""
+    want = intake.model_dump(exclude={"example_id"})
+    for ex in load_examples():
+        if ex["intake"] == want:
             return ex
-    for ex in exs:
-        if ex["intake"]["feature"].lower() == intake.feature.strip().lower():
-            return ex
-    return exs[0]
+    raise HTTPException(
+        409,
+        "This copy only replays its three prepared examples. "
+        "Run it on your own machine with an API key to try your own feature.",
+    )
 
 
 # ---------------------------------------------------------------- streaming
 
 
 async def replay(text: str) -> AsyncIterator[str]:
-    """Offline mode streams the recorded output in small pieces so the UI behaves the same way."""
+    """Offline mode streams the saved example in small pieces so the UI behaves the same way."""
     import asyncio
 
     for i in range(0, len(text), 24):
@@ -152,12 +164,21 @@ async def call_model(system: str, user: str, max_tokens: int) -> AsyncIterator[s
     ) as stream:
         async for chunk in stream.text_stream:
             yield chunk
+        final = await stream.get_final_message()
+    if final.stop_reason == "max_tokens":
+        raise RuntimeError("The model ran out of room before it finished. Try a shorter intake.")
 
 
 def sse(gen: AsyncIterator[str]) -> StreamingResponse:
     async def body():
-        async for piece in gen:
-            yield "data: " + json.dumps(piece) + "\n\n"
+        try:
+            async for piece in gen:
+                yield "data: " + json.dumps(piece) + "\n\n"
+        except Exception as e:  # the response has already started, so the page has to hear about it in the stream
+            log.exception("model call failed")
+            msg = str(e) if isinstance(e, RuntimeError) else f"The model call failed ({type(e).__name__})."
+            yield "event: error\ndata: " + json.dumps(msg) + "\n\n"
+            return
         yield "event: done\ndata: {}\n\n"
 
     return StreamingResponse(body(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
@@ -198,7 +219,7 @@ async def brief(intake: Intake, request: Request):
         ex = find_example(intake)
         return sse(replay(json.dumps(ex["brief"], indent=2)))
     check_limits(request)
-    return sse(call_model(system_prompt("brief"), brief_user_message(intake), 2000))
+    return sse(call_model(system_prompt("brief"), brief_user_message(intake), 4000))
 
 
 @app.post("/api/bets")
@@ -207,7 +228,7 @@ async def bets(req: BetsRequest, request: Request):
         ex = find_example(req.intake)
         return sse(replay(json.dumps(ex["bets"], indent=2)))
     check_limits(request)
-    return sse(call_model(system_prompt("bets"), bets_user_message(req.intake, req.brief), 2500))
+    return sse(call_model(system_prompt("bets"), bets_user_message(req.intake, req.brief), 4000))
 
 
 @app.get("/healthz")
