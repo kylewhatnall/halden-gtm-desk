@@ -5,7 +5,8 @@
     python3 evals/run.py --live         # call the model for every case in evals/cases.json, then grade
     python3 evals/run.py --live -n 2    # two runs per case, to see variance
 
-Writes evals/results/live.md or offline.md and prints the summary. Exit code 1 when the average falls under PASS or any case
+Writes evals/results/live.md or offline.md and prints the summary. Exit code 1 when the average falls under PASS or
+any case
 breaks a must pass rule.
 """
 
@@ -90,7 +91,7 @@ def main():
         else "offline. These are the prepared examples, so this checks the examples and the rubric, not a model"
     )
     out = [
-        f"# Halden eval scorecard",
+        "# Halden eval scorecard",
         "",
         f"Mode: {mode}. Average {avg}/100, pass mark {PASS}.",
         "",

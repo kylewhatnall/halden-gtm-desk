@@ -292,7 +292,7 @@ def grade(run: dict, case: dict) -> dict:
 def scorecard(rows: list[dict], via: str, skills: str = "") -> str:
     good = sum(r["ok"] for r in rows)
     out = [
-        f"# Agent scorecard",
+        "# Agent scorecard",
         "",
         f"{good} of {len(rows)} cases passed. Model {MODEL}, run through {via}, skills {skills or skills_version()}.",
         "",
