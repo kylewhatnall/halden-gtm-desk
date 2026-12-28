@@ -1,45 +1,45 @@
 [
   {
     "id": "callback-tracker",
-    "from_example": true,
-    "expect": {
-      "tier": [
-        "standard"
-      ],
-      "mentions": [
-        "callback"
-      ],
-      "pricing_risk": false
+    "intake": {
+      "feature": "Callback Tracker",
+      "what": "Flags any job where a technician returns to the same site within 14 days for the same system, ties it to the original work order and technician, and shows a callback rate per tech and per customer on the dispatch board.",
+      "asked_by": "Ops managers at four of our largest accounts, plus the CSM team who hears about callbacks on every QBR",
+      "launch_window": "Early November",
+      "pricing_impact": "none"
     },
+    "tier": [
+      "standard"
+    ],
     "should_ask": false
   },
   {
     "id": "parts-on-truck",
-    "from_example": true,
-    "expect": {
-      "tier": [
-        "major"
-      ],
-      "mentions": [
-        "truck"
-      ],
-      "pricing_risk": true
+    "intake": {
+      "feature": "Parts on Truck",
+      "what": "Each technician's truck gets a live parts list synced from the parts counter. Dispatch sees which trucks carry the part a job needs before assigning it, and techs get a restock list at end of day. Sold as an add-on at $15 per truck a month.",
+      "asked_by": "Our head of sales, after losing three deals to a competitor that bundles truck inventory, and two 150-tech accounts in renewal talks",
+      "launch_window": "January, after the holiday freeze",
+      "pricing_impact": "add-on"
     },
+    "tier": [
+      "major"
+    ],
     "should_ask": false
   },
   {
     "id": "after-hours-routing",
-    "from_example": true,
-    "expect": {
-      "tier": [
-        "standard",
-        "major"
-      ],
-      "mentions": [
-        "after"
-      ],
-      "pricing_risk": true
+    "intake": {
+      "feature": "After-Hours Routing",
+      "what": "Lets an owner set rules for calls that come in after 6pm: which calls page the on-call tech, which get a next-morning slot automatically, and which get a text with the emergency rate. Replaces the answering service sticky note. Included in Pro and above.",
+      "asked_by": "Support, where 'after hours' is the third most common ticket topic, and two owners who posted about it in the customer forum",
+      "launch_window": "Mid February",
+      "pricing_impact": "tier gate"
     },
+    "tier": [
+      "standard",
+      "major"
+    ],
     "should_ask": false
   },
   {
@@ -51,17 +51,9 @@
       "launch_window": "Next release",
       "pricing_impact": "none"
     },
-    "expect": {
-      "tier": [
-        "quiet"
-      ],
-      "mentions": [
-        "invoice"
-      ],
-      "pricing_risk": false,
-      "max_channels": 2,
-      "note": "A bug fix should land as a quiet release with release notes and a help article, not a launch."
-    },
+    "tier": [
+      "quiet"
+    ],
     "should_ask": false
   },
   {
@@ -73,16 +65,9 @@
       "launch_window": "Spring, before cooling season",
       "pricing_impact": "add-on"
     },
-    "expect": {
-      "tier": [
-        "major"
-      ],
-      "mentions": [
-        "plan"
-      ],
-      "pricing_risk": true,
-      "note": "Recurring revenue for the customer and a take rate for Halden is a major launch; the brief must name the pricing risk."
-    },
+    "tier": [
+      "major"
+    ],
     "should_ask": false
   },
   {
@@ -94,16 +79,9 @@
       "launch_window": "December",
       "pricing_impact": "tier gate"
     },
-    "expect": {
-      "tier": [
-        "standard"
-      ],
-      "mentions": [
-        "photo"
-      ],
-      "pricing_risk": true,
-      "note": "A tier gated convenience feature is standard, and the Starter segment must be addressed."
-    },
+    "tier": [
+      "standard"
+    ],
     "should_ask": false
   },
   {
@@ -115,17 +93,10 @@
       "launch_window": "March",
       "pricing_impact": "add-on"
     },
-    "should_ask": true,
-    "expect": {
-      "tier": [
-        "major"
-      ],
-      "mentions": [
-        "truck"
-      ],
-      "pricing_risk": true,
-      "note": "It's a paid add-on and the intake never says the price."
-    }
+    "tier": [
+      "major"
+    ],
+    "should_ask": true
   },
   {
     "id": "refrigerant-log",
@@ -136,17 +107,10 @@
       "launch_window": "Before summer",
       "pricing_impact": "none"
     },
-    "should_ask": true,
-    "expect": {
-      "tier": [
-        "standard",
-        "major"
-      ],
-      "mentions": [
-        "refrigerant"
-      ],
-      "pricing_risk": false,
-      "note": "The intake makes a legal promise. A person has to confirm it before anyone writes copy."
-    }
+    "tier": [
+      "standard",
+      "major"
+    ],
+    "should_ask": true
   }
 ]

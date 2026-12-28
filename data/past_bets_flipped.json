@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Open the feature email with a dollar figure",
+    "audience": "owners",
+    "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+    "target": "Clicks from 11% to 16%",
+    "result": "won",
+    "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+    "feature": "Callback Tracker"
+  },
+  {
+    "title": "Webinar for dispatchers at 10am",
+    "audience": "dispatchers",
+    "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+    "target": "15% of those invited come",
+    "result": "lost",
+    "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+    "feature": "Dispatch Board"
+  },
+  {
+    "title": "In-app card on the dispatch board",
+    "audience": "dispatchers",
+    "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+    "target": "Opens from 12% to 20%",
+    "result": "won",
+    "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+    "feature": "Dispatch Board"
+  },
+  {
+    "title": "Discount for adding a paid module in the first month",
+    "audience": "owners",
+    "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+    "target": "Uptake from 8% to 13%",
+    "result": "lost",
+    "learned": "8% with the discount and 8% without, so it only cost margin.",
+    "feature": "Job Costing"
+  },
+  {
+    "title": "CSM shows the add-on using the customer's own job data",
+    "audience": "service managers",
+    "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+    "target": "Trials from 14% to 30%",
+    "result": "lost",
+    "learned": "3 of 22 accounts started a trial. The generic demo got 3 of 21. Owners said they already knew which jobs had gone wrong.",
+    "feature": "Job Costing"
+  },
+  {
+    "title": "Postcard to dispatch offices",
+    "audience": "dispatchers",
+    "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+    "target": "Visits from 0% to 3%",
+    "result": "lost",
+    "learned": "The code on the card was used twice.",
+    "feature": "Dispatch Board"
+  },
+  {
+    "title": "Help article before launch day",
+    "audience": "office staff",
+    "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+    "target": "Accounts with a ticket from 9% to 5%",
+    "result": "won",
+    "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+    "feature": "Invoice Approvals"
+  },
+  {
+    "title": "Partner newsletter feature",
+    "audience": "owners",
+    "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+    "target": "1% of readers start a trial",
+    "result": "lost",
+    "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+    "feature": "Job Costing"
+  }
+]

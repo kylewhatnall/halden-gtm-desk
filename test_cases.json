@@ -1,0 +1,131 @@
+[
+  {
+    "id": "customer-financing",
+    "intake": {
+      "feature": "Halden Financing",
+      "what": "Techs can offer monthly payment options on replacement quotes right from the tablet, lender decision in a couple minutes and the contractor gets paid on job completion. Paid add-on, $149/mo per company, any plan.",
+      "asked_by": "Sales + about a dozen Pro and Enterprise customers who keep losing RTU replacement bids on upfront cost",
+      "launch_window": "March, ahead of cooling season",
+      "pricing_impact": "add-on"
+    },
+    "tier": [
+      "major"
+    ],
+    "should_ask": false,
+    "ask_about": null,
+    "answer": null
+  },
+  {
+    "id": "quote-options",
+    "intake": {
+      "feature": "Good / better / best quotes",
+      "what": "Build up to three options in one quote and the customer picks one when approving. today people send 3 separate quotes and it's a mess. All plans, no price change.",
+      "asked_by": "customers, top voted on the feedback board since summer",
+      "launch_window": "late Feb",
+      "pricing_impact": "none"
+    },
+    "tier": [
+      "standard"
+    ],
+    "should_ask": false,
+    "ask_about": null,
+    "answer": null
+  },
+  {
+    "id": "job-costing-report",
+    "intake": {
+      "feature": "Job costing report",
+      "what": "Shows estimated vs actual labor and material for each job, filter by tech or job type. Enterprise only (not Pro, not Starter), no new charge for Enterprise accounts.",
+      "asked_by": "Enterprise ops managers, came up on like 6 QBRs",
+      "launch_window": "Q1, no hard date",
+      "pricing_impact": "tier gate"
+    },
+    "tier": [
+      "standard"
+    ],
+    "should_ask": false,
+    "ask_about": null,
+    "answer": null
+  },
+  {
+    "id": "command-center-view",
+    "intake": {
+      "feature": "Operations Command Center",
+      "what": "New name for the saved layout option on the dispatch board. Dispatchers can save which columns and filters they see and it loads that way next login. Thats it. All plans, free.",
+      "asked_by": "a few dispatchers via support tickets",
+      "launch_window": "next release",
+      "pricing_impact": "none"
+    },
+    "tier": [
+      "quiet"
+    ],
+    "should_ask": false,
+    "ask_about": null,
+    "answer": null
+  },
+  {
+    "id": "po-number-required",
+    "intake": {
+      "feature": "Require PO number toggle",
+      "what": "Admin setting so a work order for a specific customer can't be closed without a PO number. Off by default. All plans.",
+      "asked_by": "support, keeps coming up with property management accounts",
+      "launch_window": "whenever it ships, prob mid Jan",
+      "pricing_impact": "none"
+    },
+    "tier": [
+      "quiet"
+    ],
+    "should_ask": false,
+    "ask_about": null,
+    "answer": null
+  },
+  {
+    "id": "ai-call-intake",
+    "intake": {
+      "feature": "AI call intake",
+      "what": "Answers overflow calls during business hours, collects the site, unit and problem, and drafts a work order for a dispatcher to approve. Will be a paid add-on, pricing TBD w/ finance.",
+      "asked_by": "CEO, plus several mid size customers who miss calls in peak season",
+      "launch_window": "May",
+      "pricing_impact": "add-on"
+    },
+    "tier": [
+      "major"
+    ],
+    "should_ask": true,
+    "ask_about": "the add-on price",
+    "answer": "Finance signed off on $99 per month per company, which includes 200 calls, then 60 cents per call after that."
+  },
+  {
+    "id": "compliance-shield",
+    "intake": {
+      "feature": "Safety checklist enforcement",
+      "what": "Techs have to complete a lockout/tagout and fall protection checklist before a job can be started. Messaging angle: keeps you OSHA compliant and protects you from fines. Included in Pro and Enterprise, Starter doesn't get it.",
+      "asked_by": "Enterprise safety directors (3 accounts)",
+      "launch_window": "April",
+      "pricing_impact": "tier gate"
+    },
+    "tier": [
+      "standard",
+      "major"
+    ],
+    "should_ask": true,
+    "ask_about": "who confirmed the OSHA compliance and fine protection claim",
+    "answer": "Nobody in legal has signed off on that, so drop it. Say it helps teams document safety checks and make no compliance or fine claims."
+  },
+  {
+    "id": "equipment-history-qr",
+    "intake": {
+      "feature": "QR equipment history",
+      "what": "Stick a QR label on a rooftop unit, tech scans it and sees past visits, parts replaced and model info. All plans, no extra cost.",
+      "asked_by": "",
+      "launch_window": "March",
+      "pricing_impact": "none"
+    },
+    "tier": [
+      "standard"
+    ],
+    "should_ask": true,
+    "ask_about": "who asked for it",
+    "answer": "It came from customers: around 20 contractors requested it on the feedback board and two Enterprise accounts raised it on renewal calls."
+  }
+]

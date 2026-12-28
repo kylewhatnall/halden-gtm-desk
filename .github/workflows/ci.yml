@@ -10,5 +10,5 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
-      - run: HALDEN_OFFLINE=1 pytest -q
-      - run: python3 evals/run.py
+      - run: pytest -q
+      - run: python score.py --check

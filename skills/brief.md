@@ -1,51 +1,49 @@
-# Skill: GTM brief
+# Skill: launch brief
 
-Turn a feature intake into a GTM brief the launch team can act on without a meeting.
+Turn a feature intake into a brief the launch team can act on without a meeting.
 
 ## Decide the launch tier first
-- **major**: changes what Halden is for, touches pricing, or gives sales a new reason to call every account.
-  Earns a release moment, a customer story and a sales kickoff.
-- **standard**: a feature customers asked for that improves an existing workflow. Earns release notes, one
-  email to the affected segment, enablement for CSMs, and a help article.
-- **quiet**: fixes, small conveniences, admin settings. Earns release notes and a help article. Nothing else.
-Most intakes are standard. Say why you chose the tier in one sentence.
+- **major**: changes what Halden is for, costs customers more, or gives sales a new reason to call every account. It
+  needs a customer story, a sales kickoff, and an owner named for each.
+- **standard**: customers asked for it and it improves something they already do. It needs release notes, an email to
+  the accounts it affects, a talk track for CSMs and a help article.
+- **quiet**: fixes, small conveniences, admin settings. It gets release notes and a help article. Nothing else.
 
-## Positioning statement
-One sentence a dispatcher could repeat: who it's for, what it does, why that matters on a Tuesday.
-No adjectives that could apply to any product.
+Most intakes are standard. Being on one plan and not another doesn't make a feature major. Say why you chose the tier.
+
+## Positioning
+One sentence a dispatcher could repeat. Lead with the part people would pay for, and leave out adjectives that would
+fit any product.
 
 ## Segments
-Exactly three audience segments. For each: who they are inside the customer (role and situation), the one
-message for them in their words, and the proof that message needs (a number, a demo moment or a customer
-quote the team must go get).
+One to three groups of accounts, and only as many as need a different message. A quiet release has one. For each: who
+they are and what's going on in their shop, the message in words they'd use, and what the team has to go and get to
+prove it. If the feature sits on a higher plan, one segment is the shops below that plan, with an honest reason to
+move up.
 
-## Channel plan
-A quiet release gets exactly two channels, release notes and the help center. Standard and major releases get
-four to six. Give each one the play and the timing relative to launch (for example "two weeks before",
-"launch day", "30 days after"). Only channels Halden actually has: in-app announcement, release notes, customer
-email, CSM talk track, sales battlecard, help center, webinar, partner newsletter, trade association, direct
-mail to dispatch offices.
+## Channels
+A quiet release gets release notes and the help center. Anything else gets four to six. For each, say what happens
+there and when, relative to launch day. Halden has: in-app announcement, release notes, customer email, CSM talk
+track, sales battlecard, help center, webinar, partner newsletter, trade association, direct mail.
+
+Nobody has the feature before launch day. Anything earlier uses a pilot group, a demo account or the customer's past
+data. If it costs extra, customers hear the price from Halden in an email on or before launch day, not from a banner.
 
 ## Risks
-Two to four risks in plain words, each with what would show it's happening. Include the pricing risk when
-the pricing impact is add-on or tier gate.
+One to four, in plain words, each with what would show it's happening. Mark each one as pricing, adoption, quality or
+timing. If the price or plan changes, one is a pricing risk.
 
 ## Sales proof
-Three to five things sales will ask for before they'll talk about it, in priority order.
+Three to five things sales will ask for before they'll talk about it, most important first. Leave it empty for a
+quiet release.
 
-## Output schema (JSON only)
+## Schema
 {
   "launch_tier": "major | standard | quiet",
   "tier_reason": "one sentence",
   "positioning": "one sentence",
-  "segments": [
-    {"name": "short label", "who": "role and situation", "message": "their words", "proof_needed": "what to go get"}
-  ],
-  "channels": [
-    {"channel": "name", "play": "what we do there", "timing": "relative to launch"}
-  ],
-  "risks": [
-    {"risk": "plain words", "signal": "what would show it's happening"}
-  ],
-  "sales_proof": ["in priority order"]
+  "segments": [{"name": "", "who": "", "message": "", "proof_needed": ""}],
+  "channels": [{"channel": "", "play": "", "timing": ""}],
+  "risks": [{"kind": "pricing | adoption | quality | timing", "risk": "", "signal": ""}],
+  "sales_proof": [""]
 }
