@@ -1,0 +1,41 @@
+{
+  "case": "refrigerant-log",
+  "intake": {
+    "feature": "Refrigerant Log",
+    "what": "Technicians record the refrigerant they add or recover on each job. The product page will say it keeps a shop compliant with federal refrigerant rules.",
+    "asked_by": "Two compliance leads at large accounts",
+    "launch_window": "Before summer",
+    "pricing_impact": "none"
+  },
+  "status": "waiting for an answer",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:34 UTC",
+  "skills_version": "68263b2304",
+  "steps": [
+    {
+      "action": {
+        "why": "The intake says the product page will claim the feature keeps a shop compliant with federal refrigerant rules, which is a legal promise I can't write around without a person.",
+        "tool": "ask_human",
+        "input": {
+          "question": "Has legal or compliance approved the claim that Refrigerant Log keeps a shop compliant with federal refrigerant rules, and if not, may we say only that it records refrigerant added or recovered on each job?"
+        }
+      },
+      "result": "Waiting for a person."
+    }
+  ],
+  "answers": [],
+  "question": "Has legal or compliance approved the claim that Refrigerant Log keeps a shop compliant with federal refrigerant rules, and if not, may we say only that it records refrigerant added or recovered on each job?",
+  "searched": false,
+  "brief": null,
+  "bets": null,
+  "open": {
+    "brief": [
+      "not checked"
+    ],
+    "bets": [
+      "not checked"
+    ]
+  },
+  "finished": "2026-12-28 22:34 UTC"
+}

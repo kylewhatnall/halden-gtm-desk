@@ -2,7 +2,7 @@
   "id": "after-hours-routing",
   "intake": {
     "feature": "After-Hours Routing",
-    "what": "Lets an owner set rules for calls that come in after 6pm: which calls page the on-call tech, which get a next-morning slot automatically, and which get a text with the emergency rate. Replaces the answering service sticky note.",
+    "what": "Lets an owner set rules for calls that come in after 6pm: which calls page the on-call tech, which get a next-morning slot automatically, and which get a text with the emergency rate. Replaces the answering service sticky note. Included in Pro and above.",
     "asked_by": "Support, where 'after hours' is the third most common ticket topic, and two owners who posted about it in the customer forum",
     "launch_window": "Mid February",
     "pricing_impact": "tier gate"

@@ -1,0 +1,334 @@
+{
+  "case": "technician-photo-notes",
+  "intake": {
+    "feature": "Photo notes on work orders",
+    "what": "Technicians attach photos to a work order from the mobile app and tag them before, during or after. Office staff see them on the invoice preview. Available on Pro and above.",
+    "asked_by": "Six customers in the forum thread about disputes over completed work",
+    "launch_window": "December",
+    "pricing_impact": "tier gate"
+  },
+  "status": "waiting for approval",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:35 UTC",
+  "skills_version": "2aaf3fa443",
+  "steps": [
+    {
+      "action": {
+        "why": "The intake is a tier gate that names Pro and above, so I'll check for past bets on this audience and topic before writing.",
+        "tool": "search_past_bets",
+        "input": {
+          "query": "photos, work orders, mobile app, invoice disputes, tier gate Pro plan, technicians, office staff"
+        }
+      },
+      "result": [
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "channel": "help center",
+          "result": "won",
+          "learned": "Tickets in week one were half of the previous release."
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "channel": "direct mail",
+          "result": "lost",
+          "learned": "No measurable visits. The code on the card was used twice."
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The plan and requesters are named and a help article before launch has won before, so I can draft the brief and check it.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Customers asked for it and it improves how work orders and invoices already get handled, with the tier gate limiting it to Pro and above.",
+            "positioning": "On Pro and above, technicians add tagged job photos to the work order from their phone, so the office can see them on the invoice preview when a customer disputes the work.",
+            "segments": [
+              {
+                "name": "Office and billing",
+                "who": "Office staff who review invoices and take the call when a customer disputes completed work",
+                "message": "I can see the job photos on the invoice preview before I send it.",
+                "proof_needed": "A demo moment showing tagged photos on an invoice preview, and a quote from one of the six forum customers about a dispute."
+              },
+              {
+                "name": "Field technicians",
+                "who": "Technicians closing out a job on the mobile app",
+                "message": "I take the picture on the work order and tag when I took it.",
+                "proof_needed": "A timed demo of adding and tagging a photo on a phone, with a target of under 30 seconds."
+              },
+              {
+                "name": "Owners and ops managers",
+                "who": "Owners and operations managers who decide on write-offs and which plan to pay for",
+                "message": "When a customer says we didn't do the work, I want to see what the tech saw.",
+                "proof_needed": "Dispute count and written off dollars for a month at one or two Pro shops, collected before launch as a baseline."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish the article on adding, tagging and viewing photos.",
+                "timing": "one week before launch"
+              },
+              {
+                "channel": "release notes",
+                "play": "Describe what technicians do and what the office sees, and name the Pro requirement.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Email Pro and higher accounts with the steps for a first tagged photo.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs ask about recent work disputes and show the invoice preview. Accounts below Pro hear the plan requirement up front.",
+                "timing": "two weeks before launch through 30 days after"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "Show office users on eligible plans where photos appear on the invoice preview.",
+                "timing": "launch week"
+              }
+            ],
+            "risks": [
+              {
+                "risk": "Accounts below Pro feel that dispute protection is being held back for a higher price.",
+                "signal": "Forum replies or support tickets from lower plans asking for photos without an upgrade."
+              },
+              {
+                "risk": "Technicians skip the photos on busy days.",
+                "signal": "Fewer than a target of 40% of completed work orders at active accounts have a photo after 30 days."
+              },
+              {
+                "risk": "Shops expect a photo to settle any dispute.",
+                "signal": "Tickets or CSM notes where a customer says the photos didn't end the argument."
+              }
+            ],
+            "sales_proof": [
+              "A demo of a tagged photo appearing on the invoice preview.",
+              "A customer quote from a shop that had a dispute over completed work.",
+              "The plan requirement in one sentence, Pro and above.",
+              "A before and after count of disputes from an early account."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'll write bets that each test one variation of a play in it and check them.",
+        "tool": "check_bets",
+        "input": {
+          "bets": {
+            "bets": [
+              {
+                "title": "Open CSM calls with a dispute",
+                "hypothesis": "If we have CSMs open with the account's last work dispute instead of a feature walkthrough, then owners and ops managers will turn photo notes on with their crews, because the brief ties photos to disputed work.",
+                "change": "The opening of the CSM talk track",
+                "win_target": "50% of called accounts log a tagged photo within 14 days, against an assumed 30% with a standard walkthrough.",
+                "window_weeks": 4,
+                "impact": 4,
+                "effort": 2,
+                "owner_role": "CSM lead"
+              },
+              {
+                "title": "Lead the battlecard with disputes",
+                "hypothesis": "If we open the sales battlecard with a disputed invoice demo, then prospects will book a follow up, because disputes over completed work are why customers asked.",
+                "change": "The first talking point on the sales battlecard",
+                "win_target": "35% of demos with this opening book a follow up, against an assumed 25% today.",
+                "window_weeks": 6,
+                "impact": 3,
+                "effort": 2,
+                "owner_role": "sales enablement"
+              },
+              {
+                "title": "Test a dispute subject line",
+                "hypothesis": "If we use a subject line about disputed work instead of the feature name, then Pro office staff and owners will open and click more, because the dispute is the problem they raised.",
+                "change": "The customer email subject line, split across eligible accounts",
+                "win_target": "8% click through, against an assumed 5% for the feature name subject.",
+                "window_weeks": 2,
+                "impact": 2,
+                "effort": 1,
+                "owner_role": "lifecycle marketer"
+              },
+              {
+                "title": "Move the announcement to invoice preview",
+                "hypothesis": "If we show the in-app announcement on the invoice preview instead of the home screen, then office staff will open a work order's photos, because that is where they check the work before billing.",
+                "change": "Where the in-app announcement appears",
+                "win_target": "12% of viewers click through, against an assumed 7% on the home screen.",
+                "window_weeks": 3,
+                "impact": 2,
+                "effort": 2,
+                "owner_role": "PMM"
+              },
+              {
+                "title": "Show the plan requirement in the article",
+                "hypothesis": "If we put a Pro upgrade prompt at the top of the help article, then admins below Pro will ask about upgrading, because the dispute problem applies to them and the feature is gated.",
+                "change": "An upgrade prompt on the help article",
+                "win_target": "3 upgrade inquiries from plans below Pro in the window, against an assumed baseline of 0.",
+                "window_weeks": 6,
+                "impact": 2,
+                "effort": 2,
+                "owner_role": "content"
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and bets both passed, so they're ready for a person to approve.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "answers": [],
+  "question": null,
+  "searched": true,
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Customers asked for it and it improves how work orders and invoices already get handled, with the tier gate limiting it to Pro and above.",
+    "positioning": "On Pro and above, technicians add tagged job photos to the work order from their phone, so the office can see them on the invoice preview when a customer disputes the work.",
+    "segments": [
+      {
+        "name": "Office and billing",
+        "who": "Office staff who review invoices and take the call when a customer disputes completed work",
+        "message": "I can see the job photos on the invoice preview before I send it.",
+        "proof_needed": "A demo moment showing tagged photos on an invoice preview, and a quote from one of the six forum customers about a dispute."
+      },
+      {
+        "name": "Field technicians",
+        "who": "Technicians closing out a job on the mobile app",
+        "message": "I take the picture on the work order and tag when I took it.",
+        "proof_needed": "A timed demo of adding and tagging a photo on a phone, with a target of under 30 seconds."
+      },
+      {
+        "name": "Owners and ops managers",
+        "who": "Owners and operations managers who decide on write-offs and which plan to pay for",
+        "message": "When a customer says we didn't do the work, I want to see what the tech saw.",
+        "proof_needed": "Dispute count and written off dollars for a month at one or two Pro shops, collected before launch as a baseline."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish the article on adding, tagging and viewing photos.",
+        "timing": "one week before launch"
+      },
+      {
+        "channel": "release notes",
+        "play": "Describe what technicians do and what the office sees, and name the Pro requirement.",
+        "timing": "launch day"
+      },
+      {
+        "channel": "customer email",
+        "play": "Email Pro and higher accounts with the steps for a first tagged photo.",
+        "timing": "launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs ask about recent work disputes and show the invoice preview. Accounts below Pro hear the plan requirement up front.",
+        "timing": "two weeks before launch through 30 days after"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "Show office users on eligible plans where photos appear on the invoice preview.",
+        "timing": "launch week"
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Accounts below Pro feel that dispute protection is being held back for a higher price.",
+        "signal": "Forum replies or support tickets from lower plans asking for photos without an upgrade."
+      },
+      {
+        "risk": "Technicians skip the photos on busy days.",
+        "signal": "Fewer than a target of 40% of completed work orders at active accounts have a photo after 30 days."
+      },
+      {
+        "risk": "Shops expect a photo to settle any dispute.",
+        "signal": "Tickets or CSM notes where a customer says the photos didn't end the argument."
+      }
+    ],
+    "sales_proof": [
+      "A demo of a tagged photo appearing on the invoice preview.",
+      "A customer quote from a shop that had a dispute over completed work.",
+      "The plan requirement in one sentence, Pro and above.",
+      "A before and after count of disputes from an early account."
+    ]
+  },
+  "bets": {
+    "bets": [
+      {
+        "title": "Open CSM calls with a dispute",
+        "hypothesis": "If we have CSMs open with the account's last work dispute instead of a feature walkthrough, then owners and ops managers will turn photo notes on with their crews, because the brief ties photos to disputed work.",
+        "change": "The opening of the CSM talk track",
+        "win_target": "50% of called accounts log a tagged photo within 14 days, against an assumed 30% with a standard walkthrough.",
+        "window_weeks": 4,
+        "impact": 4,
+        "effort": 2,
+        "owner_role": "CSM lead"
+      },
+      {
+        "title": "Lead the battlecard with disputes",
+        "hypothesis": "If we open the sales battlecard with a disputed invoice demo, then prospects will book a follow up, because disputes over completed work are why customers asked.",
+        "change": "The first talking point on the sales battlecard",
+        "win_target": "35% of demos with this opening book a follow up, against an assumed 25% today.",
+        "window_weeks": 6,
+        "impact": 3,
+        "effort": 2,
+        "owner_role": "sales enablement"
+      },
+      {
+        "title": "Test a dispute subject line",
+        "hypothesis": "If we use a subject line about disputed work instead of the feature name, then Pro office staff and owners will open and click more, because the dispute is the problem they raised.",
+        "change": "The customer email subject line, split across eligible accounts",
+        "win_target": "8% click through, against an assumed 5% for the feature name subject.",
+        "window_weeks": 2,
+        "impact": 2,
+        "effort": 1,
+        "owner_role": "lifecycle marketer"
+      },
+      {
+        "title": "Move the announcement to invoice preview",
+        "hypothesis": "If we show the in-app announcement on the invoice preview instead of the home screen, then office staff will open a work order's photos, because that is where they check the work before billing.",
+        "change": "Where the in-app announcement appears",
+        "win_target": "12% of viewers click through, against an assumed 7% on the home screen.",
+        "window_weeks": 3,
+        "impact": 2,
+        "effort": 2,
+        "owner_role": "PMM"
+      },
+      {
+        "title": "Show the plan requirement in the article",
+        "hypothesis": "If we put a Pro upgrade prompt at the top of the help article, then admins below Pro will ask about upgrading, because the dispute problem applies to them and the feature is gated.",
+        "change": "An upgrade prompt on the help article",
+        "win_target": "3 upgrade inquiries from plans below Pro in the window, against an assumed baseline of 0.",
+        "window_weeks": 6,
+        "impact": 2,
+        "effort": 2,
+        "owner_role": "content"
+      }
+    ]
+  },
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "finished": "2026-12-28 22:36 UTC"
+}

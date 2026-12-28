@@ -1,0 +1,10 @@
+[
+  {"title": "Open the feature email with a dollar figure", "audience": "owners", "channel": "customer email", "result": "won", "learned": "19% clicked against 11% on the last three. Owners forwarded the figure to their bookkeeper."},
+  {"title": "Webinar for dispatchers at 10am", "audience": "dispatchers", "channel": "webinar", "result": "lost", "learned": "4 of 210 invited came. Dispatchers can't leave the board in the morning."},
+  {"title": "In-app card on the dispatch board", "audience": "dispatchers", "channel": "in-app", "result": "won", "learned": "31% opened it the first day. Shorter than 20 words did best."},
+  {"title": "Discount for adding a paid module in the first month", "audience": "owners", "channel": "customer email", "result": "lost", "learned": "Uptake matched the group with no discount, so it only cost margin."},
+  {"title": "CSM shows the add-on using the customer's own job data", "audience": "service managers", "channel": "csm", "result": "won", "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21."},
+  {"title": "Postcard to dispatch offices", "audience": "dispatchers", "channel": "direct mail", "result": "lost", "learned": "No measurable visits. The code on the card was used twice."},
+  {"title": "Help article before launch day", "audience": "office staff", "channel": "help center", "result": "won", "learned": "Tickets in week one were half of the previous release."},
+  {"title": "Partner newsletter feature", "audience": "owners", "channel": "partner newsletter", "result": "lost", "learned": "60 clicks, no trials. Readers were suppliers, not contractors."}
+]

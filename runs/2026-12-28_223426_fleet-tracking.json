@@ -1,0 +1,41 @@
+{
+  "case": "fleet-tracking",
+  "intake": {
+    "feature": "Fleet Tracking",
+    "what": "Shows every truck on a live map on the dispatch board, with arrival times and a day's route history for each technician.",
+    "asked_by": "Eleven accounts that also pay for a separate tracking product",
+    "launch_window": "March",
+    "pricing_impact": "add-on"
+  },
+  "status": "waiting for an answer",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:34 UTC",
+  "skills_version": "68263b2304",
+  "steps": [
+    {
+      "action": {
+        "why": "Fleet Tracking is an add-on and the intake doesn't say what the customer will pay, so I need that before writing anything.",
+        "tool": "ask_human",
+        "input": {
+          "question": "What will a customer pay for the Fleet Tracking add-on (the amount and whether it's per truck, per technician or per account, per month)?"
+        }
+      },
+      "result": "Waiting for a person."
+    }
+  ],
+  "answers": [],
+  "question": "What will a customer pay for the Fleet Tracking add-on (the amount and whether it's per truck, per technician or per account, per month)?",
+  "searched": false,
+  "brief": null,
+  "bets": null,
+  "open": {
+    "brief": [
+      "not checked"
+    ],
+    "bets": [
+      "not checked"
+    ]
+  },
+  "finished": "2026-12-28 22:34 UTC"
+}

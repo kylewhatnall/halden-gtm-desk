@@ -8,7 +8,35 @@ A small, hosted demo of the loop I ran as a product marketer. A feature comes in
 
 Everything on the page is made up. No employer's code, customers, numbers or briefs are in here. I rebuilt the pattern from scratch so a reader can watch it run.
 
-## The loop
+## The agent
+
+`agent.py` is the part that decides things for itself. It gets an intake and picks its own next step until the work is ready for a person.
+
+- **Looks at what was tried before.** It searches past bets, with whether they won or lost and why.
+- **Checks its own work.** It grades each draft against the rules in `evals/rubric.py`, reads what failed and fixes it.
+- **Asks when a fact is missing.** One question to a person, then it carries on with the answer.
+- **Can't approve itself.** The code refuses work that fails a check, stops the agent after 14 steps, and puts nothing in the queue until a person approves it. When a bet finishes, its result goes back into the history the agent searches.
+
+```bash
+python agent.py run callback-tracker                  # uses your Claude Code login, no API key needed
+python agent.py answer runs/<file>.json "$15 a truck" # when it stops to ask
+python agent.py approve runs/<file>.json
+```
+
+### How it did
+
+Twelve real runs are saved in [`runs/`](runs), exactly as the model returned them. You can step through them at `/runs`.
+
+| Round | Cases | Passed | What happened |
+|---|---|---|---|
+| 1 | 8 | 6 | It asked what the Pro plan costs in two cases where the plan's name was enough. |
+| 2 | 4 | 4 | I changed one rule in `skills/agent.md`. Both misses passed, and the two cases that should stop and ask still did. |
+
+In round 1 it also failed one of its own checks, for not naming the pricing risk, then fixed it and passed.
+
+**What this doesn't show.** It's a small test with one run per case, and I reran only the four cases the rule touches. The checks catch broken rules, not dull ideas. The runs used Claude Sonnet 5.6, driven one step at a time by a Claude agent, so your results through Claude Code or the API may differ.
+
+## The loop on the page
 
 ```mermaid
 flowchart LR
@@ -37,6 +65,8 @@ uvicorn app:app --reload --env-file .env
 ```
 
 Open http://127.0.0.1:8000. Without a key the app runs in offline mode and replays three prepared examples, so you can click through the whole loop. With a key it calls the model and streams the output.
+
+The page and the agent share the same skill files and rubric.
 
 Tests run offline by default and never touch the network:
 

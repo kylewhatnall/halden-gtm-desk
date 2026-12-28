@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent runs, Halden GTM Desk</title>
+<style>
+:root{--bg:#f4f4f1;--panel:#fff;--ink:#1b1b1b;--muted:#63635e;--line:#d9d9d3;--accent:#b5412b;--ok:#2f6b3a;--soft:#efe9e2}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--panel:#1f1f1d;--ink:#ebebe6;--muted:#a3a39c;--line:#34342f;--accent:#e8826c;--ok:#7dbb88;--soft:#2a2724}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 70px}a{color:inherit}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 12px;max-width:65ch}.muted{color:var(--muted);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+ol{list-style:none;margin:18px 0;padding:0}li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:12px 16px;margin-bottom:8px}li.bad{border-left-color:var(--accent)}li.good{border-left-color:var(--ok)}li.ask{border-left-color:var(--ink);background:var(--soft)}
+li b{font-weight:650}li ul{margin:6px 0 0;padding-left:20px}details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
+</style></head><body><main>
+<p class="muted"><a href="/">Halden GTM Desk</a></p>
+<h1>Agent runs</h1>
+<p>Each of these is one real run, kept exactly as the model returned it, including the ones that went wrong. The agent picks its own next step, checks its work against written rules, and stops when it needs a person.</p>
+<nav id="nav" aria-label="Runs"></nav><div id="run"></div></main>
+<script>
+const $=(i)=>document.getElementById(i),esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NAMES={search_past_bets:"Looked at past bets",check_brief:"Checked the brief",check_bets:"Checked the bets",ask_human:"Asked a person",submit:"Submitted for approval"};
+function step(s,i,run){const r=s.result,t=s.action.tool;let c="",b="";
+ if(r&&r.passed===true){c="good";b="Passed every rule."}
+ else if(r&&(r.passed===false||r.refused)){c="bad";b=(r.refused?"Refused. ":"Failed. ")+"<ul>"+r.fix.map((x)=>`<li style="all:revert">${esc(x)}</li>`).join("")+"</ul>"}
+ else if(t==="ask_human"){c="ask";b=esc(s.action.input.question)}
+ else if(Array.isArray(r))b="<ul>"+r.map((x)=>`<li style="all:revert">${esc(x.title)} (${esc(x.result)}). ${esc(x.learned)}</li>`).join("")+"</ul>";
+ else {b=esc(r);if(t==="submit"&&run.status!=="gave up"&&/^Submitted/.test(r))c="good"}
+ const work=s.action.input.brief||s.action.input.bets,a=(run.answers||[]).filter((x)=>x.after_step===i+1).map((x)=>`<li class="ask"><b>Person answered</b><br>${esc(x.text)}</li>`).join("");
+ return `<li class="${c}"><b>${i+1}. ${esc(NAMES[t]||t)}</b><div class="muted">${esc(s.action.why)}</div><div>${b}</div>${work?`<details><summary>See what it wrote</summary><pre>${esc(JSON.stringify(work,null,2))}</pre></details>`:""}</li>${a}`}
+function show(runs,i){const r=runs[i];[...$("nav").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ $("run").innerHTML=`<p><b>${esc(r.intake.feature)}.</b> ${esc(r.intake.what)}</p><p class="muted">Ended: ${esc(r.status)}. ${esc(r.model)}, run through ${({api:"the API",subagent:"a Claude agent working one step at a time inside Claude"})[r.via]||"Claude Code"} on ${esc(r.started)}. Skills version ${esc(r.skills_version)}.</p><ol>${r.steps.map((s,k)=>step(s,k,r)).join("")}</ol>`}
+fetch("/api/runs").then((r)=>r.json()).then((runs)=>{if(!runs.length){$("run").innerHTML="<p>No runs saved yet.</p>";return}
+ $("nav").innerHTML=runs.map((r)=>`<button>${esc(r.intake.feature)}${runs.filter((x)=>x.case===r.case).length>1?(r.skills_version===runs[0].skills_version?", after the fix":", before the fix"):""}</button>`).join("");[...$("nav").children].forEach((b,i)=>b.onclick=()=>show(runs,i));show(runs,0)});
+</script></body></html>

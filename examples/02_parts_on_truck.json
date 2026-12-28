@@ -2,7 +2,7 @@
   "id": "parts-on-truck",
   "intake": {
     "feature": "Parts on Truck",
-    "what": "Each technician's truck gets a live parts list synced from the parts counter. Dispatch sees which trucks carry the part a job needs before assigning it, and techs get a restock list at end of day. Sold as an add-on per truck.",
+    "what": "Each technician's truck gets a live parts list synced from the parts counter. Dispatch sees which trucks carry the part a job needs before assigning it, and techs get a restock list at end of day. Sold as an add-on at $15 per truck a month.",
     "asked_by": "Our head of sales, after losing three deals to a competitor that bundles truck inventory, and two 150-tech accounts in renewal talks",
     "launch_window": "January, after the holiday freeze",
     "pricing_impact": "add-on"

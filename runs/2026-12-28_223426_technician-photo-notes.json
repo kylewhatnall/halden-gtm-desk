@@ -1,0 +1,73 @@
+{
+  "case": "technician-photo-notes",
+  "intake": {
+    "feature": "Photo notes on work orders",
+    "what": "Technicians attach photos to a work order from the mobile app and tag them before, during or after. Office staff see them on the invoice preview. Available on Pro and above.",
+    "asked_by": "Six customers in the forum thread about disputes over completed work",
+    "launch_window": "December",
+    "pricing_impact": "tier gate"
+  },
+  "status": "waiting for an answer",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:34 UTC",
+  "skills_version": "68263b2304",
+  "steps": [
+    {
+      "action": {
+        "why": "Check past bets on this audience and these channels before writing anything, since the asker and pricing impact are given.",
+        "tool": "search_past_bets",
+        "input": {
+          "query": "photo, mobile app, invoice disputes, tier gate upgrade to Pro, in-app announcement, customer email, technician adoption"
+        }
+      },
+      "result": [
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "won",
+          "learned": "19% clicked against 11% on the last three. Owners forwarded the figure to their bookkeeper."
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "lost",
+          "learned": "Uptake matched the group with no discount, so it only cost margin."
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "channel": "csm",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21."
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "Photo notes is tier gated and the intake doesn't say what a customer pays to get it, which the rules say to ask before writing.",
+        "tool": "ask_human",
+        "input": {
+          "question": "What will a customer below Pro pay to get photo notes (the price of moving to Pro, and per what, such as per technician per month)?"
+        }
+      },
+      "result": "Waiting for a person."
+    }
+  ],
+  "answers": [],
+  "question": "What will a customer below Pro pay to get photo notes (the price of moving to Pro, and per what, such as per technician per month)?",
+  "searched": true,
+  "brief": null,
+  "bets": null,
+  "open": {
+    "brief": [
+      "not checked"
+    ],
+    "bets": [
+      "not checked"
+    ]
+  },
+  "finished": "2026-12-28 22:34 UTC"
+}

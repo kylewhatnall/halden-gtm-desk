@@ -1,0 +1,443 @@
+{
+  "case": "after-hours-routing",
+  "intake": {
+    "feature": "After-Hours Routing",
+    "what": "Lets an owner set rules for calls that come in after 6pm: which calls page the on-call tech, which get a next-morning slot automatically, and which get a text with the emergency rate. Replaces the answering service sticky note. Included in Pro and above.",
+    "asked_by": "Support, where 'after hours' is the third most common ticket topic, and two owners who posted about it in the customer forum",
+    "launch_window": "Mid February",
+    "pricing_impact": "tier gate"
+  },
+  "status": "waiting for approval",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:35 UTC",
+  "skills_version": "2aaf3fa443",
+  "steps": [
+    {
+      "action": {
+        "why": "Past bets on support-driven features, after-hours calls and tier gates will show what already lost.",
+        "tool": "search_past_bets",
+        "input": {
+          "query": "after-hours calls on-call routing owners Pro upgrade in-app announcement email"
+        }
+      },
+      "result": [
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "won",
+          "learned": "19% clicked against 11% on the last three. Owners forwarded the figure to their bookkeeper."
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "lost",
+          "learned": "Uptake matched the group with no discount, so it only cost margin."
+        },
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "channel": "partner newsletter",
+          "result": "lost",
+          "learned": "60 clicks, no trials. Readers were suppliers, not contractors."
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "No facts are missing that need a person, so I'll check a standard-tier brief.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Owners and support tickets asked for it, it improves how after-hours calls already get handled, and it comes with Pro and above without changing a price.",
+            "positioning": "For HVAC shops that get calls after 6pm, After-Hours Routing uses your rules to decide which calls page the on-call tech and which wait for morning, so nobody's working off a sticky note.",
+            "segments": [
+              {
+                "name": "Owner",
+                "who": "Owner on Pro or above who pays for after-hours coverage and hears about it when a call gets missed",
+                "message": "I want the urgent calls to reach my tech and the rest booked for morning.",
+                "proof_needed": "A quote from one of the two forum owners about what happens to night calls today."
+              },
+              {
+                "name": "Ops or dispatch lead",
+                "who": "Operations manager who sorts the overnight messages each morning",
+                "message": "I don't want to start my day calling back a list to find out who still needs a truck.",
+                "proof_needed": "A demo of a 9pm call getting a next-morning slot on the dispatch board."
+              },
+              {
+                "name": "Lower-plan owner",
+                "who": "Owner on a plan below Pro who takes after-hours calls through an answering service or a phone",
+                "message": "Show me what I'd get on Pro before I move up.",
+                "proof_needed": "A count of after-hours calls per month from a real shop, to replace our assumption of 60 for 40 technicians."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish a setup article with example rules and how to test them",
+                "timing": "One week before launch"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs walk Pro accounts through writing their first rules",
+                "timing": "Two weeks before launch"
+              },
+              {
+                "channel": "release notes",
+                "play": "Describe the three call rules and say which plans include it",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Email owners on Pro and above with a setup link",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "Prompt owners and ops managers to set their after-6pm rules",
+                "timing": "Launch week"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give sales the upgrade answer for shops below Pro",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "risk": "Shops below Pro feel a basic call rule is being held back from them.",
+                "signal": "Support tickets or forum posts asking why it isn't on their plan."
+              },
+              {
+                "risk": "A rule is set wrong and an urgent call waits until morning.",
+                "signal": "A ticket or complaint about an on-call tech who wasn't paged."
+              },
+              {
+                "risk": "Owners never set rules and keep using the sticky note.",
+                "signal": "Under half of Pro accounts have a rule saved 30 days after launch (target)."
+              }
+            ],
+            "sales_proof": [
+              "Which plans include it and what moving to Pro costs.",
+              "A demo of a night call being paged and another being booked for morning.",
+              "What happens when the on-call tech doesn't answer the page.",
+              "A quote from a shop that has used it on real night calls."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "pricing changes and no risk says so",
+          "brief: pricing impact set but no risk mentions price, tier or upgrade"
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "I'll name the tier and upgrade price risk the check asked for and leave the rest alone.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Owners and support tickets asked for it, it improves how after-hours calls already get handled, and it comes with Pro and above without changing a price.",
+            "positioning": "For HVAC shops that get calls after 6pm, After-Hours Routing uses your rules to decide which calls page the on-call tech and which wait for morning, so nobody's working off a sticky note.",
+            "segments": [
+              {
+                "name": "Owner",
+                "who": "Owner on Pro or above who pays for after-hours coverage and hears about it when a call gets missed",
+                "message": "I want the urgent calls to reach my tech and the rest booked for morning.",
+                "proof_needed": "A quote from one of the two forum owners about what happens to night calls today."
+              },
+              {
+                "name": "Ops or dispatch lead",
+                "who": "Operations manager who sorts the overnight messages each morning",
+                "message": "I don't want to start my day calling back a list to find out who still needs a truck.",
+                "proof_needed": "A demo of a 9pm call getting a next-morning slot on the dispatch board."
+              },
+              {
+                "name": "Lower-plan owner",
+                "who": "Owner on a plan below Pro who takes after-hours calls through an answering service or a phone",
+                "message": "Show me what I'd get on Pro before I move up.",
+                "proof_needed": "A count of after-hours calls per month from a real shop, to replace our assumption of 60 for 40 technicians."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish a setup article with example rules and how to test them",
+                "timing": "One week before launch"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs walk Pro accounts through writing their first rules",
+                "timing": "Two weeks before launch"
+              },
+              {
+                "channel": "release notes",
+                "play": "Describe the three call rules and say which plans include it",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Email owners on Pro and above with a setup link",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "Prompt owners and ops managers to set their after-6pm rules",
+                "timing": "Launch week"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give sales the upgrade answer for shops below Pro",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "risk": "Shops below Pro see the tier gate as paying to upgrade for a basic call rule.",
+                "signal": "Support tickets, forum posts or lost upgrade calls that mention the price of Pro."
+              },
+              {
+                "risk": "A rule is set wrong and an urgent call waits until morning.",
+                "signal": "A ticket or complaint about an on-call tech who wasn't paged."
+              },
+              {
+                "risk": "Owners never set rules and keep using the sticky note.",
+                "signal": "Under half of Pro accounts have a rule saved 30 days after launch (target)."
+              }
+            ],
+            "sales_proof": [
+              "Which plans include it and what moving to Pro costs.",
+              "A demo of a night call being paged and another being booked for morning.",
+              "What happens when the on-call tech doesn't answer the page.",
+              "A quote from a shop that has used it on real night calls."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'll check five bets that reuse what won and skip the discount and partner newsletter that lost.",
+        "tool": "check_bets",
+        "input": {
+          "bets": {
+            "bets": [
+              {
+                "title": "Open the launch email with a dollar figure",
+                "hypothesis": "If we open the launch email with the value of one after-hours call, then owners on Pro and above will click to set up rules, because a dollar figure won before and missed calls cost them jobs.",
+                "change": "The email's opening line uses a dollar figure in place of the feature name, tested on half of Pro owners.",
+                "win_target": "19% click on the dollar version, against an assumed 11% on the feature-name version based on past announcements.",
+                "window_weeks": 2,
+                "impact": 4,
+                "effort": 1,
+                "owner_role": "lifecycle marketer"
+              },
+              {
+                "title": "Have CSMs write the first rule on calls",
+                "hypothesis": "If we have CSMs build the first rule with the owner during a scheduled call, then Pro accounts will keep it switched on, because owners who never set rules stay on the sticky note.",
+                "change": "CSMs set up the first rule live in place of sending the help article, for half of the accounts with scheduled calls.",
+                "win_target": "60% of CSM-assisted accounts have a live rule after 4 weeks, against an assumed 30% for accounts sent the article.",
+                "window_weeks": 4,
+                "impact": 4,
+                "effort": 3,
+                "owner_role": "CSM lead"
+              },
+              {
+                "title": "Give sales an after-hours opening question",
+                "hypothesis": "If we have sales open with a question about who answers calls after 6pm, then prospects will book a demo, because the sticky note problem is one they deal with every week.",
+                "change": "The first question on half of sales discovery calls is about after-hours calls.",
+                "win_target": "25% of those calls book a demo, against an assumed 18% with the usual opener.",
+                "window_weeks": 6,
+                "impact": 3,
+                "effort": 2,
+                "owner_role": "sales enablement"
+              },
+              {
+                "title": "Prefill starter rules in the in-app prompt",
+                "hypothesis": "If we open the in-app prompt on a filled-in example rule, then owners and ops managers will save a rule, because editing one is quicker than starting blank between calls.",
+                "change": "The in-app announcement opens a prefilled rule in place of a blank one for half of accounts.",
+                "win_target": "35% of viewers save a rule, against an assumed 20% with a blank form.",
+                "window_weeks": 3,
+                "impact": 3,
+                "effort": 3,
+                "owner_role": "PMM"
+              },
+              {
+                "title": "Show a 9pm call demo to lower-plan owners",
+                "hypothesis": "If we show lower-plan owners a short demo of a 9pm call being routed, then they will ask about Pro, because they want to see what they'd get before moving up.",
+                "change": "The upgrade email to shops below Pro leads with the demo in place of a written description, on a half split.",
+                "win_target": "5% of demo recipients ask about Pro, against an assumed 2% for the written version.",
+                "window_weeks": 4,
+                "impact": 3,
+                "effort": 3,
+                "owner_role": "content"
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "Both the brief and bets passed, so they go to a person for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "answers": [],
+  "question": null,
+  "searched": true,
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Owners and support tickets asked for it, it improves how after-hours calls already get handled, and it comes with Pro and above without changing a price.",
+    "positioning": "For HVAC shops that get calls after 6pm, After-Hours Routing uses your rules to decide which calls page the on-call tech and which wait for morning, so nobody's working off a sticky note.",
+    "segments": [
+      {
+        "name": "Owner",
+        "who": "Owner on Pro or above who pays for after-hours coverage and hears about it when a call gets missed",
+        "message": "I want the urgent calls to reach my tech and the rest booked for morning.",
+        "proof_needed": "A quote from one of the two forum owners about what happens to night calls today."
+      },
+      {
+        "name": "Ops or dispatch lead",
+        "who": "Operations manager who sorts the overnight messages each morning",
+        "message": "I don't want to start my day calling back a list to find out who still needs a truck.",
+        "proof_needed": "A demo of a 9pm call getting a next-morning slot on the dispatch board."
+      },
+      {
+        "name": "Lower-plan owner",
+        "who": "Owner on a plan below Pro who takes after-hours calls through an answering service or a phone",
+        "message": "Show me what I'd get on Pro before I move up.",
+        "proof_needed": "A count of after-hours calls per month from a real shop, to replace our assumption of 60 for 40 technicians."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish a setup article with example rules and how to test them",
+        "timing": "One week before launch"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs walk Pro accounts through writing their first rules",
+        "timing": "Two weeks before launch"
+      },
+      {
+        "channel": "release notes",
+        "play": "Describe the three call rules and say which plans include it",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "customer email",
+        "play": "Email owners on Pro and above with a setup link",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "Prompt owners and ops managers to set their after-6pm rules",
+        "timing": "Launch week"
+      },
+      {
+        "channel": "sales battlecard",
+        "play": "Give sales the upgrade answer for shops below Pro",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Shops below Pro see the tier gate as paying to upgrade for a basic call rule.",
+        "signal": "Support tickets, forum posts or lost upgrade calls that mention the price of Pro."
+      },
+      {
+        "risk": "A rule is set wrong and an urgent call waits until morning.",
+        "signal": "A ticket or complaint about an on-call tech who wasn't paged."
+      },
+      {
+        "risk": "Owners never set rules and keep using the sticky note.",
+        "signal": "Under half of Pro accounts have a rule saved 30 days after launch (target)."
+      }
+    ],
+    "sales_proof": [
+      "Which plans include it and what moving to Pro costs.",
+      "A demo of a night call being paged and another being booked for morning.",
+      "What happens when the on-call tech doesn't answer the page.",
+      "A quote from a shop that has used it on real night calls."
+    ]
+  },
+  "bets": {
+    "bets": [
+      {
+        "title": "Open the launch email with a dollar figure",
+        "hypothesis": "If we open the launch email with the value of one after-hours call, then owners on Pro and above will click to set up rules, because a dollar figure won before and missed calls cost them jobs.",
+        "change": "The email's opening line uses a dollar figure in place of the feature name, tested on half of Pro owners.",
+        "win_target": "19% click on the dollar version, against an assumed 11% on the feature-name version based on past announcements.",
+        "window_weeks": 2,
+        "impact": 4,
+        "effort": 1,
+        "owner_role": "lifecycle marketer"
+      },
+      {
+        "title": "Have CSMs write the first rule on calls",
+        "hypothesis": "If we have CSMs build the first rule with the owner during a scheduled call, then Pro accounts will keep it switched on, because owners who never set rules stay on the sticky note.",
+        "change": "CSMs set up the first rule live in place of sending the help article, for half of the accounts with scheduled calls.",
+        "win_target": "60% of CSM-assisted accounts have a live rule after 4 weeks, against an assumed 30% for accounts sent the article.",
+        "window_weeks": 4,
+        "impact": 4,
+        "effort": 3,
+        "owner_role": "CSM lead"
+      },
+      {
+        "title": "Give sales an after-hours opening question",
+        "hypothesis": "If we have sales open with a question about who answers calls after 6pm, then prospects will book a demo, because the sticky note problem is one they deal with every week.",
+        "change": "The first question on half of sales discovery calls is about after-hours calls.",
+        "win_target": "25% of those calls book a demo, against an assumed 18% with the usual opener.",
+        "window_weeks": 6,
+        "impact": 3,
+        "effort": 2,
+        "owner_role": "sales enablement"
+      },
+      {
+        "title": "Prefill starter rules in the in-app prompt",
+        "hypothesis": "If we open the in-app prompt on a filled-in example rule, then owners and ops managers will save a rule, because editing one is quicker than starting blank between calls.",
+        "change": "The in-app announcement opens a prefilled rule in place of a blank one for half of accounts.",
+        "win_target": "35% of viewers save a rule, against an assumed 20% with a blank form.",
+        "window_weeks": 3,
+        "impact": 3,
+        "effort": 3,
+        "owner_role": "PMM"
+      },
+      {
+        "title": "Show a 9pm call demo to lower-plan owners",
+        "hypothesis": "If we show lower-plan owners a short demo of a 9pm call being routed, then they will ask about Pro, because they want to see what they'd get before moving up.",
+        "change": "The upgrade email to shops below Pro leads with the demo in place of a written description, on a half split.",
+        "win_target": "5% of demo recipients ask about Pro, against an assumed 2% for the written version.",
+        "window_weeks": 4,
+        "impact": 3,
+        "effort": 3,
+        "owner_role": "content"
+      }
+    ]
+  },
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "finished": "2026-12-28 22:36 UTC"
+}

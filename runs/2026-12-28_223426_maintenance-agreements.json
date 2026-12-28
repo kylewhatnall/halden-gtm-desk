@@ -1,0 +1,486 @@
+{
+  "case": "maintenance-agreements",
+  "intake": {
+    "feature": "Maintenance Agreements",
+    "what": "Lets a shop sell and bill recurring maintenance plans: a customer picks a plan, visits get scheduled automatically each season, invoices go out on the plan's cycle, and the dispatcher sees which customers are on a plan when a call comes in. Billed at 1.5% of plan revenue collected through Halden.",
+    "asked_by": "Our CEO after the board meeting, plus 40% of accounts in the last NPS survey",
+    "launch_window": "Spring, before cooling season",
+    "pricing_impact": "add-on"
+  },
+  "status": "waiting for approval",
+  "model": "claude-sonnet-5-6",
+  "via": "subagent",
+  "started": "2026-12-28 22:34 UTC",
+  "skills_version": "68263b2304",
+  "steps": [
+    {
+      "action": {
+        "why": "Pricing changes and the intake doesn't say whether shops pay anything beyond the 1.5% fee, and before writing I should check past bets on this audience.",
+        "tool": "search_past_bets",
+        "input": {
+          "query": "maintenance agreements, recurring plans, add-on pricing, HVAC owners and operations managers, in-app, email, webinar, sales"
+        }
+      },
+      "result": [
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "won",
+          "learned": "19% clicked against 11% on the last three. Owners forwarded the figure to their bookkeeper."
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "channel": "customer email",
+          "result": "lost",
+          "learned": "Uptake matched the group with no discount, so it only cost margin."
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "channel": "webinar",
+          "result": "lost",
+          "learned": "4 of 210 invited came. Dispatchers can't leave the board in the morning."
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "channel": "csm",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21."
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "No pricing or requester gap remains, so I'll check a brief that opens with a dollar figure and uses customer job data, both past winners.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It adds a new charge of 1.5% on plan revenue collected through Halden and gives sales a new reason to call every account.",
+            "positioning": "For commercial HVAC shops, Halden schedules each season's visits when a customer signs up for a maintenance plan, so nobody has to remember who's due.",
+            "segments": [
+              {
+                "name": "Owners",
+                "who": "Owner deciding whether to sell plans through Halden before cooling season",
+                "message": "I want to know what plan money comes in and what Halden takes out of it.",
+                "proof_needed": "A worked example for a 40-technician shop, assuming $300,000 a year in plan revenue and a $4,500 Halden fee at 1.5%."
+              },
+              {
+                "name": "Operations managers",
+                "who": "Operations manager who has to get seasonal visits onto the schedule",
+                "message": "I don't want to build the spring visit list by hand.",
+                "proof_needed": "A demo where picking a plan puts the seasonal visits on the schedule, plus a quote we still need to get from a shop that runs plans."
+              },
+              {
+                "name": "Dispatchers",
+                "who": "Dispatcher answering the phone while running the board",
+                "message": "When they call, I need to see if they're on a plan.",
+                "proof_needed": "A demo of an incoming call where the plan status is on screen."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "customer email",
+                "play": "Send owners an email that opens with the dollar example and states the 1.5% fee.",
+                "timing": "two weeks before launch"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs show plans using the account's own job data.",
+                "timing": "launch day through 30 days after"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give sales the fee math and the answer to how shops handle plans they already sell.",
+                "timing": "two weeks before launch"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "Show owners and operations managers where to set up a first plan.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Explain plan setup, automatic visit scheduling, billing cycles and the fee.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "help center",
+                "play": "Publish setup steps and how to move existing plan customers in.",
+                "timing": "launch day"
+              }
+            ],
+            "risks": [
+              {
+                "risk": "Owners see 1.5% of plan revenue as too much to pay.",
+                "signal": "Accounts open the setup page and don't create a plan, or the fee comes up as the objection on sales calls."
+              },
+              {
+                "risk": "Shops keep billing their current plans outside Halden.",
+                "signal": "Accounts create plans but little plan revenue is collected through Halden after 30 days."
+              },
+              {
+                "risk": "The launch slips past the start of cooling season and shops won't change process while busy.",
+                "signal": "Setup isn't ready for pilot shops by early spring."
+              }
+            ],
+            "sales_proof": [
+              "The fee math at 1.5% for a 40-technician shop, marked as an assumption",
+              "A demo from plan signup to scheduled visit and invoice",
+              "How a shop moves the plans it already sells into Halden",
+              "A quote from a pilot shop owner, which the team still has to get"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "pricing changes and no risk says so",
+          "brief: pricing impact set but no risk mentions price, tier or upgrade"
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "The check wants a risk that names price, so I reworded only the pricing risk.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It adds a new charge of 1.5% on plan revenue collected through Halden and gives sales a new reason to call every account.",
+            "positioning": "For commercial HVAC shops, Halden schedules each season's visits when a customer signs up for a maintenance plan, so nobody has to remember who's due.",
+            "segments": [
+              {
+                "name": "Owners",
+                "who": "Owner deciding whether to sell plans through Halden before cooling season",
+                "message": "I want to know what plan money comes in and what Halden takes out of it.",
+                "proof_needed": "A worked example for a 40-technician shop, assuming $300,000 a year in plan revenue and a $4,500 Halden fee at 1.5%."
+              },
+              {
+                "name": "Operations managers",
+                "who": "Operations manager who has to get seasonal visits onto the schedule",
+                "message": "I don't want to build the spring visit list by hand.",
+                "proof_needed": "A demo where picking a plan puts the seasonal visits on the schedule, plus a quote we still need to get from a shop that runs plans."
+              },
+              {
+                "name": "Dispatchers",
+                "who": "Dispatcher answering the phone while running the board",
+                "message": "When they call, I need to see if they're on a plan.",
+                "proof_needed": "A demo of an incoming call where the plan status is on screen."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "customer email",
+                "play": "Send owners an email that opens with the dollar example and states the 1.5% fee.",
+                "timing": "two weeks before launch"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs show plans using the account's own job data.",
+                "timing": "launch day through 30 days after"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give sales the fee math and the answer to how shops handle plans they already sell.",
+                "timing": "two weeks before launch"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "Show owners and operations managers where to set up a first plan.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Explain plan setup, automatic visit scheduling, billing cycles and the fee.",
+                "timing": "launch day"
+              },
+              {
+                "channel": "help center",
+                "play": "Publish setup steps and how to move existing plan customers in.",
+                "timing": "launch day"
+              }
+            ],
+            "risks": [
+              {
+                "risk": "The add-on price of 1.5% of plan revenue looks too high to owners.",
+                "signal": "Accounts open the setup page and don't create a plan, or the fee comes up as the objection on sales calls."
+              },
+              {
+                "risk": "Shops keep billing their current plans outside Halden.",
+                "signal": "Accounts create plans but little plan revenue is collected through Halden after 30 days."
+              },
+              {
+                "risk": "The launch slips past the start of cooling season and shops won't change process while busy.",
+                "signal": "Setup isn't ready for pilot shops by early spring."
+              }
+            ],
+            "sales_proof": [
+              "The fee math at 1.5% for a 40-technician shop, marked as an assumption",
+              "A demo from plan signup to scheduled visit and invoice",
+              "How a shop moves the plans it already sells into Halden",
+              "A quote from a pilot shop owner, which the team still has to get"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'll check four one-change bets that reuse past winners and avoid the lost discount and morning webinar.",
+        "tool": "check_bets",
+        "input": {
+          "bets": {
+            "bets": [
+              {
+                "title": "Show plans with the account's own job data",
+                "hypothesis": "If we have CSMs show plans using the account's own repeat customers, then operations managers will create a first plan, because they don't want to build the spring visit list by hand.",
+                "change": "The CSM demo uses the account's own job data instead of sample data",
+                "win_target": "35% of shown accounts create a plan, against an assumed 15% with sample data. A past add-on test got 9 of 22 trials this way.",
+                "window_weeks": 6,
+                "impact": 4,
+                "effort": 3,
+                "owner_role": "CSM lead"
+              },
+              {
+                "title": "Open the owner email with plan dollars",
+                "hypothesis": "If we open the launch email with the plan revenue and fee example, then owners will click through, because they want to know what comes in and what Halden takes.",
+                "change": "The email's first line is a dollar figure instead of the feature name",
+                "win_target": "17% click rate, against 11% on the last three feature emails before the dollar figure test",
+                "window_weeks": 2,
+                "impact": 3,
+                "effort": 1,
+                "owner_role": "lifecycle marketer"
+              },
+              {
+                "title": "Open sales calls with the fee math",
+                "hypothesis": "If we have sales open prospect calls with the worked fee example, then owners will book a plan demo, because the price is the objection we expect.",
+                "change": "The call opener is the fee math instead of a scheduling demo",
+                "win_target": "25% of calls book a plan demo, against an assumed 15% with a scheduling opener",
+                "window_weeks": 6,
+                "impact": 3,
+                "effort": 2,
+                "owner_role": "sales enablement"
+              },
+              {
+                "title": "Point the in-app note at existing plan customers",
+                "hypothesis": "If we word the in-app announcement around moving plans the shop already sells, then owners and operations managers will open setup, because many shops may already bill plans elsewhere.",
+                "change": "The announcement message is about moving current plans instead of starting new ones",
+                "win_target": "12% of views click through, against an assumed 7% for a typical announcement",
+                "window_weeks": 3,
+                "impact": 2,
+                "effort": 1,
+                "owner_role": "PMM"
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "I tightened the email bet baseline to match the past record, so it needs one more check.",
+        "tool": "check_bets",
+        "input": {
+          "bets": {
+            "bets": [
+              {
+                "title": "Show plans with the account's own job data",
+                "hypothesis": "If we have CSMs show plans using the account's own repeat customers, then operations managers will create a first plan, because they don't want to build the spring visit list by hand.",
+                "change": "The CSM demo uses the account's own job data instead of sample data",
+                "win_target": "35% of shown accounts create a plan, against an assumed 15% with sample data. A past add-on test got 9 of 22 trials this way.",
+                "window_weeks": 6,
+                "impact": 4,
+                "effort": 3,
+                "owner_role": "CSM lead"
+              },
+              {
+                "title": "Open the owner email with plan dollars",
+                "hypothesis": "If we open the launch email with the plan revenue and fee example, then owners will click through, because they want to know what comes in and what Halden takes.",
+                "change": "The email's first line is a dollar figure instead of the feature name",
+                "win_target": "17% click rate, against the 11% baseline in the past dollar figure test, which itself reached 19%",
+                "window_weeks": 2,
+                "impact": 3,
+                "effort": 1,
+                "owner_role": "lifecycle marketer"
+              },
+              {
+                "title": "Open sales calls with the fee math",
+                "hypothesis": "If we have sales open prospect calls with the worked fee example, then owners will book a plan demo, because the price is the objection we expect.",
+                "change": "The call opener is the fee math instead of a scheduling demo",
+                "win_target": "25% of calls book a plan demo, against an assumed 15% with a scheduling opener",
+                "window_weeks": 6,
+                "impact": 3,
+                "effort": 2,
+                "owner_role": "sales enablement"
+              },
+              {
+                "title": "Point the in-app note at existing plan customers",
+                "hypothesis": "If we word the in-app announcement around moving plans the shop already sells, then owners and operations managers will open setup, because many shops may already bill plans elsewhere.",
+                "change": "The announcement message is about moving current plans instead of starting new ones",
+                "win_target": "12% of views click through, against an assumed 7% for a typical announcement",
+                "window_weeks": 3,
+                "impact": 2,
+                "effort": 1,
+                "owner_role": "PMM"
+              }
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and bets both passed, so they go to a person for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "answers": [],
+  "question": null,
+  "searched": true,
+  "brief": {
+    "launch_tier": "major",
+    "tier_reason": "It adds a new charge of 1.5% on plan revenue collected through Halden and gives sales a new reason to call every account.",
+    "positioning": "For commercial HVAC shops, Halden schedules each season's visits when a customer signs up for a maintenance plan, so nobody has to remember who's due.",
+    "segments": [
+      {
+        "name": "Owners",
+        "who": "Owner deciding whether to sell plans through Halden before cooling season",
+        "message": "I want to know what plan money comes in and what Halden takes out of it.",
+        "proof_needed": "A worked example for a 40-technician shop, assuming $300,000 a year in plan revenue and a $4,500 Halden fee at 1.5%."
+      },
+      {
+        "name": "Operations managers",
+        "who": "Operations manager who has to get seasonal visits onto the schedule",
+        "message": "I don't want to build the spring visit list by hand.",
+        "proof_needed": "A demo where picking a plan puts the seasonal visits on the schedule, plus a quote we still need to get from a shop that runs plans."
+      },
+      {
+        "name": "Dispatchers",
+        "who": "Dispatcher answering the phone while running the board",
+        "message": "When they call, I need to see if they're on a plan.",
+        "proof_needed": "A demo of an incoming call where the plan status is on screen."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "customer email",
+        "play": "Send owners an email that opens with the dollar example and states the 1.5% fee.",
+        "timing": "two weeks before launch"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs show plans using the account's own job data.",
+        "timing": "launch day through 30 days after"
+      },
+      {
+        "channel": "sales battlecard",
+        "play": "Give sales the fee math and the answer to how shops handle plans they already sell.",
+        "timing": "two weeks before launch"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "Show owners and operations managers where to set up a first plan.",
+        "timing": "launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Explain plan setup, automatic visit scheduling, billing cycles and the fee.",
+        "timing": "launch day"
+      },
+      {
+        "channel": "help center",
+        "play": "Publish setup steps and how to move existing plan customers in.",
+        "timing": "launch day"
+      }
+    ],
+    "risks": [
+      {
+        "risk": "The add-on price of 1.5% of plan revenue looks too high to owners.",
+        "signal": "Accounts open the setup page and don't create a plan, or the fee comes up as the objection on sales calls."
+      },
+      {
+        "risk": "Shops keep billing their current plans outside Halden.",
+        "signal": "Accounts create plans but little plan revenue is collected through Halden after 30 days."
+      },
+      {
+        "risk": "The launch slips past the start of cooling season and shops won't change process while busy.",
+        "signal": "Setup isn't ready for pilot shops by early spring."
+      }
+    ],
+    "sales_proof": [
+      "The fee math at 1.5% for a 40-technician shop, marked as an assumption",
+      "A demo from plan signup to scheduled visit and invoice",
+      "How a shop moves the plans it already sells into Halden",
+      "A quote from a pilot shop owner, which the team still has to get"
+    ]
+  },
+  "bets": {
+    "bets": [
+      {
+        "title": "Show plans with the account's own job data",
+        "hypothesis": "If we have CSMs show plans using the account's own repeat customers, then operations managers will create a first plan, because they don't want to build the spring visit list by hand.",
+        "change": "The CSM demo uses the account's own job data instead of sample data",
+        "win_target": "35% of shown accounts create a plan, against an assumed 15% with sample data. A past add-on test got 9 of 22 trials this way.",
+        "window_weeks": 6,
+        "impact": 4,
+        "effort": 3,
+        "owner_role": "CSM lead"
+      },
+      {
+        "title": "Open the owner email with plan dollars",
+        "hypothesis": "If we open the launch email with the plan revenue and fee example, then owners will click through, because they want to know what comes in and what Halden takes.",
+        "change": "The email's first line is a dollar figure instead of the feature name",
+        "win_target": "17% click rate, against the 11% baseline in the past dollar figure test, which itself reached 19%",
+        "window_weeks": 2,
+        "impact": 3,
+        "effort": 1,
+        "owner_role": "lifecycle marketer"
+      },
+      {
+        "title": "Open sales calls with the fee math",
+        "hypothesis": "If we have sales open prospect calls with the worked fee example, then owners will book a plan demo, because the price is the objection we expect.",
+        "change": "The call opener is the fee math instead of a scheduling demo",
+        "win_target": "25% of calls book a plan demo, against an assumed 15% with a scheduling opener",
+        "window_weeks": 6,
+        "impact": 3,
+        "effort": 2,
+        "owner_role": "sales enablement"
+      },
+      {
+        "title": "Point the in-app note at existing plan customers",
+        "hypothesis": "If we word the in-app announcement around moving plans the shop already sells, then owners and operations managers will open setup, because many shops may already bill plans elsewhere.",
+        "change": "The announcement message is about moving current plans instead of starting new ones",
+        "win_target": "12% of views click through, against an assumed 7% for a typical announcement",
+        "window_weeks": 3,
+        "impact": 2,
+        "effort": 1,
+        "owner_role": "PMM"
+      }
+    ]
+  },
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "finished": "2026-12-28 22:35 UTC"
+}

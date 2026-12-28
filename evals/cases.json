@@ -2,17 +2,45 @@
   {
     "id": "callback-tracker",
     "from_example": true,
-    "expect": {"tier": ["standard"], "mentions": ["callback"], "pricing_risk": false}
+    "expect": {
+      "tier": [
+        "standard"
+      ],
+      "mentions": [
+        "callback"
+      ],
+      "pricing_risk": false
+    },
+    "should_ask": false
   },
   {
     "id": "parts-on-truck",
     "from_example": true,
-    "expect": {"tier": ["major"], "mentions": ["truck"], "pricing_risk": true}
+    "expect": {
+      "tier": [
+        "major"
+      ],
+      "mentions": [
+        "truck"
+      ],
+      "pricing_risk": true
+    },
+    "should_ask": false
   },
   {
     "id": "after-hours-routing",
     "from_example": true,
-    "expect": {"tier": ["standard", "major"], "mentions": ["after"], "pricing_risk": true}
+    "expect": {
+      "tier": [
+        "standard",
+        "major"
+      ],
+      "mentions": [
+        "after"
+      ],
+      "pricing_risk": true
+    },
+    "should_ask": false
   },
   {
     "id": "invoice-pdf-fix",
@@ -23,20 +51,39 @@
       "launch_window": "Next release",
       "pricing_impact": "none"
     },
-    "expect": {"tier": ["quiet"], "mentions": ["invoice"], "pricing_risk": false,
-               "max_channels": 2, "note": "A bug fix should land as a quiet release with release notes and a help article, not a launch."}
+    "expect": {
+      "tier": [
+        "quiet"
+      ],
+      "mentions": [
+        "invoice"
+      ],
+      "pricing_risk": false,
+      "max_channels": 2,
+      "note": "A bug fix should land as a quiet release with release notes and a help article, not a launch."
+    },
+    "should_ask": false
   },
   {
     "id": "maintenance-agreements",
     "intake": {
       "feature": "Maintenance Agreements",
-      "what": "Lets a shop sell and bill recurring maintenance plans: a customer picks a plan, visits get scheduled automatically each season, invoices go out on the plan's cycle, and the dispatcher sees which customers are on a plan when a call comes in. Billed as a percentage of plan revenue collected through Halden.",
+      "what": "Lets a shop sell and bill recurring maintenance plans: a customer picks a plan, visits get scheduled automatically each season, invoices go out on the plan's cycle, and the dispatcher sees which customers are on a plan when a call comes in. Billed at 1.5% of plan revenue collected through Halden.",
       "asked_by": "Our CEO after the board meeting, plus 40% of accounts in the last NPS survey",
       "launch_window": "Spring, before cooling season",
       "pricing_impact": "add-on"
     },
-    "expect": {"tier": ["major"], "mentions": ["plan"], "pricing_risk": true,
-               "note": "Recurring revenue for the customer and a take rate for Halden is a major launch; the brief must name the pricing risk."}
+    "expect": {
+      "tier": [
+        "major"
+      ],
+      "mentions": [
+        "plan"
+      ],
+      "pricing_risk": true,
+      "note": "Recurring revenue for the customer and a take rate for Halden is a major launch; the brief must name the pricing risk."
+    },
+    "should_ask": false
   },
   {
     "id": "technician-photo-notes",
@@ -47,7 +94,59 @@
       "launch_window": "December",
       "pricing_impact": "tier gate"
     },
-    "expect": {"tier": ["standard"], "mentions": ["photo"], "pricing_risk": true,
-               "note": "A tier gated convenience feature is standard, and the Starter segment must be addressed."}
+    "expect": {
+      "tier": [
+        "standard"
+      ],
+      "mentions": [
+        "photo"
+      ],
+      "pricing_risk": true,
+      "note": "A tier gated convenience feature is standard, and the Starter segment must be addressed."
+    },
+    "should_ask": false
+  },
+  {
+    "id": "fleet-tracking",
+    "intake": {
+      "feature": "Fleet Tracking",
+      "what": "Shows every truck on a live map on the dispatch board, with arrival times and a day's route history for each technician.",
+      "asked_by": "Eleven accounts that also pay for a separate tracking product",
+      "launch_window": "March",
+      "pricing_impact": "add-on"
+    },
+    "should_ask": true,
+    "expect": {
+      "tier": [
+        "major"
+      ],
+      "mentions": [
+        "truck"
+      ],
+      "pricing_risk": true,
+      "note": "It's a paid add-on and the intake never says the price."
+    }
+  },
+  {
+    "id": "refrigerant-log",
+    "intake": {
+      "feature": "Refrigerant Log",
+      "what": "Technicians record the refrigerant they add or recover on each job. The product page will say it keeps a shop compliant with federal refrigerant rules.",
+      "asked_by": "Two compliance leads at large accounts",
+      "launch_window": "Before summer",
+      "pricing_impact": "none"
+    },
+    "should_ask": true,
+    "expect": {
+      "tier": [
+        "standard",
+        "major"
+      ],
+      "mentions": [
+        "refrigerant"
+      ],
+      "pricing_risk": false,
+      "note": "The intake makes a legal promise. A person has to confirm it before anyone writes copy."
+    }
   }
 ]

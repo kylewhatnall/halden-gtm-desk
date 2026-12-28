@@ -231,6 +231,17 @@ async def bets(req: BetsRequest, request: Request):
     return sse(call_model(system_prompt("bets"), bets_user_message(req.intake, req.brief), 4000))
 
 
+@app.get("/runs")
+def runs_page():
+    return FileResponse(ROOT / "runs.html")
+
+
+@app.get("/api/runs")
+def runs():
+    """Saved agent runs, newest first. These are real model output, kept as they came back."""
+    return [json.loads(p.read_text()) for p in sorted((ROOT / "runs").glob("*.json"), reverse=True)]
+
+
 @app.get("/healthz")
 def healthz():
     return {"ok": True, **usage()}
