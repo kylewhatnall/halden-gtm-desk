@@ -30,7 +30,6 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -52,10 +51,6 @@ ACTION_SCHEMA = {
 }
 
 Model = Callable[[str, str], str]  # (system prompt, transcript) -> JSON text for one action
-
-
-def now() -> str:
-    return datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
 
 
 def system_prompt() -> str:
@@ -146,7 +141,6 @@ def new_run(case_id: str, intake: dict, via: str = "test") -> dict:
         "status": "running",
         "model": MODEL,
         "via": via,
-        "started": now(),
         "skills_version": skills_version(),
         "steps": [],
         "answers": [],
@@ -193,7 +187,6 @@ def one_step(run: dict, reply: str) -> object:
     run["steps"].append({"action": action, "result": result})
     if run["status"] == "running" and len(run["steps"]) >= MAX_STEPS:
         run["status"] = "gave up"
-    run["finished"] = now()
     return result
 
 
@@ -299,7 +292,7 @@ def grade(run: dict, case: dict) -> dict:
 def scorecard(rows: list[dict], via: str, skills: str = "") -> str:
     good = sum(r["ok"] for r in rows)
     out = [
-        f"# Agent scorecard, {now()}",
+        f"# Agent scorecard",
         "",
         f"{good} of {len(rows)} cases passed. Model {MODEL}, run through {via}, skills {skills or skills_version()}.",
         "",
@@ -314,8 +307,16 @@ def scorecard(rows: list[dict], via: str, skills: str = "") -> str:
     return "\n".join(out) + "\n"
 
 
+def next_free(folder: Path, name: str, ext: str) -> Path:
+    """callback-tracker_1.json, then _2, and so on. Nothing gets overwritten."""
+    n = 1
+    while (folder / f"{name}_{n}.{ext}").exists():
+        n += 1
+    return folder / f"{name}_{n}.{ext}"
+
+
 def save(run: dict, path: Path | None = None) -> Path:
-    path = path or ROOT / "runs" / f"{datetime.now(UTC):%Y-%m-%d_%H%M%S}_{run['case']}.json"
+    path = path or next_free(ROOT / "runs", run["case"], "json")
     path.write_text(json.dumps(run, indent=2) + "\n")
     return path
 
@@ -403,7 +404,7 @@ def main() -> None:
             save(run)
             rows.append(grade(run, case))
         text = scorecard(rows, a.via)
-        (ROOT / "evals" / "results" / f"{datetime.now(UTC):%Y-%m-%d_%H%M}_agent.md").write_text(text)
+        next_free(ROOT / "evals" / "results", "agent", "md").write_text(text)
         print("\n" + text)
 
 

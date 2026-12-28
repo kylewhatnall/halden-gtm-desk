@@ -1,4 +1,4 @@
-# Agent scorecard, 2026-12-28 22:35 UTC
+# Agent scorecard, round 1
 
 6 of 8 cases passed. Model claude-sonnet-5-6, run through subagent, skills 68263b2304.
 

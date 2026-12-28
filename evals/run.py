@@ -5,7 +5,7 @@
     python3 evals/run.py --live         # call the model for every case in evals/cases.json, then grade
     python3 evals/run.py --live -n 2    # two runs per case, to see variance
 
-Writes evals/results/<date>.md and prints the summary. Exit code 1 when the average falls under PASS or any case
+Writes evals/results/live.md or offline.md and prints the summary. Exit code 1 when the average falls under PASS or any case
 breaks a must pass rule.
 """
 
@@ -16,7 +16,6 @@ import asyncio
 import json
 import os
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,9 +89,8 @@ def main():
         if args.live
         else "offline. These are the prepared examples, so this checks the examples and the rubric, not a model"
     )
-    today = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     out = [
-        f"# Halden eval scorecard, {today}",
+        f"# Halden eval scorecard",
         "",
         f"Mode: {mode}. Average {avg}/100, pass mark {PASS}.",
         "",
@@ -109,7 +107,7 @@ def main():
     text = "\n".join(out) + "\n"
     results = ROOT / "evals" / "results"
     results.mkdir(exist_ok=True)
-    path = results / (datetime.now(UTC).strftime("%Y-%m-%d_%H%M") + ("_live" if args.live else "_offline") + ".md")
+    path = results / ("live.md" if args.live else "offline.md")
     path.write_text(text)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
