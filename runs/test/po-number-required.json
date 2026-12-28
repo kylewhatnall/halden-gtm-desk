@@ -1,0 +1,288 @@
+{
+  "case": "po-number-required",
+  "intake": {
+    "feature": "Require PO number toggle",
+    "what": "Admin setting so a work order for a specific customer can't be closed without a PO number. Off by default. All plans.",
+    "asked_by": "support, keeps coming up with property management accounts",
+    "launch_window": "whenever it ships, prob mid Jan",
+    "pricing_impact": "none"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [],
+  "steps": [
+    {
+      "action": {
+        "why": "The intake names who asked, has no price change and no safety or savings promise, so I'll start with the past bets.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "This is an admin setting on all plans with no price change, so it's a quiet release and I'll check that brief.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "quiet",
+            "tier_reason": "It's an admin setting that is off by default, sits on all plans and doesn't change the price.",
+            "positioning": "You can require a PO number for a specific customer, so their work orders can't be closed without one.",
+            "segments": [
+              {
+                "name": "Shops with property management customers",
+                "who": "Accounts that do work for property managers, where support says the request keeps coming up. That PO numbers get missed at close is an assumption.",
+                "message": "Turn on Require PO number for that customer, and a work order for them can't be closed until the PO number is in.",
+                "proof_needed": "Support's examples of accounts that asked, and a check of what a technician or dispatcher sees when a close is blocked."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish a short article on turning the setting on for a customer and what to do when a work order won't close. Say it's off by default and available from launch day.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what the setting does, that it's off by default on all plans, and link to the help article.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "adoption",
+                "risk": "Shops that need it may not find it because it's off by default.",
+                "signal": "Support keeps getting PO number requests from accounts that haven't turned it on."
+              },
+              {
+                "kind": "quality",
+                "risk": "A technician may be unable to close a job when the PO number hasn't arrived yet.",
+                "signal": "Tickets about work orders stuck open on customers with the setting on."
+              }
+            ],
+            "sales_proof": []
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "A quiet release needs no bets, so I'll check an empty list before submitting.",
+        "tool": "check_bets",
+        "input": {
+          "bets": []
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and the empty bet list both passed, so I'll send them for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "quiet",
+    "tier_reason": "It's an admin setting that is off by default, sits on all plans and doesn't change the price.",
+    "positioning": "You can require a PO number for a specific customer, so their work orders can't be closed without one.",
+    "segments": [
+      {
+        "name": "Shops with property management customers",
+        "who": "Accounts that do work for property managers, where support says the request keeps coming up. That PO numbers get missed at close is an assumption.",
+        "message": "Turn on Require PO number for that customer, and a work order for them can't be closed until the PO number is in.",
+        "proof_needed": "Support's examples of accounts that asked, and a check of what a technician or dispatcher sees when a close is blocked."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish a short article on turning the setting on for a customer and what to do when a work order won't close. Say it's off by default and available from launch day.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Say what the setting does, that it's off by default on all plans, and link to the help article.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "adoption",
+        "risk": "Shops that need it may not find it because it's off by default.",
+        "signal": "Support keeps getting PO number requests from accounts that haven't turned it on."
+      },
+      {
+        "kind": "quality",
+        "risk": "A technician may be unable to close a job when the PO number hasn't arrived yet.",
+        "signal": "Tickets about work orders stuck open on customers with the setting on."
+      }
+    ],
+    "sales_proof": []
+  },
+  "bets": [],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

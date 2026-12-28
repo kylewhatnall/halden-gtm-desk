@@ -1,0 +1,509 @@
+{
+  "case": "compliance-shield",
+  "intake": {
+    "feature": "Safety checklist enforcement",
+    "what": "Techs have to complete a lockout/tagout and fall protection checklist before a job can be started. Messaging angle: keeps you OSHA compliant and protects you from fines. Included in Pro and Enterprise, Starter doesn't get it.",
+    "asked_by": "Enterprise safety directors (3 accounts)",
+    "launch_window": "April",
+    "pricing_impact": "tier gate"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [
+    {
+      "after_step": 1,
+      "text": "Nobody in legal has signed off on that, so drop it. Say it helps teams document safety checks and make no compliance or fine claims."
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "why": "The intake promises OSHA compliance and protection from fines without saying who confirmed it, so I need that fact before writing anything.",
+        "tool": "ask_human",
+        "input": {
+          "question": "Who has confirmed that Halden can claim this checklist keeps a shop OSHA compliant and protects it from fines (for example legal or a safety counsel), if anyone?"
+        }
+      },
+      "result": "Waiting for a person."
+    },
+    {
+      "action": {
+        "why": "Legal has cleared no compliance or fine claims, so before writing I'll see what past bets taught about this audience.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The claim question is settled and the past bets are read, so I'll draft a standard tier brief with no compliance or fine claims and check it.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Enterprise safety directors at 3 accounts asked for it, it adds a step to starting a job, and it comes with Pro and Enterprise at no extra charge.",
+            "positioning": "Techs finish the lockout/tagout and fall protection checklist before they can start a job, which helps your team document safety checks.",
+            "segments": [
+              {
+                "name": "Pro and Enterprise accounts",
+                "who": "The 780 accounts that get the feature, where techs start jobs in the field and the office answers for what was checked.",
+                "message": "Your tech fills out the lockout/tagout and fall protection checklist before the job starts, so the check is written down with the work.",
+                "proof_needed": "A demo account showing a blocked job start and the saved checklist, plus how long the checklist takes on a phone (not measured yet)."
+              },
+              {
+                "name": "Starter shops",
+                "who": "The 620 Starter accounts, which don't get the feature. We assume some still track safety checks on paper or by text.",
+                "message": "On Pro, a job can't be started until the tech has filled out the safety checklist. If you're chasing paper forms now, that's a reason to look.",
+                "proof_needed": "Confirmation from CSMs or sales that Starter shops have this paper chase, and a side by side of what Starter and Pro include."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish an article on how the checklist works, what the tech sees when a job won't start and what gets saved.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say that Pro and Enterprise jobs now need the checklist finished before they can start.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Tell Pro and Enterprise owners what changes for their techs on the next job and link the help article. Starter gets a separate note about Pro.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs walk the 3 asking accounts through it first on a demo account, then raise it with other Pro and Enterprise accounts, covering what to tell techs.",
+                "timing": "Prep two weeks before launch day, calls from launch day through week three"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card on the dispatch board under 20 words saying jobs now need the safety checklist before they start.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "adoption",
+                "risk": "Techs get stopped at the job and call dispatch, which slows the day.",
+                "signal": "Tickets or calls about jobs that won't start in the first two weeks."
+              },
+              {
+                "kind": "quality",
+                "risk": "Techs tap through the checklist without doing the checks, so the record says less than it seems to.",
+                "signal": "Checklists finished in a few seconds."
+              },
+              {
+                "kind": "pricing",
+                "risk": "Starter owners resent that a safety checklist sits on a higher plan.",
+                "signal": "Complaints from Starter accounts to CSMs or sales after the note goes out."
+              },
+              {
+                "kind": "timing",
+                "risk": "We assume April is when shops get busy with cooling work, so a new required step could land badly.",
+                "signal": "Accounts asking to put it off or turn it off."
+              }
+            ],
+            "sales_proof": [
+              "What the tech sees when a job is blocked, shown on a demo account",
+              "What gets saved with each checklist and how the office finds it later",
+              "How long the checklist takes on a phone",
+              "Whether it works with no signal and whether a shop can edit the questions (both unknown today)"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'll write three bets on separate accounts, one for upgrades, one for use at launch and one for the Starter note, and check them.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Show Starter shops a blocked job start",
+              "kind": "channel",
+              "hypothesis": "If we show a Starter owner a blocked job start using one of their own past jobs, then more will move to Pro, because they can picture their own tech filling out the checks before the work begins.",
+              "change": "A customer sales rep runs a short demo built on the account's past job data.",
+              "comparison": "120 Starter accounts split at random into 60 with the demo and 60 with only the launch note. Neither group is used in the Starter email bet.",
+              "metric": "Share of the 60 accounts on each side that move to Pro within 6 weeks of launch day.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 2,
+              "target_pct": 10,
+              "accounts_per_side": 60,
+              "read": "directional",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "It's a plan upgrade to Pro instead of an add-on trial, and a sales rep runs it. The 2% baseline is our assumption for 6 weeks, taken from 4% a quarter."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 3,
+              "owner_role": "Customer sales rep"
+            },
+            {
+              "title": "Email owners a week before launch",
+              "kind": "timing",
+              "hypothesis": "If owners hear about the new step a week early, then fewer accounts will open a ticket about it, because they can tell techs before a job won't start.",
+              "change": "The owner email goes one week before launch day instead of on launch day.",
+              "comparison": "The 780 Pro and Enterprise accounts split at random into 390 early and 390 on launch day. The 3 asking accounts are told early and left out of the count.",
+              "metric": "Share of accounts that open a ticket about the checklist in the two weeks after launch day.",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 9,
+              "target_pct": 4,
+              "accounts_per_side": 388,
+              "read": "decisive",
+              "builds_on": {
+                "title": "Help article before launch day",
+                "what_changed": "The early notice goes to the owner by email and this time there's a holdout. The 9% baseline comes from the earlier release and is assumed to apply."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            },
+            {
+              "title": "Open the Starter note with the paper chase",
+              "kind": "wording",
+              "hypothesis": "If the Starter note opens with chasing a safety form after the job, then more owners will click, because we assume their office still collects those by paper or text.",
+              "change": "The first line of the Starter note describes chasing a safety form instead of naming the feature.",
+              "comparison": "The 500 Starter accounts outside the demo bet split at random into 250 per opening line, sent the same day.",
+              "metric": "Share of the 250 accounts on each side where the owner clicks within 2 weeks.",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 250,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "No confirmed dollar figure exists for this feature, so the opening uses an office task the owner would recognize."
+              },
+              "window_weeks": 2,
+              "impact": 2,
+              "effort": 1,
+              "owner_role": "Product marketing"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and bets both passed after the person's answer, so they're ready for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Enterprise safety directors at 3 accounts asked for it, it adds a step to starting a job, and it comes with Pro and Enterprise at no extra charge.",
+    "positioning": "Techs finish the lockout/tagout and fall protection checklist before they can start a job, which helps your team document safety checks.",
+    "segments": [
+      {
+        "name": "Pro and Enterprise accounts",
+        "who": "The 780 accounts that get the feature, where techs start jobs in the field and the office answers for what was checked.",
+        "message": "Your tech fills out the lockout/tagout and fall protection checklist before the job starts, so the check is written down with the work.",
+        "proof_needed": "A demo account showing a blocked job start and the saved checklist, plus how long the checklist takes on a phone (not measured yet)."
+      },
+      {
+        "name": "Starter shops",
+        "who": "The 620 Starter accounts, which don't get the feature. We assume some still track safety checks on paper or by text.",
+        "message": "On Pro, a job can't be started until the tech has filled out the safety checklist. If you're chasing paper forms now, that's a reason to look.",
+        "proof_needed": "Confirmation from CSMs or sales that Starter shops have this paper chase, and a side by side of what Starter and Pro include."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish an article on how the checklist works, what the tech sees when a job won't start and what gets saved.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Say that Pro and Enterprise jobs now need the checklist finished before they can start.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "customer email",
+        "play": "Tell Pro and Enterprise owners what changes for their techs on the next job and link the help article. Starter gets a separate note about Pro.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs walk the 3 asking accounts through it first on a demo account, then raise it with other Pro and Enterprise accounts, covering what to tell techs.",
+        "timing": "Prep two weeks before launch day, calls from launch day through week three"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "A card on the dispatch board under 20 words saying jobs now need the safety checklist before they start.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "adoption",
+        "risk": "Techs get stopped at the job and call dispatch, which slows the day.",
+        "signal": "Tickets or calls about jobs that won't start in the first two weeks."
+      },
+      {
+        "kind": "quality",
+        "risk": "Techs tap through the checklist without doing the checks, so the record says less than it seems to.",
+        "signal": "Checklists finished in a few seconds."
+      },
+      {
+        "kind": "pricing",
+        "risk": "Starter owners resent that a safety checklist sits on a higher plan.",
+        "signal": "Complaints from Starter accounts to CSMs or sales after the note goes out."
+      },
+      {
+        "kind": "timing",
+        "risk": "We assume April is when shops get busy with cooling work, so a new required step could land badly.",
+        "signal": "Accounts asking to put it off or turn it off."
+      }
+    ],
+    "sales_proof": [
+      "What the tech sees when a job is blocked, shown on a demo account",
+      "What gets saved with each checklist and how the office finds it later",
+      "How long the checklist takes on a phone",
+      "Whether it works with no signal and whether a shop can edit the questions (both unknown today)"
+    ]
+  },
+  "bets": [
+    {
+      "title": "Show Starter shops a blocked job start",
+      "kind": "channel",
+      "hypothesis": "If we show a Starter owner a blocked job start using one of their own past jobs, then more will move to Pro, because they can picture their own tech filling out the checks before the work begins.",
+      "change": "A customer sales rep runs a short demo built on the account's past job data.",
+      "comparison": "120 Starter accounts split at random into 60 with the demo and 60 with only the launch note. Neither group is used in the Starter email bet.",
+      "metric": "Share of the 60 accounts on each side that move to Pro within 6 weeks of launch day.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 2,
+      "target_pct": 10,
+      "accounts_per_side": 60,
+      "read": "directional",
+      "builds_on": {
+        "title": "CSM shows the add-on using the customer's own job data",
+        "what_changed": "It's a plan upgrade to Pro instead of an add-on trial, and a sales rep runs it. The 2% baseline is our assumption for 6 weeks, taken from 4% a quarter."
+      },
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 3,
+      "owner_role": "Customer sales rep"
+    },
+    {
+      "title": "Email owners a week before launch",
+      "kind": "timing",
+      "hypothesis": "If owners hear about the new step a week early, then fewer accounts will open a ticket about it, because they can tell techs before a job won't start.",
+      "change": "The owner email goes one week before launch day instead of on launch day.",
+      "comparison": "The 780 Pro and Enterprise accounts split at random into 390 early and 390 on launch day. The 3 asking accounts are told early and left out of the count.",
+      "metric": "Share of accounts that open a ticket about the checklist in the two weeks after launch day.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 9,
+      "target_pct": 4,
+      "accounts_per_side": 388,
+      "read": "decisive",
+      "builds_on": {
+        "title": "Help article before launch day",
+        "what_changed": "The early notice goes to the owner by email and this time there's a holdout. The 9% baseline comes from the earlier release and is assumed to apply."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 2,
+      "owner_role": "Product marketing"
+    },
+    {
+      "title": "Open the Starter note with the paper chase",
+      "kind": "wording",
+      "hypothesis": "If the Starter note opens with chasing a safety form after the job, then more owners will click, because we assume their office still collects those by paper or text.",
+      "change": "The first line of the Starter note describes chasing a safety form instead of naming the feature.",
+      "comparison": "The 500 Starter accounts outside the demo bet split at random into 250 per opening line, sent the same day.",
+      "metric": "Share of the 250 accounts on each side where the owner clicks within 2 weeks.",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 11,
+      "target_pct": 16,
+      "accounts_per_side": 250,
+      "read": "directional",
+      "builds_on": {
+        "title": "Open the feature email with a dollar figure",
+        "what_changed": "No confirmed dollar figure exists for this feature, so the opening uses an office task the owner would recognize."
+      },
+      "window_weeks": 2,
+      "impact": 2,
+      "effort": 1,
+      "owner_role": "Product marketing"
+    }
+  ],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

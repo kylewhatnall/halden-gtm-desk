@@ -6,7 +6,7 @@ decides what counts. It can't submit work that fails a rule, and it can't approv
     python agent.py cases                              list the example requests
     python agent.py run callback-tracker               run one with your Claude Code login
     python agent.py run my_feature.json --via api      run your own, with ANTHROPIC_API_KEY
-    python agent.py answer runs/x.json "$15 a truck"   answer its question and let it carry on
+    python agent.py answer runs/x.json '$15 a truck'   answer its question and let it carry on
     python agent.py approve runs/x.json                put its bets in the queue
     python agent.py result "Bet title" won "What we learned"
 """

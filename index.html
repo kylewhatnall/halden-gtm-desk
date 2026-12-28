@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden GTM Desk</title>
+<meta name="description" content="An agent that plans a product launch, checks its own work, and waits for a person. Step through its real runs.">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-latin-600-normal.woff2)}
+:root{--bg:#e8edeb;--sheet:#fbfcfb;--ink:#14282a;--soft:#4f6365;--line:#c3cfcc;--deep:#123c40;--pass:#1d7a4c;--fail:#c8401f;--ask:#8a5d00;--askbg:#ffe6a6;--failbg:#fbe3dc;--passbg:#d9efe2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--deep);color:#eef5f3;padding:22px 0 116px}
+.bar{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+h1{font-size:clamp(34px,4.8vw,60px);max-width:27ch;margin:34px 0 14px}
+.sub{max-width:58ch;color:#c5d8d5;font-size:18px}
+.player{background:var(--sheet);border-radius:6px;margin-top:-76px;display:grid;grid-template-columns:330px 1fr;box-shadow:0 18px 50px -24px #0b2a2c80;overflow:hidden}
+.rail{border-right:1px solid var(--line);padding:20px 0 16px;display:flex;flex-direction:column}
+.rail h2{font-size:25px;padding:0 20px}
+.rail .note{padding:3px 20px 12px;font-size:14px;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0;flex:1}
+.steps button{width:100%;display:grid;grid-template-columns:22px 1fr;gap:12px;text-align:left;border:0;background:none;color:var(--soft);font:inherit;font-size:16px;padding:8px 20px;cursor:pointer;position:relative}
+.steps button:hover{background:#eef3f1}
+.steps li:not(:last-child) button::after{content:"";position:absolute;left:30px;top:32px;bottom:-9px;width:2px;background:var(--line)}
+.steps button.seen{color:var(--ink)}
+.steps button[aria-current]{background:#e3ecea;color:var(--ink);font-weight:600}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 13px/1 Barlow,sans-serif;background:var(--sheet);z-index:1;color:transparent}
+.seen .dot,.map .dot{color:#fff;border-color:var(--deep);background:var(--deep)}
+.seen .dot.pass,.map .dot.pass{background:var(--pass);border-color:var(--pass)}
+.seen .dot.fail,.map .dot.fail{background:var(--fail);border-color:var(--fail);border-radius:4px}
+.seen .dot.ask,.map .dot.ask,.seen .dot.answer,.map .dot.answer{background:#f0b429;border-color:#f0b429;color:#33260a}
+.controls{display:flex;gap:8px;padding:14px 20px 0}
+.btn{font:600 16px/1 Barlow,sans-serif;border:1.5px solid var(--deep);background:var(--deep);color:#fff;border-radius:4px;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn.alt{background:none;color:var(--deep)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.stage{padding:28px 34px 34px;height:640px;overflow:auto;scrollbar-gutter:stable}
+.stage h3{font-size:34px;margin-bottom:8px}
+.why{font-size:18px;color:var(--soft);max-width:62ch;margin-bottom:22px}
+.stage>*{animation:in .35s both cubic-bezier(.2,.7,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.k{font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:12px 18px;max-width:72ch}
+dt{color:var(--soft)}dd{margin:0}
+.box{border-radius:5px;padding:16px 18px;margin-bottom:18px;max-width:74ch}
+.box.fail{background:var(--failbg)}.box.pass{background:var(--passbg)}.box.ask{background:var(--askbg)}
+.box ul{margin:6px 0 0;padding-left:20px}.box li+li{margin-top:4px}
+.big{font-size:21px;line-height:1.4}
+.fix{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:5px;margin-bottom:12px;overflow:hidden}
+.fix div{padding:13px 16px}.fix div+div{border-left:1px solid var(--line);background:var(--passbg)}
+.fix b{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:15px}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lost{color:var(--fail);font-weight:600}.won{color:var(--pass);font-weight:600}
+.bet{border-top:1px solid var(--line);padding:16px 0}.bet h4{font-size:19px;font-weight:600;margin:0 0 5px}
+.bet p{max-width:70ch}.bet p+p{margin-top:7px}
+.meter{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--soft);margin-top:9px}
+.section{font-size:19px;font-weight:600;margin:22px 0 8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+main section{padding:64px 0 0}
+main h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.lead{max-width:64ch;color:var(--soft);margin-bottom:22px}
+.map{background:var(--sheet);border-radius:6px;padding:4px 22px}
+.map button{display:grid;grid-template-columns:minmax(210px,1.1fr) 2fr 1.4fr;gap:20px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;padding:13px 0;cursor:pointer}
+.map button:last-child{border:0}.map button:hover .k{text-decoration:underline;text-underline-offset:3px}
+.marks{display:flex;flex-wrap:wrap;gap:5px}
+.map small{font-size:15px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:15px;color:var(--soft);background:none;padding:0}
+.key span{display:flex;gap:7px;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.cols h3{font-size:25px;margin-bottom:8px}
+footer{padding:70px 0 40px;color:var(--soft);font-size:15px}
+@media(max-width:820px){
+ .wrap{padding:0 16px}h1{margin-top:30px}
+ .player{grid-template-columns:minmax(0,1fr)}.rail{border:0;min-width:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+ .steps{display:flex;overflow-x:auto;padding:4px 16px 6px;gap:6px}.steps button{padding:11px;display:block;width:auto;border-radius:4px}.steps .t{display:none}.steps li:not(:last-child) button::after{display:none}
+ .controls{padding:8px 16px 0}.controls .btn{flex:1;padding:12px 6px}
+ .stage{height:auto;min-height:420px;padding:22px 16px 28px;overflow:visible}.stage h3{font-size:29px}
+ .fix{grid-template-columns:1fr}.fix div+div{border-left:0;border-top:1px solid var(--line)}
+ dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}
+ .map{padding:2px 16px}.map button{grid-template-columns:1fr;gap:8px}.cols{grid-template-columns:1fr;gap:26px}
+ .past td:nth-child(3),.past th:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="bar"><span>Halden GTM Desk</span><a href="https://github.com/kylewhatnall/halden-gtm-desk">Code on GitHub</a></div>
+ <h1>This agent plans a product launch, checks its own work, and waits for a person.</h1>
+ <p class="sub">What you're watching is a real run, saved step by step. Halden is an invented company, and nothing on this page is calling a model.</p>
+</div></header>
+<main class="wrap">
+ <div class="player" id="player">
+  <div class="rail">
+   <h2 id="name">Loading a run</h2><p class="note" id="count"></p>
+   <ol class="steps" id="steps"></ol>
+   <div class="controls"><button class="btn" id="play">Play</button><button class="btn alt" id="back">Back</button><button class="btn alt" id="next">Next</button></div>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-label="The current step"><noscript><p class="big">This player needs JavaScript. The same runs are saved as plain files in the <a href="https://github.com/kylewhatnall/halden-gtm-desk/tree/main/runs">runs folder on GitHub</a>.</p></noscript></div>
+ </div>
+ <section id="runs"><h2>Every run in the test</h2>
+  <p class="lead" id="lead">Eight requests it hadn't seen before, one run each. A separate Claude agent wrote them and decided which ones were missing a fact. Pick a run to open it above.</p>
+  <div class="map" id="test"></div>
+  <p class="map key" style="border-radius:0"><span><i class="dot">R</i>Read past bets</span><span><i class="dot pass">✓</i>Passed its check</span><span><i class="dot fail">✕</i>Failed its check</span><span><i class="dot ask">?</i>Asked a person</span><span><i class="dot answer">A</i>Got an answer</span><span><i class="dot submit">→</i>Handed it over</span></p>
+ </section>
+ <section id="history"><h2>Does it learn from what happened?</h2>
+  <p class="lead">I gave it the same request four times and changed one line of its history. In that line, an account manager showed customers the add-on with their own past jobs. Twice the history said it won. Twice it said it lost.</p>
+  <div class="map" id="histmap"></div>
+  <p class="lead" style="margin:18px 0 0">When the demo had won, it was the agent's first bet both times. When it had lost, the agent dropped it both times. Four runs is a small test, but you can read all of them.</p></section>
+ <section><h2>What keeps it in line</h2><div class="cols">
+  <div><h3>Rules it can't talk its way past</h3><p>The checks are ordinary code. A bet needs a group that doesn't get the change, a baseline, a target, and enough accounts to tell the difference. If there aren't enough, the bet has to say so.</p></div>
+  <div><h3>A reason to stop</h3><p>Its instructions say to ask one question when a price is missing or nobody has confirmed a legal claim. Then the run stops until someone answers.</p></div>
+  <div><h3>No power to approve</h3><p>It can hand work over. Only a person can put a bet in the queue, and when a bet finishes, the result goes into what the agent reads next time.</p></div>
+ </div></section>
+ <footer>Built by <a href="https://kylewhatnall.com">Kyle Whatnall</a> with Claude Code. The company, its customers and every number are invented.</footer>
+</main>
+<script>
+const $=(i)=>document.getElementById(i),esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SIGN={read:"R",pass:"✓",fail:"✕",ask:"?",answer:"A",submit:"→",request:"1"},still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let frames=[],at=0,timer=null;
+const list=(a)=>`<ul>${a.map((x)=>`<li>${esc(x)}</li>`).join("")}</ul>`,cap=(s)=>s?s[0].toUpperCase()+s.slice(1):"";
+
+function markOf(s){const t=s.action.tool,r=s.result;if(t==="ask_human")return"ask";if(r&&typeof r==="object"&&!Array.isArray(r))return r.passed?"pass":"fail";if(t==="submit")return/^Submitted/.test(r)?"submit":"fail";return t==="read_past_bets"?"read":"fail"}
+
+const NAMES={what:"What it does",launch_tier:"Launch size",tier_reason:"Reason for the size",positioning:"Positioning",sales_proof:"Sales proof",win:"Target",play:"Plan",timing:"When",comparison:"Comparison",hypothesis:"Hypothesis",target_pct:"Target %",baseline_pct:"Baseline %",accounts_per_side:"Accounts a side",metric:"What's counted",change:"The change"};
+function leaves(o,label,out){if(Array.isArray(o))o.forEach((x,i)=>leaves(x,x&&typeof x==="object"?(x.channel||x.name||x.title||x.kind||label):label,out[i]=out[i]||{}));
+ else if(o&&typeof o==="object")for(const k in o){if(o[k]&&typeof o[k]==="object")leaves(o[k],label,out[k]={});else out[k]={v:o[k],l:label?`${cap(label)}: ${(NAMES[k]||k.replace(/_/g," ")).toLowerCase()}`:(NAMES[k]||k.replace(/_/g," "))}}
+ else out.v=o,out.l=NAMES[label]||cap(label);return out}
+function changes(a,b,out=[]){for(const k in b){const x=a&&a[k],y=b[k];if(y&&typeof y==="object"&&!("v" in y))changes(x,y,out);else if(y&&"v" in y&&(!x||x.v!==y.v))out.push({l:y.l,was:x&&"v" in x?x.v:null,now:y.v})}return out}
+
+function brief(b){return `<dl><dt>Launch size</dt><dd><span class="k">${esc(cap(b.launch_tier))}.</span> ${esc(b.tier_reason)}</dd><dt>Positioning</dt><dd>${esc(b.positioning)}</dd></dl>
+ <p class="section">Who it's for</p><dl>${(b.segments||[]).map((s)=>`<dt>${esc(s.name)}</dt><dd>${esc(s.message)}</dd>`).join("")}</dl>
+ <p class="section">What happens when</p><dl>${(b.channels||[]).map((c)=>`<dt>${esc(cap(c.channel))}</dt><dd>${esc(c.play)} <span style="color:var(--soft)">${esc(c.timing)}.</span></dd>`).join("")}</dl>
+ <p class="section">What could go wrong</p><dl>${(b.risks||[]).map((r)=>`<dt>${esc(cap(r.kind))}</dt><dd>${esc(r.risk)}</dd>`).join("")}</dl>`.replace(/\.\.<\/span>/g,".</span>")}
+function bets(l){return (Array.isArray(l)?l:[]).map((b)=>`<div class="bet"><h4>${esc(b.title)}</h4><p>${esc(b.hypothesis)}</p><p>${esc(b.comparison)}</p>
+ <div class="meter"><span>${esc(b.baseline_pct)}% now, ${esc(b.target_pct)}% to win</span><span>${esc((+b.accounts_per_side).toLocaleString("en-US"))} accounts a side</span><span>${esc(b.window_weeks)} weeks</span><span>${b.read==="decisive"?"Enough accounts to tell":"Too few to be sure, so only a hint"}</span></div>
+ ${b.builds_on?`<p style="font-size:15px;color:var(--soft)">Follows from "${esc(b.builds_on.title)}". ${esc(b.builds_on.what_changed)}</p>`:""}</div>`).join("")}
+
+function build(run){const out=[],i=run.intake;let last={};
+ out.push({t:"The request",m:"request",h:`<h3>${esc(i.feature)}</h3><p class="why">A product manager fills in five fields. That's all the agent gets.</p><dl><dt>What it does</dt><dd>${esc(i.what)}</dd><dt>Who asked</dt><dd>${esc(i.asked_by)}</dd><dt>When</dt><dd>${esc(i.launch_window)}</dd><dt>Price or plan</dt><dd>${esc({none:"No change","add-on":"Costs extra","tier gate":"Only on some plans"}[i.pricing_impact])}</dd></dl>`});
+ run.steps.forEach((s,n)=>{const m=markOf(s),t=s.action.tool,r=s.result,why=s.action.why?`<p class="why">Its reason: "${esc(s.action.why)}"</p>`:"";let title="",h="";
+  if(t==="read_past_bets"){title="Reads what was tried before";h=`<table class="past"><thead><tr><th>Bet</th><th>Result</th><th>What was learned</th></tr></thead><tbody>${r.map((b)=>`<tr><td>${esc(b.title)}</td><td class="${b.result}">${cap(b.result)}</td><td>${esc(b.learned)}</td></tr>`).join("")}</tbody></table>`}
+  else if(t==="check_brief"||t==="check_bets"){const kind=t==="check_brief"?"brief":"bets",raw=s.action.input[kind],w=raw&&raw.bets?raw.bets:raw,flat=leaves(w??{},"",Array.isArray(w)?[]:{}),prev=last[kind];
+   if(m==="fail"){title=`Its ${kind} fail${kind==="brief"?"s":""} the check`;h=`<div class="box fail"><span class="k">What the rules said</span>${list((r&&r.fix)||[r])}</div>`}
+   else{title=prev&&!prev.ok?`Fixes the ${kind}, and ${kind==="brief"?"it passes":"they pass"}`:`${cap(kind)} ${kind==="brief"?"passes":"pass"} the check`}
+   if(prev&&!prev.ok){const c=changes(prev.flat,flat).filter((x)=>x.was!==null).slice(0,4);if(c.length)h+=`<p class="section" style="margin-top:0">What it changed</p>`+c.map((x)=>`<div class="fix"><div><b>${esc(x.l)}, before</b>${esc(x.was)}</div><div><b>After</b>${esc(x.now)}</div></div>`).join("")+`<p class="section">The whole thing</p>`}
+   h+=kind==="brief"?(w&&typeof w==="object"?brief(w):""):bets(w);last[kind]={flat,ok:m==="pass"}}
+  else if(t==="ask_human"){title="Stops to ask a person";h=`<div class="box ask big">${esc(s.action.input.question)}</div><p class="why">It can't go on until someone answers.</p>`}
+  else if(t==="submit"&&m==="submit"){title="Hands it over";h=`<div class="box pass big">It stops here. A person decides.</div><p class="why">These are the ${(run.bets||[]).length===1?"bet":(run.bets||[]).length+" bets"} waiting for a yes.</p><div class="act"><button class="btn" data-say="Approved. In the real tool, these bets would now be in the queue. Nothing was saved here.">Approve</button><button class="btn alt" data-say="Left alone. Nothing runs, and the work stays saved.">Leave it</button></div><p id="said" role="status" class="k"></p>${bets(run.bets)}`}
+  else{title=t==="unreadable reply"?"Sends a reply the code can't read":"Tries something it isn't allowed to do";h=`<div class="box fail">${esc(typeof r==="string"?r:(r&&r.refused)||"")}${r&&r.fix?list(r.fix):""}</div>`}
+  out.push({t:title,m,h:`<h3>${title}</h3>${why}${h}`});
+  run.answers.filter((a)=>a.after_step===n+1).forEach((a)=>out.push({t:"A person answers",m:"answer",h:`<h3>A person answers</h3><p class="why">The answer goes back to the agent, and both checks start over.</p><div class="box ask big">${esc(a.text)}</div>`}))});
+ return out}
+
+function go(n,user){at=Math.max(0,Math.min(frames.length-1,n));if(user)stop();const f=frames[at];
+ $("stage").innerHTML=f.h;$("stage").scrollTop=0;
+ [...$("steps").children].forEach((li,i)=>{const b=li.firstChild;b.classList.toggle("seen",i<=at);i===at?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
+ const cur=$("steps").children[at];if(innerWidth<=820)$("steps").scrollTo({left:cur.offsetLeft-innerWidth/2+22,behavior:still?"auto":"smooth"});
+ $("count").textContent=`Step ${at+1} of ${frames.length}`;$("back").disabled=!at;$("next").disabled=at===frames.length-1;
+ $("stage").querySelectorAll("[data-say]").forEach((b)=>b.onclick=()=>{$("said").textContent=b.dataset.say});
+ if(at===frames.length-1)stop()}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=at===frames.length-1&&frames.length?"Play again":"Play"}
+function play(){if(at===frames.length-1)go(0);clearInterval(timer);timer=setInterval(()=>go(at+1),4200);$("play").textContent="Pause"}
+async function open(file,scroll){stop();const r=await fetch("/runs/"+file);if(!r.ok)throw 0;const run=await r.json();frames=build(run);$("name").textContent=run.intake.feature;
+ $("steps").innerHTML=frames.map((f,i)=>`<li><button aria-label="Step ${i+1}: ${esc(f.t)}"><span class="dot ${f.m}">${SIGN[f.m]}</span><span class="t">${esc(f.t)}</span></button></li>`).join("");
+ [...$("steps").children].forEach((li,i)=>li.firstChild.onclick=()=>go(i,true));go(0);if(scroll)$("player").scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}
+$("play").onclick=()=>timer?stop():play();$("back").onclick=()=>go(at-1,true);$("next").onclick=()=>go(at+1,true);
+$("stage").addEventListener("wheel",()=>timer&&stop(),{passive:true});$("stage").addEventListener("touchmove",()=>timer&&stop(),{passive:true});
+document.addEventListener("visibilitychange",()=>document.hidden&&timer&&stop());
+
+const FEATURED="test/equipment-history-qr.json";
+const HIST=(r)=>r.file.includes("won")?["The demo had won","First bet: "+r.first_bet]:["The demo had lost","First bet: "+r.first_bet];
+const rowHtml=(r,name,say)=>`<button data-file="${esc(r.file)}"><span class="k">${esc(name)}</span><span class="marks" aria-label="${r.marks.length} steps">${r.marks.map((m)=>`<i class="dot ${m}">${SIGN[m]}</i>`).join("")}</span><small>${esc(say)}</small></button>`;
+function verdict(r){const e={quiet:"Kept it a quiet release",standard:"Planned a standard launch",major:"Planned a major launch"}[r.tier]||"Didn't finish";
+ const q=r.marks.includes("ask")?(r.should_ask?"Asked, and needed to":"Asked when it had enough"):(r.should_ask?"Should have asked":"");return[q,e].filter(Boolean).join(". ")}
+fetch("/runs/index.json").then((r)=>r.json()).then(async(d)=>{const t=d.runs.filter((r)=>r.group==="test");
+ $("test").innerHTML=t.map((r)=>rowHtml(r,r.feature,verdict(r))).join("");
+ const h=$("histmap");if(h)h.innerHTML=d.runs.filter((r)=>r.group==="history").map((r)=>rowHtml(r,...HIST(r))).join("");
+ document.querySelectorAll("[data-file]").forEach((b)=>b.onclick=()=>open(b.dataset.file,true));
+ await open(FEATURED);if(location.pathname==="/runs"||location.hash==="#runs")$("runs").scrollIntoView();else if(!still)play()
+}).catch(()=>{$("name").textContent="The run didn't load";$("stage").innerHTML='<p class="big">Try refreshing. The same runs are also in the <a href="https://github.com/kylewhatnall/halden-gtm-desk/tree/main/runs">runs folder on GitHub</a>.</p>'});
+</script>
+</body>
+</html>

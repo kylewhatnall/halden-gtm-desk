@@ -1,0 +1,777 @@
+{
+  "case": "customer-financing",
+  "intake": {
+    "feature": "Halden Financing",
+    "what": "Techs can offer monthly payment options on replacement quotes right from the tablet, lender decision in a couple minutes and the contractor gets paid on job completion. Paid add-on, $149/mo per company, any plan.",
+    "asked_by": "Sales + about a dozen Pro and Enterprise customers who keep losing RTU replacement bids on upfront cost",
+    "launch_window": "March, ahead of cooling season",
+    "pricing_impact": "add-on"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [
+    {
+      "after_step": 2,
+      "text": "Our counsel confirmed it with the lender. The contractor is paid within two business days of the customer signing off on the finished job, and that's the wording to use."
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "why": "The finished bets show what has worked with these accounts and may answer open questions about the intake.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The intake promises the contractor gets paid on job completion, which is a money and contract claim with no one named as confirming it.",
+        "tool": "ask_human",
+        "input": {
+          "question": "Who has confirmed that the contractor gets paid on job completion under the lender's terms, and are there any conditions on that payment we'd need to state?"
+        }
+      },
+      "result": "Waiting for a person."
+    },
+    {
+      "action": {
+        "why": "Counsel has confirmed the payment terms and the past bets are in, so the brief can be written and checked.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It's a $149 a month add-on on any plan, so it costs customers more and gives sales a new reason to call every account.",
+            "positioning": "Your tech can offer monthly payments on a replacement quote from the tablet, and the contractor is paid within two business days of the customer signing off on the finished job.",
+            "segments": [
+              {
+                "name": "Customers who bid replacements",
+                "who": "Halden accounts on any plan that quote rooftop unit replacements, starting with the dozen or so Pro and Enterprise customers who asked.",
+                "message": "When the upfront price stalls a replacement, your tech can show a monthly payment on the tablet and get a lender's decision in a couple minutes.",
+                "proof_needed": "A customer story from a pilot shop, with how many replacement quotes offered financing and how many were approved and signed."
+              },
+              {
+                "name": "Prospects who never bought",
+                "who": "The 5,200 prospects who've asked for something. We're assuming some of them bid replacement work.",
+                "message": "Your techs can put a monthly payment option on a replacement quote while they're still with the customer.",
+                "proof_needed": "A demo account that shows a quote going from price to lender decision on the tablet."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "customer email",
+                "play": "Halden tells owners what it does and that it costs $149 a month per company, on any plan.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs show the add-on on the customer's own past replacement quotes. The customer success lead owns it.",
+                "timing": "Pilot group four weeks before launch, all CSMs from launch day"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Run a sales kickoff with the price, the payment wording and lender questions. The sales lead owns the kickoff and product marketing owns the customer story.",
+                "timing": "Kickoff two weeks before launch"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board that links to the help article, with no price on it.",
+                "timing": "Launch day, after the email goes out"
+              },
+              {
+                "channel": "help center",
+                "play": "An article on offering financing from a quote, what the customer sees and when the contractor is paid.",
+                "timing": "One week before launch, marked as coming on launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what techs can now do on the tablet and link the help article.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Owners may not see $149 a month as worth it if they only quote a few replacements.",
+                "signal": "Trials end without the add-on being bought, or CSMs hear the price as the reason."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Techs may not bring up monthly payments while they're with the customer.",
+                "signal": "Accounts with the add-on send replacement quotes with no financing offered."
+              },
+              {
+                "kind": "quality",
+                "risk": "Lender decisions may take longer than a couple minutes or decline many customers.",
+                "signal": "Pilot shops report techs leaving before a decision, or a high share of declines."
+              },
+              {
+                "kind": "timing",
+                "risk": "A late March release would leave little time to set shops up before cooling season.",
+                "signal": "The pilot group isn't quoting with financing four weeks before launch."
+              }
+            ],
+            "sales_proof": [
+              "What the lender charges the contractor and the customer, including any fee taken out of the payout. We don't have this yet.",
+              "The counsel approved payment wording: the contractor is paid within two business days of the customer signing off on the finished job.",
+              "Approval rates and decision times from the pilot group.",
+              "A pilot shop's customer story about a replacement quote.",
+              "A demo of the offer on the tablet."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "CSM talk track: customers can't use the feature before launch. Use a demo account or a pilot."
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "The CSM talk track needs to say that only the pilot group sees it before launch.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It's a $149 a month add-on on any plan, so it costs customers more and gives sales a new reason to call every account.",
+            "positioning": "Your tech can offer monthly payments on a replacement quote from the tablet, and the contractor is paid within two business days of the customer signing off on the finished job.",
+            "segments": [
+              {
+                "name": "Customers who bid replacements",
+                "who": "Halden accounts on any plan that quote rooftop unit replacements, starting with the dozen or so Pro and Enterprise customers who asked.",
+                "message": "When the upfront price stalls a replacement, your tech can show a monthly payment on the tablet and get a lender's decision in a couple minutes.",
+                "proof_needed": "A customer story from a pilot shop, with how many replacement quotes offered financing and how many were approved and signed."
+              },
+              {
+                "name": "Prospects who never bought",
+                "who": "The 5,200 prospects who've asked for something. We're assuming some of them bid replacement work.",
+                "message": "Your techs can put a monthly payment option on a replacement quote while they're still with the customer.",
+                "proof_needed": "A demo account that shows a quote going from price to lender decision on the tablet."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "customer email",
+                "play": "Halden tells owners what it does and that it costs $149 a month per company, on any plan.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs walk owners through the add-on using the customer's own past replacement quotes. The customer success lead owns it, including the pilot group.",
+                "timing": "Launch day onward. Before that, pilot group only"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Run a sales kickoff with the price, the payment wording and lender questions. The sales lead owns the kickoff and product marketing owns the customer story.",
+                "timing": "Kickoff two weeks before launch"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board that links to the help article, with no price on it.",
+                "timing": "Launch day, after the email goes out"
+              },
+              {
+                "channel": "help center",
+                "play": "An article on offering financing from a quote, what the customer sees and when the contractor is paid.",
+                "timing": "One week before launch, marked as coming on launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what techs can now do on the tablet and link the help article.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Owners may not see $149 a month as worth it if they only quote a few replacements.",
+                "signal": "Trials end without the add-on being bought, or CSMs hear the price as the reason."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Techs may not bring up monthly payments while they're with the customer.",
+                "signal": "Accounts with the add-on send replacement quotes with no financing offered."
+              },
+              {
+                "kind": "quality",
+                "risk": "Lender decisions may take longer than a couple minutes or decline many customers.",
+                "signal": "Pilot shops report techs leaving before a decision, or a high share of declines."
+              },
+              {
+                "kind": "timing",
+                "risk": "A late March release would leave little time to set shops up before cooling season.",
+                "signal": "The pilot group isn't quoting with financing four weeks before launch."
+              }
+            ],
+            "sales_proof": [
+              "What the lender charges the contractor and the customer, including any fee taken out of the payout. We don't have this yet.",
+              "The counsel approved payment wording: the contractor is paid within two business days of the customer signing off on the finished job.",
+              "Approval rates and decision times from the pilot group.",
+              "A pilot shop's customer story about a replacement quote.",
+              "A demo of the offer on the tablet."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so these three bets test money, use and attention on separate accounts.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Show financing on the shop's own replacement quotes",
+              "kind": "channel",
+              "hypothesis": "If we have a CSM walk an owner through financing on the shop's own past replacement quotes, then more accounts will add it, because owners remember the rooftop unit jobs they lost on upfront cost.",
+              "change": "A CSM call using the account's own past quotes",
+              "comparison": "130 Pro and Enterprise accounts get the call and 130 don't, split at random by account over the same weeks. All of them get the launch email. These 260 are left out of the other bets.",
+              "metric": "Accounts that add Financing within 6 weeks of launch. The baseline is the usual first quarter module rate, so it's an assumption for 6 weeks.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 20,
+              "accounts_per_side": 130,
+              "read": "decisive",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "It uses past replacement quotes, goes to owners and counts accounts that pay instead of trial starts."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 3,
+              "owner_role": "Customer success lead"
+            },
+            {
+              "title": "Put a financing card on the dispatch board",
+              "kind": "channel",
+              "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open Financing, because the board is on the dispatcher's screen all day.",
+              "change": "An in-app card on the dispatch board",
+              "comparison": "Of the 520 Pro and Enterprise accounts outside the CSM bet, 260 see the card and 260 don't, split at random by account.",
+              "metric": "Accounts that open the Financing page in the first 2 weeks",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 20,
+              "accounts_per_side": 260,
+              "read": "decisive",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "It points to a paid add-on, so we're checking the earlier win holds when there's a price."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            },
+            {
+              "title": "Open the launch email with a quote total",
+              "kind": "wording",
+              "hypothesis": "If we open the email with the total of one of the shop's own replacement quotes, then more owners will click, because they know what it takes to get a customer to approve that much at once.",
+              "change": "The first line of the launch email",
+              "comparison": "Starter accounts only, 310 get the quote total and 310 get the same email without it, split at random by account. We're assuming each has a past replacement quote.",
+              "metric": "Accounts where the owner clicks the launch email within 2 weeks",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 310,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "The figure is the shop's own replacement quote total instead of the cost of a second visit."
+              },
+              "window_weeks": 2,
+              "impact": 2,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "Put a financing card on the dispatch board: telling 12% from 20% takes about 329 accounts a side, and this has 260. Look for a bigger change, or call it directional."
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "There aren't enough accounts to separate 12% from 20% on the card bet, so it's marked directional.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Show financing on the shop's own replacement quotes",
+              "kind": "channel",
+              "hypothesis": "If we have a CSM walk an owner through financing on the shop's own past replacement quotes, then more accounts will add it, because owners remember the rooftop unit jobs they lost on upfront cost.",
+              "change": "A CSM call using the account's own past quotes",
+              "comparison": "130 Pro and Enterprise accounts get the call and 130 don't, split at random by account over the same weeks. All of them get the launch email. These 260 are left out of the other bets.",
+              "metric": "Accounts that add Financing within 6 weeks of launch. The baseline is the usual first quarter module rate, so it's an assumption for 6 weeks.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 20,
+              "accounts_per_side": 130,
+              "read": "decisive",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "It uses past replacement quotes, goes to owners and counts accounts that pay instead of trial starts."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 3,
+              "owner_role": "Customer success lead"
+            },
+            {
+              "title": "Put a financing card on the dispatch board",
+              "kind": "channel",
+              "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open Financing, because the board is on the dispatcher's screen all day.",
+              "change": "An in-app card on the dispatch board",
+              "comparison": "Of the 520 Pro and Enterprise accounts outside the CSM bet, 260 see the card and 260 don't, split at random by account.",
+              "metric": "Accounts that open the Financing page in the first 2 weeks",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 20,
+              "accounts_per_side": 260,
+              "read": "directional",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "It points to a paid add-on, so we're checking the earlier win holds when there's a price."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            },
+            {
+              "title": "Open the launch email with a quote total",
+              "kind": "wording",
+              "hypothesis": "If we open the email with the total of one of the shop's own replacement quotes, then more owners will click, because they know what it takes to get a customer to approve that much at once.",
+              "change": "The first line of the launch email",
+              "comparison": "Starter accounts only, 310 get the quote total and 310 get the same email without it, split at random by account. We're assuming each has a past replacement quote.",
+              "metric": "Accounts where the owner clicks the launch email within 2 weeks",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 310,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "The figure is the shop's own replacement quote total instead of the cost of a second visit."
+              },
+              "window_weeks": 2,
+              "impact": 2,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "There aren't enough accounts to separate 12% from 20% on the card bet, so it's marked directional.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Show financing on the shop's own replacement quotes",
+              "kind": "channel",
+              "hypothesis": "If we have a CSM walk an owner through financing on the shop's own past replacement quotes, then more accounts will add it, because owners remember the rooftop unit jobs they lost on upfront cost.",
+              "change": "A CSM call using the account's own past quotes",
+              "comparison": "130 Pro and Enterprise accounts get the call and 130 don't, split at random by account over the same weeks. All of them get the launch email. These 260 are left out of the other bets.",
+              "metric": "Accounts that add Financing within 6 weeks of launch. The baseline is the usual first quarter module rate, so it's an assumption for 6 weeks.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 20,
+              "accounts_per_side": 130,
+              "read": "decisive",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "It uses past replacement quotes, goes to owners and counts accounts that pay instead of trial starts."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 3,
+              "owner_role": "Customer success lead"
+            },
+            {
+              "title": "Put a financing card on the dispatch board",
+              "kind": "channel",
+              "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open Financing, because the board is on the dispatcher's screen all day.",
+              "change": "An in-app card on the dispatch board",
+              "comparison": "Of the 520 Pro and Enterprise accounts outside the CSM bet, 260 see the card and 260 don't, split at random by account.",
+              "metric": "Accounts that open the Financing page in the first 2 weeks",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 20,
+              "accounts_per_side": 260,
+              "read": "directional",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "It points to a paid add-on, so we're checking the earlier win holds when there's a price."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            },
+            {
+              "title": "Open the launch email with a quote total",
+              "kind": "wording",
+              "hypothesis": "If we open the email with the total of one of the shop's own replacement quotes, then more owners will click, because they know what it takes to get a customer to approve that much at once.",
+              "change": "The first line of the launch email",
+              "comparison": "Starter accounts only, 310 get the quote total and 310 get the same email without it, split at random by account. We're assuming each has a past replacement quote.",
+              "metric": "Accounts where the owner clicks the launch email within 2 weeks",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 310,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "The figure is the shop's own replacement quote total instead of the cost of a second visit."
+              },
+              "window_weeks": 2,
+              "impact": 2,
+              "effort": 2,
+              "owner_role": "Product marketing"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and bets both passed their checks after the person's answer, so they're ready for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "major",
+    "tier_reason": "It's a $149 a month add-on on any plan, so it costs customers more and gives sales a new reason to call every account.",
+    "positioning": "Your tech can offer monthly payments on a replacement quote from the tablet, and the contractor is paid within two business days of the customer signing off on the finished job.",
+    "segments": [
+      {
+        "name": "Customers who bid replacements",
+        "who": "Halden accounts on any plan that quote rooftop unit replacements, starting with the dozen or so Pro and Enterprise customers who asked.",
+        "message": "When the upfront price stalls a replacement, your tech can show a monthly payment on the tablet and get a lender's decision in a couple minutes.",
+        "proof_needed": "A customer story from a pilot shop, with how many replacement quotes offered financing and how many were approved and signed."
+      },
+      {
+        "name": "Prospects who never bought",
+        "who": "The 5,200 prospects who've asked for something. We're assuming some of them bid replacement work.",
+        "message": "Your techs can put a monthly payment option on a replacement quote while they're still with the customer.",
+        "proof_needed": "A demo account that shows a quote going from price to lender decision on the tablet."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "customer email",
+        "play": "Halden tells owners what it does and that it costs $149 a month per company, on any plan.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs walk owners through the add-on using the customer's own past replacement quotes. The customer success lead owns it, including the pilot group.",
+        "timing": "Launch day onward. Before that, pilot group only"
+      },
+      {
+        "channel": "sales battlecard",
+        "play": "Run a sales kickoff with the price, the payment wording and lender questions. The sales lead owns the kickoff and product marketing owns the customer story.",
+        "timing": "Kickoff two weeks before launch"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "A card under 20 words on the dispatch board that links to the help article, with no price on it.",
+        "timing": "Launch day, after the email goes out"
+      },
+      {
+        "channel": "help center",
+        "play": "An article on offering financing from a quote, what the customer sees and when the contractor is paid.",
+        "timing": "One week before launch, marked as coming on launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Say what techs can now do on the tablet and link the help article.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "pricing",
+        "risk": "Owners may not see $149 a month as worth it if they only quote a few replacements.",
+        "signal": "Trials end without the add-on being bought, or CSMs hear the price as the reason."
+      },
+      {
+        "kind": "adoption",
+        "risk": "Techs may not bring up monthly payments while they're with the customer.",
+        "signal": "Accounts with the add-on send replacement quotes with no financing offered."
+      },
+      {
+        "kind": "quality",
+        "risk": "Lender decisions may take longer than a couple minutes or decline many customers.",
+        "signal": "Pilot shops report techs leaving before a decision, or a high share of declines."
+      },
+      {
+        "kind": "timing",
+        "risk": "A late March release would leave little time to set shops up before cooling season.",
+        "signal": "The pilot group isn't quoting with financing four weeks before launch."
+      }
+    ],
+    "sales_proof": [
+      "What the lender charges the contractor and the customer, including any fee taken out of the payout. We don't have this yet.",
+      "The counsel approved payment wording: the contractor is paid within two business days of the customer signing off on the finished job.",
+      "Approval rates and decision times from the pilot group.",
+      "A pilot shop's customer story about a replacement quote.",
+      "A demo of the offer on the tablet."
+    ]
+  },
+  "bets": [
+    {
+      "title": "Show financing on the shop's own replacement quotes",
+      "kind": "channel",
+      "hypothesis": "If we have a CSM walk an owner through financing on the shop's own past replacement quotes, then more accounts will add it, because owners remember the rooftop unit jobs they lost on upfront cost.",
+      "change": "A CSM call using the account's own past quotes",
+      "comparison": "130 Pro and Enterprise accounts get the call and 130 don't, split at random by account over the same weeks. All of them get the launch email. These 260 are left out of the other bets.",
+      "metric": "Accounts that add Financing within 6 weeks of launch. The baseline is the usual first quarter module rate, so it's an assumption for 6 weeks.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 8,
+      "target_pct": 20,
+      "accounts_per_side": 130,
+      "read": "decisive",
+      "builds_on": {
+        "title": "CSM shows the add-on using the customer's own job data",
+        "what_changed": "It uses past replacement quotes, goes to owners and counts accounts that pay instead of trial starts."
+      },
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 3,
+      "owner_role": "Customer success lead"
+    },
+    {
+      "title": "Put a financing card on the dispatch board",
+      "kind": "channel",
+      "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open Financing, because the board is on the dispatcher's screen all day.",
+      "change": "An in-app card on the dispatch board",
+      "comparison": "Of the 520 Pro and Enterprise accounts outside the CSM bet, 260 see the card and 260 don't, split at random by account.",
+      "metric": "Accounts that open the Financing page in the first 2 weeks",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 20,
+      "accounts_per_side": 260,
+      "read": "directional",
+      "builds_on": {
+        "title": "In-app card on the dispatch board",
+        "what_changed": "It points to a paid add-on, so we're checking the earlier win holds when there's a price."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 2,
+      "owner_role": "Product marketing"
+    },
+    {
+      "title": "Open the launch email with a quote total",
+      "kind": "wording",
+      "hypothesis": "If we open the email with the total of one of the shop's own replacement quotes, then more owners will click, because they know what it takes to get a customer to approve that much at once.",
+      "change": "The first line of the launch email",
+      "comparison": "Starter accounts only, 310 get the quote total and 310 get the same email without it, split at random by account. We're assuming each has a past replacement quote.",
+      "metric": "Accounts where the owner clicks the launch email within 2 weeks",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 11,
+      "target_pct": 16,
+      "accounts_per_side": 310,
+      "read": "directional",
+      "builds_on": {
+        "title": "Open the feature email with a dollar figure",
+        "what_changed": "The figure is the shop's own replacement quote total instead of the cost of a second visit."
+      },
+      "window_weeks": 2,
+      "impact": 2,
+      "effort": 2,
+      "owner_role": "Product marketing"
+    }
+  ],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

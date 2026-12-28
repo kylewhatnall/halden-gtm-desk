@@ -1,0 +1,732 @@
+{
+  "case": "parts-on-truck",
+  "intake": {
+    "feature": "Parts on Truck",
+    "what": "Each technician's truck gets a live parts list synced from the parts counter. Dispatch sees which trucks carry the part a job needs before assigning it, and techs get a restock list at end of day. Sold as an add-on at $15 per truck a month.",
+    "asked_by": "Our head of sales, after losing three deals to a competitor that bundles truck inventory, and two 150-tech accounts in renewal talks",
+    "launch_window": "January, after the holiday freeze",
+    "pricing_impact": "add-on"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [],
+  "steps": [
+    {
+      "action": {
+        "why": "The intake names who asked and what customers pay, so I can start from what Halden has already learned.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "lost",
+          "learned": "3 of 22 accounts started a trial. The generic demo got 3 of 21. Owners said they already knew which jobs had gone wrong.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The price and requester are stated, so I can write the brief using the past wins and check it.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It costs customers more, at $15 per truck a month, which puts it in the major tier.",
+            "positioning": "Dispatch sees which trucks carry the part a job needs before sending a tech.",
+            "segments": [
+              {
+                "name": "Large renewals and competitive deals",
+                "who": "The two 150 tech accounts in renewal talks and prospects comparing Halden with a vendor that bundles truck inventory.",
+                "message": "You can check who's carrying the part before you assign the job. It's $15 per truck a month.",
+                "proof_needed": "A demo account showing the parts counter sync and a pilot shop's account of how dispatch used it. The product marketer owns the customer story."
+              },
+              {
+                "name": "Current customer shops",
+                "who": "Owners and operations managers at current accounts. We assume the ones with their own parts counter have the most use for it.",
+                "message": "See what's on each truck before dispatch, and give techs a restock list at end of day.",
+                "proof_needed": "Pilot results on how often the truck list matched what was physically on the truck."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "sales battlecard",
+                "play": "Head of sales owns the sales kickoff and the battlecard, with price and an honest comparison to bundled truck inventory.",
+                "timing": "Kickoff one week before launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSM lead owns it. CSMs raise it with the two renewal accounts using a demo account and state the price.",
+                "timing": "Renewal conversations from launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Product marketer sends owners what it does and the $15 per truck monthly price.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board, linking to the help article.",
+                "timing": "Launch day, after the price email has gone"
+              },
+              {
+                "channel": "help center",
+                "play": "Support writer publishes setup steps for the parts counter sync and the restock list.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Product manager describes the live truck parts list, the dispatch view and the restock list.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Shops may balk at paying extra when a competitor bundles truck inventory.",
+                "signal": "Sales or CSMs log price objections or a renewal stalls on the add on."
+              },
+              {
+                "kind": "quality",
+                "risk": "The truck list may drift from what's physically on the truck.",
+                "signal": "Pilot techs report a listed part was missing."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Parts counter staff or techs may not keep the counts current.",
+                "signal": "Restock lists go unopened or counts stop changing."
+              },
+              {
+                "kind": "timing",
+                "risk": "The holiday freeze may leave too little time to run a pilot before a January launch.",
+                "signal": "No pilot shop is syncing parts two weeks before launch day."
+              }
+            ],
+            "sales_proof": [
+              "Evidence from a pilot that the truck list matches the parts physically on board.",
+              "A demo of dispatch finding the right truck before assigning a job.",
+              "The monthly cost for a given fleet size at $15 per truck.",
+              "A pilot customer's own account of using it.",
+              "A clear answer on how it compares with bundled truck inventory."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "A major launch has to plan its customer story."
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "The check wants the customer story planned, so I named it with an owner and a timing.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It costs customers more, at $15 per truck a month, which puts it in the major tier.",
+            "positioning": "Dispatch sees which trucks carry the part a job needs before sending a tech.",
+            "segments": [
+              {
+                "name": "Large renewals and competitive deals",
+                "who": "The two 150 tech accounts in renewal talks and prospects comparing Halden with a vendor that bundles truck inventory.",
+                "message": "You can check who's carrying the part before you assign the job. It's $15 per truck a month.",
+                "proof_needed": "A demo account showing the parts counter sync and a pilot shop's account of how dispatch used it. The product marketer owns the customer story."
+              },
+              {
+                "name": "Current customer shops",
+                "who": "Owners and operations managers at current accounts. We assume the ones with their own parts counter have the most use for it.",
+                "message": "See what's on each truck before dispatch, and give techs a restock list at end of day.",
+                "proof_needed": "Pilot results on how often the truck list matched what was physically on the truck."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "sales battlecard",
+                "play": "Head of sales owns the sales kickoff and the battlecard, with price and an honest comparison to bundled truck inventory.",
+                "timing": "Kickoff one week before launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSM lead owns it. CSMs raise it with the two renewal accounts using a demo account and state the price.",
+                "timing": "Renewal conversations from launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Product marketer sends owners what it does and the $15 per truck monthly price.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board, linking to the help article.",
+                "timing": "Launch day, after the price email has gone"
+              },
+              {
+                "channel": "help center",
+                "play": "Support writer publishes setup steps for the parts counter sync and the restock list.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Product manager describes the live truck parts list, the dispatch view and the restock list.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Shops may balk at paying extra when a competitor bundles truck inventory.",
+                "signal": "Sales or CSMs log price objections or a renewal stalls on the add on."
+              },
+              {
+                "kind": "quality",
+                "risk": "The truck list may drift from what's physically on the truck.",
+                "signal": "Pilot techs report a listed part was missing."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Parts counter staff or techs may not keep the counts current.",
+                "signal": "Restock lists go unopened or counts stop changing."
+              },
+              {
+                "kind": "timing",
+                "risk": "The holiday freeze may leave too little time to run a pilot before a January launch.",
+                "signal": "No pilot shop is syncing parts two weeks before launch day."
+              }
+            ],
+            "sales_proof": [
+              "Evidence from a pilot that the truck list matches the parts physically on board.",
+              "A demo of dispatch finding the right truck before assigning a job.",
+              "The monthly cost for a given fleet size at $15 per truck.",
+              "A customer story from a pilot shop, which the product marketer owns and plans to have ready after the pilot's first weeks of use.",
+              "A clear answer on how it compares with bundled truck inventory."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "A major launch has to plan its customer story."
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "The customer story has to sit in the launch plan itself, so I put it in a channel with an owner and timing.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It costs customers more, at $15 per truck a month, which puts it in the major tier.",
+            "positioning": "Dispatch sees which trucks carry the part a job needs before sending a tech.",
+            "segments": [
+              {
+                "name": "Large renewals and competitive deals",
+                "who": "The two 150 tech accounts in renewal talks and prospects comparing Halden with a vendor that bundles truck inventory.",
+                "message": "You can check who's carrying the part before you assign the job. It's $15 per truck a month.",
+                "proof_needed": "A demo account showing the parts counter sync and a pilot shop's account of how dispatch used it. The product marketer owns the customer story."
+              },
+              {
+                "name": "Current customer shops",
+                "who": "Owners and operations managers at current accounts. We assume the ones with their own parts counter have the most use for it.",
+                "message": "See what's on each truck before dispatch, and give techs a restock list at end of day.",
+                "proof_needed": "Pilot results on how often the truck list matched what was physically on the truck."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "sales battlecard",
+                "play": "Head of sales owns the sales kickoff and the battlecard, with price and an honest comparison to bundled truck inventory.",
+                "timing": "Kickoff one week before launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSM lead owns it. CSMs raise it with the two renewal accounts using a demo account and state the price.",
+                "timing": "Renewal conversations from launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Product marketer sends owners what it does and the $15 per truck monthly price. The same owner runs the customer story, gathered from a pilot shop before launch day and added to a follow up email.",
+                "timing": "Launch day, customer story in a follow up two weeks later"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board, linking to the help article.",
+                "timing": "Launch day, after the price email has gone"
+              },
+              {
+                "channel": "help center",
+                "play": "Support writer publishes setup steps for the parts counter sync and the restock list.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Product manager describes the live truck parts list, the dispatch view and the restock list.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Shops may balk at paying extra when a competitor bundles truck inventory.",
+                "signal": "Sales or CSMs log price objections or a renewal stalls on the add on."
+              },
+              {
+                "kind": "quality",
+                "risk": "The truck list may drift from what's physically on the truck.",
+                "signal": "Pilot techs report a listed part was missing."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Parts counter staff or techs may not keep the counts current.",
+                "signal": "Restock lists go unopened or counts stop changing."
+              },
+              {
+                "kind": "timing",
+                "risk": "The holiday freeze may leave too little time to run a pilot before a January launch.",
+                "signal": "No pilot shop is syncing parts two weeks before launch day."
+              }
+            ],
+            "sales_proof": [
+              "Evidence from a pilot that the truck list matches the parts physically on board.",
+              "A demo of dispatch finding the right truck before assigning a job.",
+              "The monthly cost for a given fleet size at $15 per truck.",
+              "A customer story from a pilot shop, which the product marketer owns and plans to have ready after the pilot's first weeks of use.",
+              "A clear answer on how it compares with bundled truck inventory."
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I wrote four bets on separate sets of accounts and need them checked.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Offer a two week trial on three trucks",
+              "kind": "offer",
+              "hypothesis": "If we let a shop run three trucks free for two weeks, then more accounts will pay for the add on, because an owner wants to see the counts stay right on their own trucks before paying for the fleet.",
+              "change": "A two week, three truck free trial",
+              "comparison": "400 customer accounts split at random into 200 offered the trial and 200 offered the add on at $15 per truck. These accounts are in no other bet, and the two renewal accounts are left out.",
+              "metric": "Accounts paying for Parts on Truck six weeks after the offer. The 8% baseline is the quarterly module rate, assumed to apply to this shorter window.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 18,
+              "accounts_per_side": 200,
+              "read": "decisive",
+              "builds_on": {
+                "title": "Discount for adding a paid module in the first month",
+                "what_changed": "The price stays the same. Shops get to check accuracy first, which addresses a doubt that a discount didn't."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 4,
+              "owner_role": "Product manager"
+            },
+            {
+              "title": "Put a card on the dispatch board",
+              "kind": "channel",
+              "hypothesis": "If a card sits on the board, then more accounts will open Parts on Truck, because dispatchers have the board in front of them while they assign jobs.",
+              "change": "A card under 20 words on the dispatch board",
+              "comparison": "400 other customer accounts split at random into 200 with the card and 200 with the menu link only. Both get the price email first.",
+              "metric": "Accounts that open Parts on Truck in the first two weeks",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 25,
+              "accounts_per_side": 200,
+              "read": "decisive",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "Same placement, now tested on a paid add on."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Product marketer"
+            },
+            {
+              "title": "Have a CSM set up the first truck",
+              "kind": "channel",
+              "hypothesis": "If a CSM sets up one truck with the parts counter on a short call, then more accounts will add the module, because a busy office may not find time to set up the sync alone.",
+              "change": "A CSM setup call for one truck",
+              "comparison": "80 further accounts split at random into 40 with a setup call and 40 with email instructions. Ten calls per CSM.",
+              "metric": "Accounts paying for Parts on Truck after six weeks, with the quarterly 8% module rate assumed as baseline",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 20,
+              "accounts_per_side": 40,
+              "read": "directional",
+              "builds_on": null,
+              "window_weeks": 6,
+              "impact": 3,
+              "effort": 3,
+              "owner_role": "CSM lead"
+            },
+            {
+              "title": "Open the email with a second trip cost",
+              "kind": "wording",
+              "hypothesis": "If the email opens with what a second trip for a part costs, then more owners will click, because they watch truck costs every week.",
+              "change": "The first line of the price email",
+              "comparison": "500 remaining customer accounts split at random into 250 whose email opens with the cost and 250 whose email opens with what the feature does. The dollar figure is an assumption until a pilot shop confirms it.",
+              "metric": "Accounts where the owner clicks the email within two weeks",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 250,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "The cost is now a trip for a missing part instead of a callback visit."
+              },
+              "window_weeks": 2,
+              "impact": 2,
+              "effort": 1,
+              "owner_role": "Product marketer"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and bets both passed, so they are ready for a person to approve.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "major",
+    "tier_reason": "It costs customers more, at $15 per truck a month, which puts it in the major tier.",
+    "positioning": "Dispatch sees which trucks carry the part a job needs before sending a tech.",
+    "segments": [
+      {
+        "name": "Large renewals and competitive deals",
+        "who": "The two 150 tech accounts in renewal talks and prospects comparing Halden with a vendor that bundles truck inventory.",
+        "message": "You can check who's carrying the part before you assign the job. It's $15 per truck a month.",
+        "proof_needed": "A demo account showing the parts counter sync and a pilot shop's account of how dispatch used it. The product marketer owns the customer story."
+      },
+      {
+        "name": "Current customer shops",
+        "who": "Owners and operations managers at current accounts. We assume the ones with their own parts counter have the most use for it.",
+        "message": "See what's on each truck before dispatch, and give techs a restock list at end of day.",
+        "proof_needed": "Pilot results on how often the truck list matched what was physically on the truck."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "sales battlecard",
+        "play": "Head of sales owns the sales kickoff and the battlecard, with price and an honest comparison to bundled truck inventory.",
+        "timing": "Kickoff one week before launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSM lead owns it. CSMs raise it with the two renewal accounts using a demo account and state the price.",
+        "timing": "Renewal conversations from launch day"
+      },
+      {
+        "channel": "customer email",
+        "play": "Product marketer sends owners what it does and the $15 per truck monthly price. The same owner runs the customer story, gathered from a pilot shop before launch day and added to a follow up email.",
+        "timing": "Launch day, customer story in a follow up two weeks later"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "A card under 20 words on the dispatch board, linking to the help article.",
+        "timing": "Launch day, after the price email has gone"
+      },
+      {
+        "channel": "help center",
+        "play": "Support writer publishes setup steps for the parts counter sync and the restock list.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Product manager describes the live truck parts list, the dispatch view and the restock list.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "pricing",
+        "risk": "Shops may balk at paying extra when a competitor bundles truck inventory.",
+        "signal": "Sales or CSMs log price objections or a renewal stalls on the add on."
+      },
+      {
+        "kind": "quality",
+        "risk": "The truck list may drift from what's physically on the truck.",
+        "signal": "Pilot techs report a listed part was missing."
+      },
+      {
+        "kind": "adoption",
+        "risk": "Parts counter staff or techs may not keep the counts current.",
+        "signal": "Restock lists go unopened or counts stop changing."
+      },
+      {
+        "kind": "timing",
+        "risk": "The holiday freeze may leave too little time to run a pilot before a January launch.",
+        "signal": "No pilot shop is syncing parts two weeks before launch day."
+      }
+    ],
+    "sales_proof": [
+      "Evidence from a pilot that the truck list matches the parts physically on board.",
+      "A demo of dispatch finding the right truck before assigning a job.",
+      "The monthly cost for a given fleet size at $15 per truck.",
+      "A customer story from a pilot shop, which the product marketer owns and plans to have ready after the pilot's first weeks of use.",
+      "A clear answer on how it compares with bundled truck inventory."
+    ]
+  },
+  "bets": [
+    {
+      "title": "Offer a two week trial on three trucks",
+      "kind": "offer",
+      "hypothesis": "If we let a shop run three trucks free for two weeks, then more accounts will pay for the add on, because an owner wants to see the counts stay right on their own trucks before paying for the fleet.",
+      "change": "A two week, three truck free trial",
+      "comparison": "400 customer accounts split at random into 200 offered the trial and 200 offered the add on at $15 per truck. These accounts are in no other bet, and the two renewal accounts are left out.",
+      "metric": "Accounts paying for Parts on Truck six weeks after the offer. The 8% baseline is the quarterly module rate, assumed to apply to this shorter window.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 8,
+      "target_pct": 18,
+      "accounts_per_side": 200,
+      "read": "decisive",
+      "builds_on": {
+        "title": "Discount for adding a paid module in the first month",
+        "what_changed": "The price stays the same. Shops get to check accuracy first, which addresses a doubt that a discount didn't."
+      },
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 4,
+      "owner_role": "Product manager"
+    },
+    {
+      "title": "Put a card on the dispatch board",
+      "kind": "channel",
+      "hypothesis": "If a card sits on the board, then more accounts will open Parts on Truck, because dispatchers have the board in front of them while they assign jobs.",
+      "change": "A card under 20 words on the dispatch board",
+      "comparison": "400 other customer accounts split at random into 200 with the card and 200 with the menu link only. Both get the price email first.",
+      "metric": "Accounts that open Parts on Truck in the first two weeks",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 25,
+      "accounts_per_side": 200,
+      "read": "decisive",
+      "builds_on": {
+        "title": "In-app card on the dispatch board",
+        "what_changed": "Same placement, now tested on a paid add on."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 2,
+      "owner_role": "Product marketer"
+    },
+    {
+      "title": "Have a CSM set up the first truck",
+      "kind": "channel",
+      "hypothesis": "If a CSM sets up one truck with the parts counter on a short call, then more accounts will add the module, because a busy office may not find time to set up the sync alone.",
+      "change": "A CSM setup call for one truck",
+      "comparison": "80 further accounts split at random into 40 with a setup call and 40 with email instructions. Ten calls per CSM.",
+      "metric": "Accounts paying for Parts on Truck after six weeks, with the quarterly 8% module rate assumed as baseline",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 8,
+      "target_pct": 20,
+      "accounts_per_side": 40,
+      "read": "directional",
+      "builds_on": null,
+      "window_weeks": 6,
+      "impact": 3,
+      "effort": 3,
+      "owner_role": "CSM lead"
+    },
+    {
+      "title": "Open the email with a second trip cost",
+      "kind": "wording",
+      "hypothesis": "If the email opens with what a second trip for a part costs, then more owners will click, because they watch truck costs every week.",
+      "change": "The first line of the price email",
+      "comparison": "500 remaining customer accounts split at random into 250 whose email opens with the cost and 250 whose email opens with what the feature does. The dollar figure is an assumption until a pilot shop confirms it.",
+      "metric": "Accounts where the owner clicks the email within two weeks",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 11,
+      "target_pct": 16,
+      "accounts_per_side": 250,
+      "read": "directional",
+      "builds_on": {
+        "title": "Open the feature email with a dollar figure",
+        "what_changed": "The cost is now a trip for a missing part instead of a callback visit."
+      },
+      "window_weeks": 2,
+      "impact": 2,
+      "effort": 1,
+      "owner_role": "Product marketer"
+    }
+  ],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "lost",
+      "learned": "3 of 22 accounts started a trial. The generic demo got 3 of 21. Owners said they already knew which jobs had gone wrong.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

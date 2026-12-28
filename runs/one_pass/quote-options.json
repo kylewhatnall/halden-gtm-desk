@@ -1,0 +1,99 @@
+{
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Customers asked for it, it improves quoting they already do, and it comes to all plans with no price change.",
+    "positioning": "Put up to three options in one quote and the customer picks one when they approve it.",
+    "segments": [
+      {
+        "name": "Shops sending separate quotes",
+        "who": "Accounts that send two or three quotes for the same job, then have to work out which one the customer meant to approve.",
+        "message": "Stop sending three quotes for one job. Send one with the options in it, and the customer picks when they approve.",
+        "proof_needed": "A count from past data of accounts that sent more than one quote for the same job, and a pilot shop's account of what changed for the office."
+      },
+      {
+        "name": "Shops quoting one option",
+        "who": "Accounts that usually send a single price. We're assuming some would offer a repair and a replacement if it didn't mean extra quotes.",
+        "message": "You can put the repair and the replacement on the same quote and let the customer choose.",
+        "proof_needed": "Pilot quotes showing how often customers picked something other than the lowest option. Don't claim bigger tickets until we've measured it."
+      }
+    ],
+    "channels": [
+      {"channel": "help center", "play": "Article on building options, what the customer sees at approval, and what happens to the options they don't pick.", "timing": "Drafted with the pilot group and published one week before launch, marked with the launch date."},
+      {"channel": "release notes", "play": "Say that one quote can now hold up to three options, on all plans, at no extra cost.", "timing": "Launch day"},
+      {"channel": "customer email", "play": "Show one quote with options as the customer sees it, with a link to the help article.", "timing": "Launch day"},
+      {"channel": "in-app announcement", "play": "Card under 20 words: Put up to three options in one quote. Your customer picks one.", "timing": "Launch day through week two, rolled out according to the card test."},
+      {"channel": "CSM talk track", "play": "CSMs take a recent job that got separate quotes and rebuild it as one quote with the account.", "timing": "Briefed two weeks before launch, used with accounts in weeks one through four."}
+    ],
+    "risks": [
+      {"kind": "adoption", "risk": "Offices keep sending separate quotes out of habit.", "signal": "Jobs with more than one quote don't fall in the first four weeks among accounts that opened the feature."},
+      {"kind": "quality", "risk": "The option the customer picked doesn't carry through correctly to the job or the invoice.", "signal": "Tickets or pilot reports about wrong prices, parts or line items after approval."},
+      {"kind": "adoption", "risk": "End customers get confused by the choice and call the office or don't approve.", "signal": "Pilot shops report more calls about quotes, or a lower approval rate on quotes with options than on their earlier quotes."},
+      {"kind": "timing", "risk": "A late February date leaves little pilot time before spring work picks up, which we're assuming it does.", "signal": "The pilot group hasn't sent and had approved real quotes with options two weeks before launch."}
+    ],
+    "sales_proof": [
+      "A demo account showing one quote with options from build through approval to invoice.",
+      "A pilot shop, in its own words, on what happened to the separate quote mess.",
+      "Confirmation that it's on all plans at no extra cost.",
+      "A plain answer on what the end customer sees on a phone when they approve."
+    ]
+  },
+  "bets": [
+    {
+      "title": "Rebuild a real job with the account",
+      "kind": "channel",
+      "hypothesis": "If we have a CSM rebuild one of the shop's own separate quote jobs as a single quote, then more accounts will send one, because the office can see its own mess cleaned up.",
+      "change": "A CSM session using the account's own recent job, in place of the launch email alone.",
+      "comparison": "200 accounts that sent separate quotes for one job in the last 90 days (assumes there are at least that many), split at random. 100 get the session and the email, 100 get the email. These accounts are held out of the other bets.",
+      "metric": "Accounts that send at least one quote with two or more options within four weeks of launch. The 12% baseline is an assumption borrowed from the usual two week open rate.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 35,
+      "accounts_per_side": 100,
+      "read": "decisive",
+      "builds_on": {"title": "CSM shows the add-on using the customer's own job data", "what_changed": "It's a free feature this time, the count is real use instead of trial starts, and the job shown is a quoting job."},
+      "window_weeks": 4,
+      "impact": 4,
+      "effort": 3,
+      "owner_role": "CSM lead"
+    },
+    {
+      "title": "Put a card on the dispatch board",
+      "kind": "channel",
+      "hypothesis": "If we put a short card on the dispatch board, then more accounts will open the option builder, because the board is on the office's screen all day.",
+      "change": "An in-app card on the dispatch board.",
+      "comparison": "800 accounts not in the other bets, split at random by account. 400 see the card from launch day and 400 see it after two weeks. Both get the email.",
+      "metric": "Accounts that open the option builder in the first two weeks.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 22,
+      "accounts_per_side": 400,
+      "read": "decisive",
+      "builds_on": {"title": "In-app card on the dispatch board", "what_changed": "Same placement for a quoting feature, counted by account over two weeks against a holdout."},
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 2,
+      "owner_role": "Product marketing"
+    },
+    {
+      "title": "Email the office manager too",
+      "kind": "audience",
+      "hypothesis": "If we send the launch email to the office manager as well as the owner, then more accounts will open the option builder, because we assume the office is who builds and chases quotes.",
+      "change": "The office manager is added to the launch email.",
+      "comparison": "The 400 accounts left after the other two bets, split at random. 200 have the email sent to the owner and office manager, 200 to the owner only. Neither group sees the card until week three.",
+      "metric": "Accounts that open the option builder in the first two weeks.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 24,
+      "accounts_per_side": 200,
+      "read": "decisive",
+      "builds_on": null,
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 1,
+      "owner_role": "Lifecycle marketing"
+    }
+  ]
+}

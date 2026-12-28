@@ -1,0 +1,99 @@
+{
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Enterprise ops managers asked for it in about six QBRs and it improves how they already check jobs, with no new charge, so limiting it to Enterprise doesn't make it major.",
+    "positioning": "See estimated against actual labor and material on every job, and filter it by tech or job type.",
+    "segments": [
+      {
+        "name": "Enterprise shops",
+        "who": "The 170 Enterprise accounts, where an ops manager wants to know which jobs ran over and whether it keeps happening with a certain tech or kind of work.",
+        "message": "You can see what you estimated and what the job really took, then sort by tech or job type. It's already in your plan.",
+        "proof_needed": "A pilot ops manager's account of using it on real jobs, and a check that its totals match the shop's own job records."
+      },
+      {
+        "name": "Pro shops checking jobs by hand",
+        "who": "Pro accounts that we're assuming compare estimates with hours and parts in spreadsheets, or don't compare them at all.",
+        "message": "If you're finding out a job ran over after you've closed the month, Enterprise shows you estimate against actual on each job.",
+        "proof_needed": "How many Pro accounts have estimates, hours and material recorded well enough to fill the report, plus examples from their own past jobs."
+      }
+    ],
+    "channels": [
+      {"channel": "help center", "play": "Article on where the numbers come from, what has to be recorded for a job to show correctly, and that it's an Enterprise feature.", "timing": "Drafted with pilot accounts and published one week before launch, marked with the launch date."},
+      {"channel": "release notes", "play": "Describe the report and its filters and say it's included in Enterprise at no new charge.", "timing": "Launch day"},
+      {"channel": "customer email", "play": "Enterprise gets how to open it. Pro gets what it shows and that it needs the Enterprise plan.", "timing": "Launch day for Enterprise. Pro according to the email bet in weeks one and two."},
+      {"channel": "CSM talk track", "play": "CSMs open the report on the account's own recent jobs and point out any missing hours or material.", "timing": "Briefed two weeks before launch, used in weeks one and two."},
+      {"channel": "sales battlecard", "play": "When a Pro account asks about job margins, show the report, state the plan it's on and explain how it differs from the Job Costing module.", "timing": "Ready one week before launch."}
+    ],
+    "risks": [
+      {"kind": "pricing", "risk": "Pro accounts, especially any paying for the Job Costing module, expect the report and feel they're being asked to pay twice.", "signal": "Tickets or CSM notes asking why it isn't in Pro or in the module."},
+      {"kind": "quality", "risk": "Missing tech hours or parts make the actuals wrong and the ops manager stops trusting it.", "signal": "Jobs showing zero actual labor or material, or tickets saying totals don't match invoices."},
+      {"kind": "adoption", "risk": "Ops managers look once and go back to their spreadsheets.", "signal": "Accounts that open it in week one don't open it again in weeks two through four."}
+    ],
+    "sales_proof": [
+      "A plain answer on how this differs from the Job Costing module and what a Pro account paying for that module gets.",
+      "A demo account with realistic jobs showing estimate against actual, filtered by tech and by job type.",
+      "What a shop has to record for the numbers to be right.",
+      "A pilot Enterprise ops manager willing to say how they use it.",
+      "What it costs a Pro account to move to Enterprise."
+    ]
+  },
+  "bets": [
+    {
+      "title": "Show Pro shops their own overruns",
+      "kind": "offer",
+      "hypothesis": "If we show a Pro shop estimated against actual on its own past jobs, then more will move to Enterprise, because the owner can see which of their jobs ran over.",
+      "change": "A rep offers a review built from the account's past job data.",
+      "comparison": "80 Pro accounts with usable job data, split at random. 40 are offered the review by the two customer reps and 40 get the usual handling. All 80 are held out of the Pro email bet.",
+      "metric": "Accounts that move to Enterprise within six weeks of launch. The 2% baseline is an assumption, since we only know the Starter rate.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 2,
+      "target_pct": 12,
+      "accounts_per_side": 40,
+      "read": "directional",
+      "builds_on": {"title": "CSM shows the add-on using the customer's own job data", "what_changed": "The offer is now a plan upgrade for Pro accounts, shown by sales, and the count is upgrades instead of trials."},
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 3,
+      "owner_role": "Customer sales rep"
+    },
+    {
+      "title": "Walk Enterprise through their own jobs",
+      "kind": "channel",
+      "hypothesis": "If a CSM opens the report on an Enterprise shop's own jobs, then more will use it, because the ops manager already knows those jobs and can check the numbers.",
+      "change": "A CSM walkthrough on top of the launch email.",
+      "comparison": "All 170 Enterprise accounts split at random. 85 get the walkthrough and the email, 85 get the email only until week three.",
+      "metric": "Accounts that open the report in the first two weeks.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 35,
+      "accounts_per_side": 85,
+      "read": "decisive",
+      "builds_on": {"title": "CSM shows the add-on using the customer's own job data", "what_changed": "The feature is already included in the plan, so we count use instead of trial starts."},
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 3,
+      "owner_role": "CSM lead"
+    },
+    {
+      "title": "Open the Pro email with the overrun question",
+      "kind": "wording",
+      "hypothesis": "If the email to Pro opens by asking which jobs ran over their estimated hours, then more owners will click, because a job that runs long costs them technician time they may not bill.",
+      "change": "The opening line of the Pro email, in place of the feature name.",
+      "comparison": "The 530 Pro accounts outside the sales review bet, split at random. 265 get each opening, sent the same day.",
+      "metric": "Accounts where the owner clicks the email within two weeks.",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 11,
+      "target_pct": 20,
+      "accounts_per_side": 265,
+      "read": "decisive",
+      "builds_on": {"title": "Open the feature email with a dollar figure", "what_changed": "It opens with a question about labor hours, since we have no confirmed dollar figure, and goes to Pro accounts about a higher plan."},
+      "window_weeks": 2,
+      "impact": 2,
+      "effort": 1,
+      "owner_role": "Lifecycle marketing"
+    }
+  ]
+}

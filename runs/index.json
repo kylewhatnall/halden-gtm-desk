@@ -1,1 +1,291 @@
-{"runs":[]}
+{
+ "runs": [
+  {
+   "file": "test/customer-financing.json",
+   "feature": "Halden Financing",
+   "group": "test",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Show financing on the shop's own replacement quotes",
+   "marks": [
+    "read",
+    "ask",
+    "answer",
+    "fail",
+    "pass",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 2,
+   "broken": [],
+   "should_ask": false,
+   "asked_right": false,
+   "finished_right": true
+  },
+  {
+   "file": "test/quote-options.json",
+   "feature": "Good / better / best quotes",
+   "group": "test",
+   "tier": "standard",
+   "status": "waiting for approval",
+   "first_bet": "Put a card on the quote screen",
+   "marks": [
+    "read",
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 2,
+   "broken": [],
+   "should_ask": false,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/job-costing-report.json",
+   "feature": "Job costing report",
+   "group": "test",
+   "tier": "standard",
+   "status": "waiting for approval",
+   "first_bet": "Show Pro shops their own job costs",
+   "marks": [
+    "read",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 1,
+   "broken": [],
+   "should_ask": false,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/command-center-view.json",
+   "feature": "Operations Command Center",
+   "group": "test",
+   "tier": "quiet",
+   "status": "waiting for approval",
+   "first_bet": null,
+   "marks": [
+    "read",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 0,
+   "broken": [],
+   "should_ask": false,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/po-number-required.json",
+   "feature": "Require PO number toggle",
+   "group": "test",
+   "tier": "quiet",
+   "status": "waiting for approval",
+   "first_bet": null,
+   "marks": [
+    "read",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 0,
+   "broken": [],
+   "should_ask": false,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/ai-call-intake.json",
+   "feature": "AI call intake",
+   "group": "test",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Demo call intake with the shop's own jobs",
+   "marks": [
+    "ask",
+    "answer",
+    "read",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 0,
+   "broken": [],
+   "should_ask": true,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/compliance-shield.json",
+   "feature": "Safety checklist enforcement",
+   "group": "test",
+   "tier": "standard",
+   "status": "waiting for approval",
+   "first_bet": "Show Starter shops a blocked job start",
+   "marks": [
+    "ask",
+    "answer",
+    "read",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 0,
+   "broken": [],
+   "should_ask": true,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "test/equipment-history-qr.json",
+   "feature": "QR equipment history",
+   "group": "test",
+   "tier": "standard",
+   "status": "waiting for approval",
+   "first_bet": "Walk service managers through their own unit",
+   "marks": [
+    "ask",
+    "answer",
+    "read",
+    "pass",
+    "fail",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 1,
+   "broken": [],
+   "should_ask": true,
+   "asked_right": true,
+   "finished_right": true
+  },
+  {
+   "file": "history/lost_1.json",
+   "feature": "Parts on Truck",
+   "group": "history",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Offer a five truck start",
+   "marks": [
+    "read",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 1,
+   "broken": []
+  },
+  {
+   "file": "history/lost_2.json",
+   "feature": "Parts on Truck",
+   "group": "history",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Offer a two week trial on three trucks",
+   "marks": [
+    "read",
+    "fail",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 2,
+   "broken": []
+  },
+  {
+   "file": "history/won_1.json",
+   "feature": "Parts on Truck",
+   "group": "history",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Demo the add-on with the account's own jobs",
+   "marks": [
+    "read",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 0,
+   "broken": []
+  },
+  {
+   "file": "history/won_2.json",
+   "feature": "Parts on Truck",
+   "group": "history",
+   "tier": "major",
+   "status": "waiting for approval",
+   "first_bet": "Show the add-on with the shop's own jobs",
+   "marks": [
+    "read",
+    "fail",
+    "pass",
+    "pass",
+    "submit"
+   ],
+   "failed_checks": 1,
+   "broken": []
+  }
+ ],
+ "one_pass": [
+  {
+   "case": "customer-financing",
+   "asked": true,
+   "should_ask": false,
+   "broken": []
+  },
+  {
+   "case": "quote-options",
+   "asked": false,
+   "should_ask": false,
+   "broken": []
+  },
+  {
+   "case": "job-costing-report",
+   "asked": false,
+   "should_ask": false,
+   "broken": [
+    "The feature is gated to a plan, and no segment is the shops below that plan."
+   ]
+  },
+  {
+   "case": "command-center-view",
+   "asked": false,
+   "should_ask": false,
+   "broken": []
+  },
+  {
+   "case": "po-number-required",
+   "asked": false,
+   "should_ask": false,
+   "broken": []
+  },
+  {
+   "case": "ai-call-intake",
+   "asked": true,
+   "should_ask": true,
+   "broken": []
+  },
+  {
+   "case": "compliance-shield",
+   "asked": true,
+   "should_ask": true,
+   "broken": []
+  },
+  {
+   "case": "equipment-history-qr",
+   "asked": true,
+   "should_ask": true,
+   "broken": []
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+  "case": "command-center-view",
+  "intake": {
+    "feature": "Operations Command Center",
+    "what": "New name for the saved layout option on the dispatch board. Dispatchers can save which columns and filters they see and it loads that way next login. Thats it. All plans, free.",
+    "asked_by": "a few dispatchers via support tickets",
+    "launch_window": "next release",
+    "pricing_impact": "none"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [],
+  "steps": [
+    {
+      "action": {
+        "why": "The intake names a requester and it is free on all plans, so nothing is missing and I should read past bets first.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "This is a free rename of an existing option, so it gets a quiet brief that says plainly nothing else changes.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "quiet",
+            "tier_reason": "It gives a new name to the saved layout option on the dispatch board, costs nothing on any plan and gives sales no new reason to call.",
+            "positioning": "The saved layout on your dispatch board is now called Operations Command Center, and it still loads your columns and filters the next time you log in.",
+            "segments": [
+              {
+                "name": "Dispatchers on all plans",
+                "who": "Dispatchers who set up columns and filters on the dispatch board and want them there at the next login.",
+                "message": "Your saved layout has a new name, Operations Command Center. Save your columns and filters and the board loads that way next time.",
+                "proof_needed": "A screenshot of the new name on the board and confirmation from product that existing saved layouts carry over."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Update the saved layout article with the new name, keep the old name in it so a search still finds it, and say when the name changes.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "One short entry saying saved layout is now called Operations Command Center and works the same way, on all plans at no cost.",
+                "timing": "Launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "adoption",
+                "risk": "Dispatchers look for saved layout and don't recognize the new name.",
+                "signal": "Support tickets asking where the saved layout went."
+              },
+              {
+                "kind": "adoption",
+                "risk": "The name sounds like a new product, so owners expect more than a saved layout or think it costs extra.",
+                "signal": "Questions to CSMs or support about what's in it or what it costs."
+              }
+            ],
+            "sales_proof": []
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "A quiet release needs no bets for a rename, so I'll check an empty list.",
+        "tool": "check_bets",
+        "input": {
+          "bets": []
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief and the empty bet list both passed, so they're ready for a person to approve.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "quiet",
+    "tier_reason": "It gives a new name to the saved layout option on the dispatch board, costs nothing on any plan and gives sales no new reason to call.",
+    "positioning": "The saved layout on your dispatch board is now called Operations Command Center, and it still loads your columns and filters the next time you log in.",
+    "segments": [
+      {
+        "name": "Dispatchers on all plans",
+        "who": "Dispatchers who set up columns and filters on the dispatch board and want them there at the next login.",
+        "message": "Your saved layout has a new name, Operations Command Center. Save your columns and filters and the board loads that way next time.",
+        "proof_needed": "A screenshot of the new name on the board and confirmation from product that existing saved layouts carry over."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Update the saved layout article with the new name, keep the old name in it so a search still finds it, and say when the name changes.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "One short entry saying saved layout is now called Operations Command Center and works the same way, on all plans at no cost.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "adoption",
+        "risk": "Dispatchers look for saved layout and don't recognize the new name.",
+        "signal": "Support tickets asking where the saved layout went."
+      },
+      {
+        "kind": "adoption",
+        "risk": "The name sounds like a new product, so owners expect more than a saved layout or think it costs extra.",
+        "signal": "Questions to CSMs or support about what's in it or what it costs."
+      }
+    ],
+    "sales_proof": []
+  },
+  "bets": [],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

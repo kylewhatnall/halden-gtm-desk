@@ -45,7 +45,7 @@ BRIEF = {
 BET = {
     "title": "Show their own trucks in the call",
     "kind": "offer",
-    "hypothesis": "If we show an owner last week's routes, then more will add the map, because he knows which ran long.",
+    "hypothesis": "If we show an owner last week's routes, then more will add the map, because he saw which ran long.",
     "change": "The CSM opens with their own routes",
     "comparison": "Half the accounts get it and half get the usual demo, picked at random",
     "metric": "Accounts that add the paid map within 30 days",

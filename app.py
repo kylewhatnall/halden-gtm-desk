@@ -22,3 +22,4 @@ def healthz():
 
 
 app.mount("/runs", StaticFiles(directory=ROOT / "runs"))
+app.mount("/fonts", StaticFiles(directory=ROOT / "fonts"))

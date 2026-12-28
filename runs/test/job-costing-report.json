@@ -1,0 +1,583 @@
+{
+  "case": "job-costing-report",
+  "intake": {
+    "feature": "Job costing report",
+    "what": "Shows estimated vs actual labor and material for each job, filter by tech or job type. Enterprise only (not Pro, not Starter), no new charge for Enterprise accounts.",
+    "asked_by": "Enterprise ops managers, came up on like 6 QBRs",
+    "launch_window": "Q1, no hard date",
+    "pricing_impact": "tier gate"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [],
+  "steps": [
+    {
+      "action": {
+        "why": "The intake names who asked and the plan, so the past bets are the next thing to read.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The past bets are read and nothing needed is missing, so I'll check the brief.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Enterprise ops managers asked for it in about 6 QBRs and it improves how they already check jobs, with no new charge to them.",
+            "positioning": "See estimated against actual labor and material on every job, and filter it by tech or job type.",
+            "segments": [
+              {
+                "name": "Enterprise accounts",
+                "who": "The 170 Enterprise accounts, where ops managers raised this in QBRs.",
+                "message": "Open a job and see where hours or parts ran past the estimate. Filter by tech or job type. It's in your plan at no new charge.",
+                "proof_needed": "A pilot account's past jobs showing estimate against actual, and that account's OK to describe what they found."
+              },
+              {
+                "name": "Pro accounts",
+                "who": "The 610 Pro accounts, which don't get the report. We're assuming some of them check job costs by hand.",
+                "message": "If you're checking by hand whether a job made money, Enterprise shows estimate against actual for each job.",
+                "proof_needed": "A sample report built from a Pro shop's own past jobs, and the current price to move to Enterprise."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish an article on reading the report and filtering it, marked Enterprise only.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs show Enterprise accounts the report using the account's own past jobs.",
+                "timing": "Prepared before launch day, used from launch day through week 2"
+              },
+              {
+                "channel": "customer email",
+                "play": "Tell Enterprise accounts what the report shows and that there's no new charge. Tell Pro accounts it's on Enterprise only and give the price to move.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words for Enterprise accounts that links to the report.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what the report shows, the two filters and which plan has it.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give reps the plan gate, the sample report and answers on moving from Pro.",
+                "timing": "Before launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Pro shops see the report as something held back and push back on the cost of moving up.",
+                "signal": "Pro accounts raise price or plan complaints after the launch email."
+              },
+              {
+                "kind": "quality",
+                "risk": "Missing hours or parts on a job make the actuals wrong and the ops manager stops trusting the report.",
+                "signal": "Tickets or CSM notes saying a job's numbers don't match the shop's own."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Ops managers open it once and go back to their own spreadsheet.",
+                "signal": "Enterprise accounts that opened it don't open it again in the following two weeks."
+              }
+            ],
+            "sales_proof": [
+              "What a Pro account pays to move to Enterprise",
+              "A sample report run on the shop's own past jobs",
+              "One pilot account's account of what they found",
+              "How the report gets actual hours and material, and what happens when entries are missing"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": false,
+        "fix": [
+          "The feature is gated to a plan, and no segment is the shops below that plan.",
+          "CSM talk track: customers can't use the feature before launch. Use a demo account or a pilot."
+        ]
+      }
+    },
+    {
+      "action": {
+        "why": "I fixed the lower-plan segment and the talk track timing, so I'll check again.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "standard",
+            "tier_reason": "Enterprise ops managers asked for it in about 6 QBRs and it improves how they already check jobs, with no new charge to them.",
+            "positioning": "See estimated against actual labor and material on every job, and filter it by tech or job type.",
+            "segments": [
+              {
+                "name": "Enterprise accounts",
+                "who": "The 170 Enterprise accounts, where ops managers raised this in QBRs.",
+                "message": "Open a job and see where hours or parts ran past the estimate. Filter by tech or job type. It's in your plan at no new charge.",
+                "proof_needed": "A pilot account's past jobs showing estimate against actual, and that account's OK to describe what they found."
+              },
+              {
+                "name": "Pro and Starter shops below Enterprise",
+                "who": "The 610 Pro and 620 Starter accounts, which are below Enterprise and don't get the report. We're assuming some of them check job costs by hand.",
+                "message": "If you're checking by hand whether a job made money, Enterprise shows estimate against actual for each job.",
+                "proof_needed": "A sample report built from a Pro shop's own past jobs, and the current price to move to Enterprise."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish an article on reading the report and filtering it, marked Enterprise only.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs show Enterprise accounts the report using the account's own past jobs.",
+                "timing": "Launch day through week 2"
+              },
+              {
+                "channel": "customer email",
+                "play": "Tell Enterprise accounts what the report shows and that there's no new charge. Tell Pro and Starter accounts it's on Enterprise only and give the price to move.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words for Enterprise accounts that links to the report.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what the report shows, the two filters and which plan has it.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Give reps the plan gate, the sample report and answers on moving from Pro.",
+                "timing": "Before launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "Pro shops see the report as something held back and push back on the cost of moving up.",
+                "signal": "Pro accounts raise price or plan complaints after the launch email."
+              },
+              {
+                "kind": "quality",
+                "risk": "Missing hours or parts on a job make the actuals wrong and the ops manager stops trusting the report.",
+                "signal": "Tickets or CSM notes saying a job's numbers don't match the shop's own."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Ops managers open it once and go back to their own spreadsheet.",
+                "signal": "Enterprise accounts that opened it don't open it again in the following two weeks."
+              }
+            ],
+            "sales_proof": [
+              "What a Pro account pays to move to Enterprise",
+              "A sample report run on the shop's own past jobs",
+              "One pilot account's account of what they found",
+              "How the report gets actual hours and material, and what happens when entries are missing"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'll check three bets written from it.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Show Pro shops their own job costs",
+              "kind": "offer",
+              "hypothesis": "If we send Pro owners a sample report built from their own past jobs, then more will move to Enterprise, because they can see which of their jobs ran over on hours or parts.",
+              "change": "The sample report uses the account's own past jobs in place of made-up ones.",
+              "comparison": "All 610 Pro accounts get the same email, price and sample layout. A random half, split by account, get their own jobs. Weeks 1 to 6 from launch day.",
+              "metric": "Pro accounts that move to Enterprise within 6 weeks. The baseline is an assumption borrowed from the 4% of Starter accounts that move up in a quarter.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 4,
+              "target_pct": 10,
+              "accounts_per_side": 305,
+              "read": "decisive",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "Goes by email to Pro accounts and counts plan moves in place of add-on trials."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 4,
+              "owner_role": "Product marketing with engineering"
+            },
+            {
+              "title": "Walk Enterprise accounts through their own jobs",
+              "kind": "offer",
+              "hypothesis": "If a CSM shows the report on the account's own past jobs, then more accounts will open it themselves, because the ops manager already knows those jobs and wants to see where they ran over.",
+              "change": "The CSM call uses the account's own jobs in place of demo jobs.",
+              "comparison": "All 170 Enterprise accounts get a CSM call. A random half, split by account, see their own jobs. Weeks 1 and 2.",
+              "metric": "Enterprise accounts that open the report on their own in the first two weeks. The baseline is Halden's 12% open rate for new features.",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 30,
+              "accounts_per_side": 85,
+              "read": "decisive",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "The report is included in the plan, so the count is use in place of trials."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 3,
+              "owner_role": "CSM lead"
+            },
+            {
+              "title": "Prompt Enterprise accounts when a job closes",
+              "kind": "timing",
+              "hypothesis": "If we show a short card when a job is closed, then more ops managers will open the report, because that's when they want to know whether the job held its estimate.",
+              "change": "A card under 20 words appears at job close.",
+              "comparison": "Enterprise accounts that haven't opened the report after week 2, split by account into half with the card and half without. Weeks 3 and 4, after the CSM bet ends. The 60 per side is an assumption.",
+              "metric": "Accounts that open the report during weeks 3 and 4. The 12% baseline is an assumption borrowed from the new feature open rate.",
+              "measures": "use",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 25,
+              "accounts_per_side": 60,
+              "read": "directional",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "Shows at job close to Enterprise accounts, not all day on the board."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 3,
+              "owner_role": "Product marketing"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "Both the brief and bets passed, so they go to a person for approval.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "standard",
+    "tier_reason": "Enterprise ops managers asked for it in about 6 QBRs and it improves how they already check jobs, with no new charge to them.",
+    "positioning": "See estimated against actual labor and material on every job, and filter it by tech or job type.",
+    "segments": [
+      {
+        "name": "Enterprise accounts",
+        "who": "The 170 Enterprise accounts, where ops managers raised this in QBRs.",
+        "message": "Open a job and see where hours or parts ran past the estimate. Filter by tech or job type. It's in your plan at no new charge.",
+        "proof_needed": "A pilot account's past jobs showing estimate against actual, and that account's OK to describe what they found."
+      },
+      {
+        "name": "Pro and Starter shops below Enterprise",
+        "who": "The 610 Pro and 620 Starter accounts, which are below Enterprise and don't get the report. We're assuming some of them check job costs by hand.",
+        "message": "If you're checking by hand whether a job made money, Enterprise shows estimate against actual for each job.",
+        "proof_needed": "A sample report built from a Pro shop's own past jobs, and the current price to move to Enterprise."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish an article on reading the report and filtering it, marked Enterprise only.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs show Enterprise accounts the report using the account's own past jobs.",
+        "timing": "Launch day through week 2"
+      },
+      {
+        "channel": "customer email",
+        "play": "Tell Enterprise accounts what the report shows and that there's no new charge. Tell Pro and Starter accounts it's on Enterprise only and give the price to move.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "A card under 20 words for Enterprise accounts that links to the report.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "release notes",
+        "play": "Say what the report shows, the two filters and which plan has it.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "sales battlecard",
+        "play": "Give reps the plan gate, the sample report and answers on moving from Pro.",
+        "timing": "Before launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "pricing",
+        "risk": "Pro shops see the report as something held back and push back on the cost of moving up.",
+        "signal": "Pro accounts raise price or plan complaints after the launch email."
+      },
+      {
+        "kind": "quality",
+        "risk": "Missing hours or parts on a job make the actuals wrong and the ops manager stops trusting the report.",
+        "signal": "Tickets or CSM notes saying a job's numbers don't match the shop's own."
+      },
+      {
+        "kind": "adoption",
+        "risk": "Ops managers open it once and go back to their own spreadsheet.",
+        "signal": "Enterprise accounts that opened it don't open it again in the following two weeks."
+      }
+    ],
+    "sales_proof": [
+      "What a Pro account pays to move to Enterprise",
+      "A sample report run on the shop's own past jobs",
+      "One pilot account's account of what they found",
+      "How the report gets actual hours and material, and what happens when entries are missing"
+    ]
+  },
+  "bets": [
+    {
+      "title": "Show Pro shops their own job costs",
+      "kind": "offer",
+      "hypothesis": "If we send Pro owners a sample report built from their own past jobs, then more will move to Enterprise, because they can see which of their jobs ran over on hours or parts.",
+      "change": "The sample report uses the account's own past jobs in place of made-up ones.",
+      "comparison": "All 610 Pro accounts get the same email, price and sample layout. A random half, split by account, get their own jobs. Weeks 1 to 6 from launch day.",
+      "metric": "Pro accounts that move to Enterprise within 6 weeks. The baseline is an assumption borrowed from the 4% of Starter accounts that move up in a quarter.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 4,
+      "target_pct": 10,
+      "accounts_per_side": 305,
+      "read": "decisive",
+      "builds_on": {
+        "title": "CSM shows the add-on using the customer's own job data",
+        "what_changed": "Goes by email to Pro accounts and counts plan moves in place of add-on trials."
+      },
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 4,
+      "owner_role": "Product marketing with engineering"
+    },
+    {
+      "title": "Walk Enterprise accounts through their own jobs",
+      "kind": "offer",
+      "hypothesis": "If a CSM shows the report on the account's own past jobs, then more accounts will open it themselves, because the ops manager already knows those jobs and wants to see where they ran over.",
+      "change": "The CSM call uses the account's own jobs in place of demo jobs.",
+      "comparison": "All 170 Enterprise accounts get a CSM call. A random half, split by account, see their own jobs. Weeks 1 and 2.",
+      "metric": "Enterprise accounts that open the report on their own in the first two weeks. The baseline is Halden's 12% open rate for new features.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 30,
+      "accounts_per_side": 85,
+      "read": "decisive",
+      "builds_on": {
+        "title": "CSM shows the add-on using the customer's own job data",
+        "what_changed": "The report is included in the plan, so the count is use in place of trials."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 3,
+      "owner_role": "CSM lead"
+    },
+    {
+      "title": "Prompt Enterprise accounts when a job closes",
+      "kind": "timing",
+      "hypothesis": "If we show a short card when a job is closed, then more ops managers will open the report, because that's when they want to know whether the job held its estimate.",
+      "change": "A card under 20 words appears at job close.",
+      "comparison": "Enterprise accounts that haven't opened the report after week 2, split by account into half with the card and half without. Weeks 3 and 4, after the CSM bet ends. The 60 per side is an assumption.",
+      "metric": "Accounts that open the report during weeks 3 and 4. The 12% baseline is an assumption borrowed from the new feature open rate.",
+      "measures": "use",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 25,
+      "accounts_per_side": 60,
+      "read": "directional",
+      "builds_on": {
+        "title": "In-app card on the dispatch board",
+        "what_changed": "Shows at job close to Enterprise accounts, not all day on the board."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 3,
+      "owner_role": "Product marketing"
+    }
+  ],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "brief": {
+    "launch_tier": "quiet",
+    "tier_reason": "It's an admin setting that's off by default, on every plan, with no price change, so it gets release notes and a help article.",
+    "positioning": "You can require a PO number for a customer, and their work orders won't close without one.",
+    "segments": [
+      {
+        "name": "Shops with property management accounts",
+        "who": "Accounts on any plan that bill property managers. Support says this request keeps coming up with them.",
+        "message": "Turn on Require PO number for that customer and the work order can't be closed until the PO is filled in. It's off until you turn it on.",
+        "proof_needed": "Support tickets showing the request, and a check in a demo account that a work order without a PO number won't close."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "release notes",
+        "play": "Say what the setting does, that it's set per customer and that it's off by default.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "help center",
+        "play": "Show an admin how to turn it on for a customer, and tell dispatchers and technicians what they'll see when a PO number is missing.",
+        "timing": "Launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "adoption",
+        "risk": "A shop turns it on and work orders sit open because the technician or office doesn't have the PO number yet.",
+        "signal": "Support tickets about work orders that won't close, or the setting being turned off again soon after it's turned on."
+      }
+    ],
+    "sales_proof": []
+  },
+  "bets": []
+}

@@ -1,0 +1,519 @@
+{
+  "case": "ai-call-intake",
+  "intake": {
+    "feature": "AI call intake",
+    "what": "Answers overflow calls during business hours, collects the site, unit and problem, and drafts a work order for a dispatcher to approve. Will be a paid add-on, pricing TBD w/ finance.",
+    "asked_by": "CEO, plus several mid size customers who miss calls in peak season",
+    "launch_window": "May",
+    "pricing_impact": "add-on"
+  },
+  "model": "claude-sonnet-5-6",
+  "via": "a Claude agent, one step at a time",
+  "instructions": "7b261ea58b",
+  "status": "waiting for approval",
+  "question": null,
+  "answers": [
+    {
+      "after_step": 1,
+      "text": "Finance signed off on $99 per month per company, which includes 200 calls, then 60 cents per call after that."
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "why": "It's a paid add-on and the intake says pricing is TBD, so I need the price before writing anything.",
+        "tool": "ask_human",
+        "input": {
+          "question": "What will a customer pay for the AI call intake add-on (amount and billing unit, or the working number finance wants us to plan around)?"
+        }
+      },
+      "result": "Waiting for a person."
+    },
+    {
+      "action": {
+        "why": "The price is confirmed, so I need the finished bets before writing the brief.",
+        "tool": "read_past_bets",
+        "input": {}
+      },
+      "result": [
+        {
+          "title": "Partner newsletter feature",
+          "audience": "owners",
+          "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+          "target": "1% of readers start a trial",
+          "result": "lost",
+          "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Help article before launch day",
+          "audience": "office staff",
+          "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+          "target": "Accounts with a ticket from 9% to 5%",
+          "result": "won",
+          "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+          "feature": "Invoice Approvals"
+        },
+        {
+          "title": "Postcard to dispatch offices",
+          "audience": "dispatchers",
+          "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+          "target": "Visits from 0% to 3%",
+          "result": "lost",
+          "learned": "The code on the card was used twice.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "CSM shows the add-on using the customer's own job data",
+          "audience": "service managers",
+          "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+          "target": "Trials from 14% to 30%",
+          "result": "won",
+          "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "Discount for adding a paid module in the first month",
+          "audience": "owners",
+          "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+          "target": "Uptake from 8% to 13%",
+          "result": "lost",
+          "learned": "8% with the discount and 8% without, so it only cost margin.",
+          "feature": "Job Costing"
+        },
+        {
+          "title": "In-app card on the dispatch board",
+          "audience": "dispatchers",
+          "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+          "target": "Opens from 12% to 20%",
+          "result": "won",
+          "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Webinar for dispatchers at 10am",
+          "audience": "dispatchers",
+          "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+          "target": "15% of those invited come",
+          "result": "lost",
+          "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+          "feature": "Dispatch Board"
+        },
+        {
+          "title": "Open the feature email with a dollar figure",
+          "audience": "owners",
+          "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+          "target": "Clicks from 11% to 16%",
+          "result": "won",
+          "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+          "feature": "Callback Tracker"
+        }
+      ]
+    },
+    {
+      "action": {
+        "why": "The price and past bets are in hand, so I'm checking the brief.",
+        "tool": "check_brief",
+        "input": {
+          "brief": {
+            "launch_tier": "major",
+            "tier_reason": "It's a paid add-on that costs customers more and gives sales a new reason to call accounts.",
+            "positioning": "When your dispatchers can't pick up, AI call intake answers and drafts a work order for them to approve.",
+            "segments": [
+              {
+                "name": "Shops missing calls in peak season",
+                "who": "Customer accounts, mostly mid size, where the one or two dispatchers can't get to every call during business hours in the busy months.",
+                "message": "When the phones stack up, the overflow call gets answered and you get a draft work order with the site, unit and problem. Your dispatcher still approves it. It's $99 a month per company for 200 calls, then 60 cents a call.",
+                "proof_needed": "Pilot shops' counts of calls answered, drafts approved and drafts that needed fixing, plus one customer story they've agreed to share."
+              },
+              {
+                "name": "Owners weighing the monthly cost",
+                "who": "Owners at shops that don't know how many calls they miss or what a busy month would cost.",
+                "message": "Pull your phone records from last summer and count the calls nobody picked up. That tells you whether $99 a month for 200 calls is worth it.",
+                "proof_needed": "Call volume and missed call counts from pilot shops, and what their monthly bill would've been."
+              }
+            ],
+            "channels": [
+              {
+                "channel": "help center",
+                "play": "Publish the setup and draft approval article, with the price and the per call charge after 200.",
+                "timing": "One week before launch day"
+              },
+              {
+                "channel": "customer email",
+                "play": "Email owners what it does and the price of $99 a month per company with 200 calls, then 60 cents a call. The product marketing lead owns it.",
+                "timing": "Launch day, before the in-app card shows"
+              },
+              {
+                "channel": "in-app announcement",
+                "play": "A card under 20 words on the dispatch board that points to the help article.",
+                "timing": "Launch day, after the email"
+              },
+              {
+                "channel": "release notes",
+                "play": "Say what it does, that a dispatcher approves every draft, and what it costs.",
+                "timing": "Launch day"
+              },
+              {
+                "channel": "CSM talk track",
+                "play": "CSMs walk mid size accounts through a demo account using that shop's own past job data. The CSM lead owns it and owns the customer story from the pilot.",
+                "timing": "Pilot story starts six weeks before launch day, calls to accounts start on launch day"
+              },
+              {
+                "channel": "sales battlecard",
+                "play": "Sales lead runs a kickoff covering the price, the approval step, pilot results and the customer story.",
+                "timing": "Kickoff two weeks before launch day"
+              }
+            ],
+            "risks": [
+              {
+                "kind": "pricing",
+                "risk": "A peak month runs past 200 calls and the owner is surprised by the 60 cent charges.",
+                "signal": "Billing tickets or cancellations after the first busy month's invoice."
+              },
+              {
+                "kind": "quality",
+                "risk": "Drafts get the site, unit or problem wrong and the dispatcher has to call back.",
+                "signal": "A high share of drafts edited or thrown out."
+              },
+              {
+                "kind": "adoption",
+                "risk": "Dispatchers don't get to the drafts in time.",
+                "signal": "Drafts sitting unapproved at the end of the day."
+              },
+              {
+                "kind": "timing",
+                "risk": "A May launch leaves little time to set up before peak season, which we're assuming starts in early summer.",
+                "signal": "Accounts that bought but haven't taken a call two weeks later."
+              }
+            ],
+            "sales_proof": [
+              "How often drafts are approved without changes in the pilot",
+              "A customer story from a pilot shop that agreed to be quoted",
+              "What a busy month costs at real pilot call volumes",
+              "How a caller reaches a person and what happens with an urgent call, which the intake doesn't say yet"
+            ]
+          }
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "The brief passed, so I'm checking three bets built on what won before.",
+        "tool": "check_bets",
+        "input": {
+          "bets": [
+            {
+              "title": "Demo call intake with the shop's own jobs",
+              "kind": "offer",
+              "hypothesis": "If we build the CSM demo from the shop's own past jobs, then more accounts will add call intake, because the dispatcher can judge a draft for sites and units they already know.",
+              "change": "The demo uses the shop's own past job data instead of a generic example.",
+              "comparison": "120 mid size customer accounts, split at random by account. 60 get the own data demo and 60 get the generic demo in the same six weeks. None of them are in the other two bets.",
+              "metric": "Accounts that add the call intake add-on within six weeks of launch day.",
+              "measures": "money",
+              "pool": "customers",
+              "baseline_pct": 8,
+              "target_pct": 20,
+              "accounts_per_side": 60,
+              "read": "directional",
+              "builds_on": {
+                "title": "CSM shows the add-on using the customer's own job data",
+                "what_changed": "The add-on is now call intake and we count purchases instead of trials. The 8% baseline is the usual quarterly module rate, so assuming it for six weeks is generous."
+              },
+              "window_weeks": 6,
+              "impact": 4,
+              "effort": 3,
+              "owner_role": "CSM lead"
+            },
+            {
+              "title": "Open the launch email with a missed job's value",
+              "kind": "wording",
+              "hypothesis": "If we open the email with what one missed service call can cost, using a figure the owner fills in from their own average invoice, then more owners will click, because an unanswered call in peak season can be a lost job.",
+              "change": "The opening line asks the owner to price a missed call at their own average invoice.",
+              "comparison": "800 customer accounts, split at random by account into 400 per side. Both sides get the same price and the same send day. None are in the other two bets.",
+              "metric": "Accounts where the owner clicks the launch email within two weeks.",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 11,
+              "target_pct": 16,
+              "accounts_per_side": 400,
+              "read": "directional",
+              "builds_on": {
+                "title": "Open the feature email with a dollar figure",
+                "what_changed": "The figure is the owner's own invoice value for a missed call, since we don't have a confirmed cost per missed call."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 1,
+              "owner_role": "Product marketing lead"
+            },
+            {
+              "title": "Put a short card on the dispatch board",
+              "kind": "channel",
+              "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open the call intake page, because dispatchers keep the board on screen all day.",
+              "change": "A card on the dispatch board in place of only a menu link.",
+              "comparison": "480 customer accounts, split at random by account into 240 with the card and 240 with the menu link. All got the launch email first. None are in the other two bets.",
+              "metric": "Accounts that open the call intake page within two weeks of launch day.",
+              "measures": "attention",
+              "pool": "customers",
+              "baseline_pct": 12,
+              "target_pct": 20,
+              "accounts_per_side": 240,
+              "read": "directional",
+              "builds_on": {
+                "title": "In-app card on the dispatch board",
+                "what_changed": "It's a paid add-on this time, so the card leads to a page and not to the feature itself."
+              },
+              "window_weeks": 2,
+              "impact": 3,
+              "effort": 2,
+              "owner_role": "Lifecycle marketer"
+            }
+          ]
+        }
+      },
+      "result": {
+        "passed": true,
+        "fix": []
+      }
+    },
+    {
+      "action": {
+        "why": "Both the brief and the bets passed, so they are ready for a person to approve.",
+        "tool": "submit",
+        "input": {}
+      },
+      "result": "Submitted. A person decides from here."
+    }
+  ],
+  "read_past": true,
+  "brief": {
+    "launch_tier": "major",
+    "tier_reason": "It's a paid add-on that costs customers more and gives sales a new reason to call accounts.",
+    "positioning": "When your dispatchers can't pick up, AI call intake answers and drafts a work order for them to approve.",
+    "segments": [
+      {
+        "name": "Shops missing calls in peak season",
+        "who": "Customer accounts, mostly mid size, where the one or two dispatchers can't get to every call during business hours in the busy months.",
+        "message": "When the phones stack up, the overflow call gets answered and you get a draft work order with the site, unit and problem. Your dispatcher still approves it. It's $99 a month per company for 200 calls, then 60 cents a call.",
+        "proof_needed": "Pilot shops' counts of calls answered, drafts approved and drafts that needed fixing, plus one customer story they've agreed to share."
+      },
+      {
+        "name": "Owners weighing the monthly cost",
+        "who": "Owners at shops that don't know how many calls they miss or what a busy month would cost.",
+        "message": "Pull your phone records from last summer and count the calls nobody picked up. That tells you whether $99 a month for 200 calls is worth it.",
+        "proof_needed": "Call volume and missed call counts from pilot shops, and what their monthly bill would've been."
+      }
+    ],
+    "channels": [
+      {
+        "channel": "help center",
+        "play": "Publish the setup and draft approval article, with the price and the per call charge after 200.",
+        "timing": "One week before launch day"
+      },
+      {
+        "channel": "customer email",
+        "play": "Email owners what it does and the price of $99 a month per company with 200 calls, then 60 cents a call. The product marketing lead owns it.",
+        "timing": "Launch day, before the in-app card shows"
+      },
+      {
+        "channel": "in-app announcement",
+        "play": "A card under 20 words on the dispatch board that points to the help article.",
+        "timing": "Launch day, after the email"
+      },
+      {
+        "channel": "release notes",
+        "play": "Say what it does, that a dispatcher approves every draft, and what it costs.",
+        "timing": "Launch day"
+      },
+      {
+        "channel": "CSM talk track",
+        "play": "CSMs walk mid size accounts through a demo account using that shop's own past job data. The CSM lead owns it and owns the customer story from the pilot.",
+        "timing": "Pilot story starts six weeks before launch day, calls to accounts start on launch day"
+      },
+      {
+        "channel": "sales battlecard",
+        "play": "Sales lead runs a kickoff covering the price, the approval step, pilot results and the customer story.",
+        "timing": "Kickoff two weeks before launch day"
+      }
+    ],
+    "risks": [
+      {
+        "kind": "pricing",
+        "risk": "A peak month runs past 200 calls and the owner is surprised by the 60 cent charges.",
+        "signal": "Billing tickets or cancellations after the first busy month's invoice."
+      },
+      {
+        "kind": "quality",
+        "risk": "Drafts get the site, unit or problem wrong and the dispatcher has to call back.",
+        "signal": "A high share of drafts edited or thrown out."
+      },
+      {
+        "kind": "adoption",
+        "risk": "Dispatchers don't get to the drafts in time.",
+        "signal": "Drafts sitting unapproved at the end of the day."
+      },
+      {
+        "kind": "timing",
+        "risk": "A May launch leaves little time to set up before peak season, which we're assuming starts in early summer.",
+        "signal": "Accounts that bought but haven't taken a call two weeks later."
+      }
+    ],
+    "sales_proof": [
+      "How often drafts are approved without changes in the pilot",
+      "A customer story from a pilot shop that agreed to be quoted",
+      "What a busy month costs at real pilot call volumes",
+      "How a caller reaches a person and what happens with an urgent call, which the intake doesn't say yet"
+    ]
+  },
+  "bets": [
+    {
+      "title": "Demo call intake with the shop's own jobs",
+      "kind": "offer",
+      "hypothesis": "If we build the CSM demo from the shop's own past jobs, then more accounts will add call intake, because the dispatcher can judge a draft for sites and units they already know.",
+      "change": "The demo uses the shop's own past job data instead of a generic example.",
+      "comparison": "120 mid size customer accounts, split at random by account. 60 get the own data demo and 60 get the generic demo in the same six weeks. None of them are in the other two bets.",
+      "metric": "Accounts that add the call intake add-on within six weeks of launch day.",
+      "measures": "money",
+      "pool": "customers",
+      "baseline_pct": 8,
+      "target_pct": 20,
+      "accounts_per_side": 60,
+      "read": "directional",
+      "builds_on": {
+        "title": "CSM shows the add-on using the customer's own job data",
+        "what_changed": "The add-on is now call intake and we count purchases instead of trials. The 8% baseline is the usual quarterly module rate, so assuming it for six weeks is generous."
+      },
+      "window_weeks": 6,
+      "impact": 4,
+      "effort": 3,
+      "owner_role": "CSM lead"
+    },
+    {
+      "title": "Open the launch email with a missed job's value",
+      "kind": "wording",
+      "hypothesis": "If we open the email with what one missed service call can cost, using a figure the owner fills in from their own average invoice, then more owners will click, because an unanswered call in peak season can be a lost job.",
+      "change": "The opening line asks the owner to price a missed call at their own average invoice.",
+      "comparison": "800 customer accounts, split at random by account into 400 per side. Both sides get the same price and the same send day. None are in the other two bets.",
+      "metric": "Accounts where the owner clicks the launch email within two weeks.",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 11,
+      "target_pct": 16,
+      "accounts_per_side": 400,
+      "read": "directional",
+      "builds_on": {
+        "title": "Open the feature email with a dollar figure",
+        "what_changed": "The figure is the owner's own invoice value for a missed call, since we don't have a confirmed cost per missed call."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 1,
+      "owner_role": "Product marketing lead"
+    },
+    {
+      "title": "Put a short card on the dispatch board",
+      "kind": "channel",
+      "hypothesis": "If we put a card under 20 words on the dispatch board, then more accounts will open the call intake page, because dispatchers keep the board on screen all day.",
+      "change": "A card on the dispatch board in place of only a menu link.",
+      "comparison": "480 customer accounts, split at random by account into 240 with the card and 240 with the menu link. All got the launch email first. None are in the other two bets.",
+      "metric": "Accounts that open the call intake page within two weeks of launch day.",
+      "measures": "attention",
+      "pool": "customers",
+      "baseline_pct": 12,
+      "target_pct": 20,
+      "accounts_per_side": 240,
+      "read": "directional",
+      "builds_on": {
+        "title": "In-app card on the dispatch board",
+        "what_changed": "It's a paid add-on this time, so the card leads to a page and not to the feature itself."
+      },
+      "window_weeks": 2,
+      "impact": 3,
+      "effort": 2,
+      "owner_role": "Lifecycle marketer"
+    }
+  ],
+  "open": {
+    "brief": [],
+    "bets": []
+  },
+  "past_bets": [
+    {
+      "title": "Open the feature email with a dollar figure",
+      "audience": "owners",
+      "hypothesis": "If the feature email opens with what a second visit costs, then more owners will click, because they watch truck costs every week.",
+      "target": "Clicks from 11% to 16%",
+      "result": "won",
+      "learned": "19% clicked in the half that got the dollar figure, 11% in the half that didn't. Owners forwarded it to their bookkeeper.",
+      "feature": "Callback Tracker"
+    },
+    {
+      "title": "Webinar for dispatchers at 10am",
+      "audience": "dispatchers",
+      "hypothesis": "If we run a live session, then dispatchers will come, because they have questions about the new board.",
+      "target": "15% of those invited come",
+      "result": "lost",
+      "learned": "4 of 210 came. Dispatchers can't leave the board in the morning.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "In-app card on the dispatch board",
+      "audience": "dispatchers",
+      "hypothesis": "If a card sits on the board, then dispatchers will open the feature, because the board is on their screen all day.",
+      "target": "Opens from 12% to 20%",
+      "result": "won",
+      "learned": "31% opened it the first day, against 12% for the menu link. Cards under 20 words did best.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Discount for adding a paid module in the first month",
+      "audience": "owners",
+      "hypothesis": "If the first month is half price, then more owners will add the module, because the price is the thing they ask about.",
+      "target": "Uptake from 8% to 13%",
+      "result": "lost",
+      "learned": "8% with the discount and 8% without, so it only cost margin.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "CSM shows the add-on using the customer's own job data",
+      "audience": "service managers",
+      "hypothesis": "If the CSM uses the customer's own jobs in the demo, then more will start a trial, because they can see their own repeat visits.",
+      "target": "Trials from 14% to 30%",
+      "result": "won",
+      "learned": "9 of 22 accounts started a trial. The generic demo got 3 of 21. Small numbers, but a wide gap.",
+      "feature": "Job Costing"
+    },
+    {
+      "title": "Postcard to dispatch offices",
+      "audience": "dispatchers",
+      "hypothesis": "If a card arrives by mail, then the office will visit the page, because the mail gets opened in the office.",
+      "target": "Visits from 0% to 3%",
+      "result": "lost",
+      "learned": "The code on the card was used twice.",
+      "feature": "Dispatch Board"
+    },
+    {
+      "title": "Help article before launch day",
+      "audience": "office staff",
+      "hypothesis": "If the article is up a week early, then fewer accounts will open a ticket, because the office looks it up before calling.",
+      "target": "Accounts with a ticket from 9% to 5%",
+      "result": "won",
+      "learned": "4% opened a ticket in week one, against 9% for the release before. No holdout, so treat it as a hint.",
+      "feature": "Invoice Approvals"
+    },
+    {
+      "title": "Partner newsletter feature",
+      "audience": "owners",
+      "hypothesis": "If a partner writes about us, then owners will start trials, because they trust the partner.",
+      "target": "1% of readers start a trial",
+      "result": "lost",
+      "learned": "60 clicks and no trials. The readers were suppliers, not contractors.",
+      "feature": "Job Costing"
+    }
+  ]
+}

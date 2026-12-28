@@ -1,0 +1,25 @@
+{
+  "brief": {
+    "launch_tier": "quiet",
+    "tier_reason": "It's a small convenience that saves a dispatcher's column and filter choices, free on all plans, so the bigger new name doesn't raise the tier.",
+    "positioning": "Save the columns and filters you want on the dispatch board and they're there the next time you log in.",
+    "segments": [
+      {
+        "name": "Dispatchers who reset the board",
+        "who": "Dispatch offices on any plan that change columns and filters to suit how they work and want them to stay that way.",
+        "message": "Set up your board the way you like it, save it, and it loads that way next time you log in.",
+        "proof_needed": "A test on a demo account showing the saved layout comes back after logging out and in, including what happens when two people use the same computer."
+      }
+    ],
+    "channels": [
+      {"channel": "release notes", "play": "You can now save which columns and filters you see on the dispatch board, and it loads that way next login. It's called Operations Command Center. Free on all plans.", "timing": "Launch day"},
+      {"channel": "help center", "play": "Article titled \"Save your dispatch board layout\" with the steps to save and change it. Mention the Operations Command Center name so a search for either one finds it.", "timing": "Launch day"}
+    ],
+    "risks": [
+      {"kind": "adoption", "risk": "The name Operations Command Center sounds like a new product or dashboard, so people expect far more than a saved layout. We'd call it Saved board layout if the name can still change.", "signal": "Tickets or CSM and sales questions asking where the Command Center is, what it includes or what it costs."},
+      {"kind": "quality", "risk": "The saved layout doesn't load at next login or carries over to the wrong user.", "signal": "Dispatcher tickets saying columns or filters reset or look like someone else's."}
+    ],
+    "sales_proof": []
+  },
+  "bets": []
+}
